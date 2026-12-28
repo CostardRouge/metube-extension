@@ -11,6 +11,8 @@ one-number versions: the same commits and the same numbers Chrome showed (`4` is
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-28 — Heron
+
 ### Added
 
 - A download button on YouTube's videos: hover a thumbnail and click it, and the video goes to MeTube in your format;
