@@ -11,6 +11,11 @@ one-number versions: the same commits and the same numbers Chrome showed (`4` is
 
 ## [Unreleased]
 
+### Changed
+
+- A new website: the extension as it really looks, in captures and a short recording of a video sent, followed and
+  played, in the yellow and black of the extension itself.
+
 ## [5.0.0] - 2026-12-28 — Heron
 
 ### Added

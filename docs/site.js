@@ -1,4 +1,4 @@
-// MeTube Sender website: language switch, the teaser animation, the menu demo,
+// MeTube Sender website: language switch, the captures, the menu demo,
 // install tabs, copy buttons and the latest-release lookup. Plain ES module.
 
 import { counting, optedOut, privacySignal, setOptedOut, siteStorage, startAudience } from './audience.js';
@@ -6,14 +6,13 @@ import { en, fr } from './i18n.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ------------------------------------------------------------------ i18n */
 
 // English is what the HTML contains: capture it once, so both languages come
 // from the same place and switching back never needs a reload.
-const ATTRS = ['title', 'aria-label', 'content', 'placeholder'];
+const ATTRS = ['title', 'aria-label', 'content', 'alt'];
 const strings = { en: { ...en }, fr };
 
 for (const el of $$('[data-i18n]')) strings.en[el.dataset.i18n] ??= el.innerHTML;
@@ -48,6 +47,7 @@ function applyLanguage(next) {
   const url = new URL(location.href);
   url.searchParams.set('lang', lang);
   history.replaceState(null, '', url);
+  renderShots();
   renderMenu();
   renderRelease();
   renderAudience();
@@ -74,7 +74,6 @@ function renderRelease() {
   if (!release) return;
   $('#download-label').textContent = t('heroDownloadVersion').replace('$1', release.version);
   $('#download').href = release.url;
-  $('#ext-card-version').textContent = release.version;
   if (release.date) {
     const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long' }).format(release.date);
     $('#release-note').innerHTML = t('heroNoteVersion').replace('$1', date);
@@ -152,17 +151,6 @@ for (const btn of $$('.copy')) {
     } catch {}
   });
 }
-
-/* ----------------------------------------------------- fake "Connect" */
-
-$('#test-conn').addEventListener('click', async () => {
-  const out = $('#test-result');
-  out.className = 'sm-result';
-  out.textContent = t('optConnecting').replace('$1', 'metube.example.com');
-  await sleep(900);
-  out.className = 'sm-result ok';
-  out.textContent = t('optConnectedDemo');
-});
 
 /* ----------------------------------------------------------- menu demo */
 
@@ -254,266 +242,50 @@ function renderMenu() {
 // The stage's width settles after fonts load or a scrollbar appears: refit then too.
 new ResizeObserver(fitSubmenus).observe($('.menu-stage'));
 
-/* -------------------------------------------------------------- teaser */
+/* ---------------------------------------------------- captures and demo */
 
-const teaser = $('#teaser');
-const cursor = $('#t-cursor');
-const el = (id) => document.getElementById(id);
-let run = 0; // increments to cancel a running timeline
+// Every capture exists in both languages, docs/shots/<lang>/<name>.webp.
+const demo = $('#demo');
+const demoToggle = $('#demo-toggle');
+let demoWanted = !reduceMotion; // until the reader pauses it
+let demoSeen = false;
 
-function moveTo(target, ax = 0.5, ay = 0.5, offset = { x: 0, y: 0 }) {
-  const box = teaser.getBoundingClientRect();
-  const r = target.getBoundingClientRect();
-  const x = r.left - box.left + r.width * ax + offset.x;
-  const y = r.top - box.top + r.height * ay + offset.y;
-  cursor.style.transform = `translate(${x}px, ${y}px)`;
-}
-
-async function click(kind = 'left') {
-  cursor.classList.remove('click', 'right');
-  void cursor.offsetWidth; // restart the ring animation
-  cursor.classList.add('click');
-  if (kind === 'right') cursor.classList.add('right');
-  await sleep(180);
-}
-
-function show(node, on = true) {
-  node.classList.toggle('show', on);
-}
-
-function caption(n) {
-  for (const p of $$('.t-captions p')) p.classList.toggle('show', p.dataset.cap === String(n));
-  for (const dot of $$('.t-steps i')) dot.classList.toggle('on', Number(dot.dataset.dot) <= n);
-}
-
-function resetTeaser() {
-  for (const node of $$('.show', teaser)) node.classList.remove('show');
-  for (const node of $$('.hot, .hover', teaser)) node.classList.remove('hot', 'hover');
-  for (const node of $$('.t-popup-list li', teaser)) node.classList.remove('sent');
-  for (const node of $$('.chk', teaser)) node.classList.remove('on');
-  el('t-quick-text').textContent = '1080p';
-  el('t-quick').classList.remove('done');
-  el('t-badge').classList.remove('on');
-  el('t-badge').textContent = '';
-  el('t-progress-bar').style.width = '0';
-  el('t-range').style.width = '0';
-  el('t-keys').classList.remove('press');
-  caption(-1);
-}
-
-async function toast(text, ms = 1800) {
-  el('t-toast-text').textContent = text;
-  show(el('t-toast'));
-  await sleep(ms);
-  show(el('t-toast'), false);
-}
-
-function badge(value) {
-  const b = el('t-badge');
-  b.textContent = value;
-  b.classList.remove('on');
-  void b.offsetWidth;
-  b.classList.add('on');
-}
-
-async function timeline(id) {
-  const alive = () => id === run;
-  const wait = async (ms) => {
-    await sleep(ms);
-    if (!alive()) throw new Error('cancelled');
-  };
-
-  resetTeaser();
-  caption(0);
-  const link = el('t-link2');
-  moveTo(el('t-link4'), 0.2, 0.8);
-  cursor.classList.add('show');
-  await wait(1200);
-
-  // 1. Hover a thumbnail, click its button: sent, in progress, ready to play.
-  const quick = el('t-quick');
-  const quickText = el('t-quick-text');
-  moveTo(link, 0.3, 0.7);
-  await wait(700);
-  link.classList.add('hot');
-  show(quick);
-  await wait(500);
-  moveTo(quick, 0.5, 0.6);
-  await wait(550);
-  await click();
-  caption(1);
-  badge('1');
-  toast(t('toastSent1'));
-  for (let p = 0; p <= 100; p += 10) {
-    quickText.textContent = `${p}%`;
-    await wait(170);
+function renderShots() {
+  for (const img of $$('[data-shot]')) img.src = `shots/${lang}/${img.dataset.shot}.webp`;
+  if (demo.getAttribute('src') !== `shots/${lang}/demo.mp4`) {
+    demo.poster = `shots/${lang}/demo.webp`;
+    demo.src = `shots/${lang}/demo.mp4`;
   }
-  quickText.textContent = t('quickPlay');
-  quick.classList.add('done');
-  link.classList.remove('hot');
-  await wait(1200);
-
-  // 2. Popup: select all, send.
-  const icon = el('t-icon');
-  moveTo(icon, 0.5, 0.5);
-  await wait(650);
-  icon.classList.add('hot');
-  await click();
-  show(el('t-popup'));
-  caption(2);
-  await wait(900);
-  moveTo(el('t-all'), 0.5, 0.5);
-  await wait(550);
-  await click();
-  for (const chk of $$('.t-popup-list .chk')) chk.classList.add('on');
-  el('t-popup-count').textContent = t('popupSelected3');
-  el('t-send').textContent = t('popupSend3');
-  await wait(650);
-  moveTo(el('t-send'), 0.5, 0.5);
-  await wait(550);
-  await click();
-  el('t-send').classList.add('hot');
-  const rows = $$('.t-popup-list li');
-  for (const [i, row] of rows.entries()) {
-    await wait(260);
-    row.classList.add('sent');
-    badge(String(2 + i));
-  }
-  await wait(1100);
-  show(el('t-popup'), false);
-  icon.classList.remove('hot');
-  el('t-send').classList.remove('hot');
-  await wait(500);
-
-  // 3. Shortcut: the overlay looks the video up, shows the download, plays.
-  cursor.classList.remove('show');
-  caption(3);
-  const keys = el('t-keys');
-  show(keys);
-  await wait(500);
-  keys.classList.add('press');
-  await wait(220);
-  keys.classList.remove('press');
-  show(el('t-overlay'));
-  show(el('t-status'));
-  el('t-status-text').textContent = t('overlayLookingUp');
-  el('t-status-detail').textContent = '';
-  await wait(700);
-  show(keys, false);
-  await wait(500);
-  el('t-status-text').textContent = t('overlayDownloading');
-  show(el('t-progress'));
-  const bar = el('t-progress-bar');
-  for (let p = 0; p <= 100; p += 8) {
-    bar.style.width = `${p}%`;
-    el('t-status-detail').textContent = t('overlayProgress').replace('$1', String(Math.min(p, 100))).replace('$2', `${(p * 3.1).toFixed(0)} MB`);
-    await wait(180);
-  }
-  await wait(400);
-  show(el('t-progress'), false);
-  show(el('t-status'), false);
-  show(el('t-video'));
-  const range = el('t-range');
-  const time = el('t-time');
-  const total = 596;
-  for (let s = 0; s <= total; s += 24) {
-    range.style.width = `${(s / total) * 100}%`;
-    time.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} / 9:56`;
-    await wait(110);
-  }
-  await wait(400);
-
-  // 4. End screen: delete from MeTube.
-  show(el('t-video'), false);
-  show(el('t-end'));
-  caption(4);
-  await wait(900);
-  const del = el('t-end-delete');
-  moveTo(del, 0.5, 0.5);
-  cursor.classList.add('show');
-  await wait(650);
-  del.classList.add('hot');
-  await click();
-  await wait(250);
-  show(el('t-end'), false);
-  show(el('t-overlay'), false);
-  cursor.classList.remove('show');
-  await Promise.all([toast(t('toastDeleted'), 2000), wait(2000)]);
-  await wait(1400);
+  playDemo();
 }
 
-async function loop() {
-  const id = ++run;
-  try {
-    while (id === run) await timeline(id);
-  } catch {
-    /* cancelled: a new run took over */
-  }
+function playDemo() {
+  if (demoWanted && demoSeen) demo.play().catch(() => {});
+  else demo.pause();
 }
 
-function staticTeaser() {
-  // Reduced motion: one still frame, the overlay playing, with every caption's dot lit.
-  resetTeaser();
-  badge('4');
-  caption(3);
-  show(el('t-overlay'));
-  show(el('t-video'));
-  el('t-range').style.width = '38%';
-  el('t-time').textContent = '3:47 / 9:56';
-}
-
-let visible = false;
-function start() {
-  if (reduceMotion) {
-    staticTeaser();
-    return;
-  }
-  loop();
-}
-
-function stop() {
-  run++;
-}
-
-el('t-replay').addEventListener('click', () => {
-  if (reduceMotion) return;
-  stop();
-  loop();
+demoToggle.addEventListener('click', () => {
+  demoWanted = demo.paused;
+  playDemo();
 });
-
-const observer = new IntersectionObserver(
+for (const type of ['play', 'pause']) demo.addEventListener(type, () => demoToggle.classList.toggle('playing', !demo.paused));
+new IntersectionObserver(
   ([entry]) => {
-    if (entry.isIntersecting && !visible) {
-      visible = true;
-      start();
-    } else if (!entry.isIntersecting && visible) {
-      visible = false;
-      if (!reduceMotion) stop();
-    }
+    demoSeen = entry.isIntersecting;
+    playDemo();
   },
-  { threshold: 0.25 },
-);
-observer.observe(teaser);
+  { threshold: 0.2 },
+).observe(demo);
 
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) stop();
-  else if (visible) start();
-});
+for (const button of $$('#set-pick button')) {
+  button.addEventListener('click', () => {
+    for (const other of $$('#set-pick button')) other.setAttribute('aria-pressed', String(other === button));
+    $('#set-shot').dataset.shot = `set-${button.dataset.set}`;
+    renderShots();
+  });
+}
 
-/* ------------------------------------------------------- scroll effects */
-
-const reveal = new IntersectionObserver(
-  (entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        reveal.unobserve(e.target);
-      }
-    }
-  },
-  { rootMargin: '0px 0px -8% 0px' },
-);
-for (const node of $$('.reveal')) reveal.observe(node);
+/* -------------------------------------------------- section in the menu */
 
 const navLinks = $$('.nav a');
 const sections = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
