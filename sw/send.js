@@ -1,9 +1,11 @@
 // Sending URLs to MeTube, with badge/notification feedback.
 
-import { downloadOptions, parseBaseUrl } from '../lib/config.js';
+import { loadSettings, parseBaseUrl } from '../lib/config.js';
+import { KINDS, downloadFor, kindTitle } from '../lib/formats.js';
 import { t } from '../lib/i18n.js';
 import { MeTubeError, addDownload, getVersion } from '../lib/metube.js';
 import { normalizeUrl } from '../lib/youtube.js';
+import { announce } from './broadcast.js';
 import { BADGE_COLORS, report, reportNothing, setBadge } from './feedback.js';
 import { requireSettings } from './settings.js';
 
@@ -14,15 +16,24 @@ function failure(url, err) {
 }
 
 /**
- * Queue downloads in MeTube, then report through the badge and a notification.
+ * Queue downloads in MeTube, then report through the badge, a notification and
+ * the open YouTube pages.
  * @param {string[]} urls  Already normalized.
- * @param {(settings: object) => object[]} optionsFor  The /add options for each
- *   URL: one request per entry (e.g. one per subtitle language). The default
- *   folder is added unless an entry sets its own.
- * @param {{label?: string}} [feedback]  What is sent, for the notification.
+ * @param {{kind?: 'video'|'audio'|'subtitles', value?: string|null, tabId?: number|null}} [what]
+ *   value: one format instead of the preferred one (see downloadFor);
+ *   tabId: the tab it was asked from, whose title shows the progress.
  * @returns {Promise<{url: string, ok: boolean, error?: string, code?: string}[]>}
+ *   One result per request: several per URL for subtitles, one per language.
  */
-export async function sendDownloads(urls, optionsFor, { label = '' } = {}) {
+export async function sendDownloads(urls, { kind = 'video', value = null, tabId = null } = {}) {
+  const wanted = await loadSettings();
+  const download = downloadFor(wanted, kind, value);
+  if (!download) {
+    const error = t('errNoLanguages');
+    await reportNothing(error);
+    return urls.map((url) => ({ url, ok: false, error, code: 'languages' }));
+  }
+  const label = kindTitle(wanted, kind, value);
   setBadge('…', BADGE_COLORS.busy);
 
   let settings;
@@ -34,9 +45,8 @@ export async function sendDownloads(urls, optionsFor, { label = '' } = {}) {
     return results;
   }
 
-  const folder = String(settings.folder ?? '').trim();
-  const perUrl = optionsFor(settings);
-  const jobs = urls.flatMap((url) => perUrl.map((options) => ({ url, options: { folder, ...options } })));
+  const { folder } = settings;
+  const jobs = urls.flatMap((url) => download.downloads.map((options) => ({ url, options: { folder, ...options } })));
   const results = new Array(jobs.length);
   let fatal = null;
   let next = 0;
@@ -63,28 +73,25 @@ export async function sendDownloads(urls, optionsFor, { label = '' } = {}) {
   await Promise.all(Array.from({ length: Math.min(CONCURRENCY, jobs.length) }, worker));
 
   await report(results, { label });
+  announce(
+    results.filter((r) => r.ok).map((r) => r.url),
+    { tabId, kind },
+  );
   return results;
 }
 
-/** Send with the default options (or the popup's "Audio only" preset). */
-export function sendUrls(urls, { audio = false } = {}) {
-  return sendDownloads(urls, (settings) => [downloadOptions(settings, { audio })], {
-    label: audio ? t('labelAudio') : '',
-  });
-}
-
-// Message handlers for the popup and the options page.
+// Message handlers for the popup and the settings page.
 export const SEND_HANDLERS = {
-  async send({ urls, audio }) {
+  async send({ urls, kind, tabId }) {
     const clean = [...new Set((Array.isArray(urls) ? urls : []).map(normalizeUrl).filter(Boolean))];
     if (!clean.length) {
       await reportNothing(t('errNothingToSend'));
       return { results: [] };
     }
-    return { results: await sendUrls(clean, { audio: Boolean(audio) }) };
+    return { results: await sendDownloads(clean, { kind: KINDS.includes(kind) ? kind : 'video', tabId }) };
   },
 
-  // Uses the values currently in the options form, saved or not.
+  // Uses the values currently in the settings form, saved or not.
   async test({ settings }) {
     const { baseUrl, origin, originPattern } = parseBaseUrl(settings?.baseUrl);
     if (!(await chrome.permissions.contains({ origins: [originPattern] }))) {

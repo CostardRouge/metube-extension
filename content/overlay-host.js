@@ -1,6 +1,7 @@
-// Injected into a YouTube watch page on demand (keyboard shortcut or popup).
-// Each injection toggles the overlay; its state lives on in this isolated
-// world between injections.
+// Injected into a YouTube page on demand (keyboard shortcut, popup, menu, or
+// a quick button's "Play"). Each injection toggles the overlay; its state
+// lives on in this isolated world between injections. The video is the page's,
+// or the one sw/overlay.js left in window.__metubeOverlayVideo.
 //
 // Robustness rule: everything comes from the URL (the video ID). The only
 // page interaction is pausing the first <video> element and reading its
@@ -42,6 +43,7 @@
 
   let frame = null;
   let openVideoId = null;
+  let openPage = '';
   let pausedVideo = null;
   let urlTimer = null;
 
@@ -50,6 +52,8 @@
     const id = new URLSearchParams(location.search).get('v');
     return id && VIDEO_ID_RE.test(id) ? id : null;
   }
+
+  const pageKey = () => `${location.pathname}?${currentVideoId() ?? ''}`;
 
   // YouTube may resume by itself (autoplay, end of an ad): stay paused.
   function keepPaused() {
@@ -71,23 +75,23 @@
     else frame?.focus();
   }
 
-  // SPA navigation to another video (or away from /watch) closes the overlay.
+  // SPA navigation to another page or video closes the overlay.
   function checkUrl() {
-    if (frame && currentVideoId() !== openVideoId) close();
+    if (frame && pageKey() !== openPage) close();
   }
 
-  function open() {
-    const videoId = currentVideoId();
+  function open(videoId) {
     if (!videoId) return;
+    const watched = videoId === currentVideoId();
 
     const params = new URLSearchParams({ v: videoId });
     const video = document.querySelector('video');
     if (video) {
       video.pause();
-      if (video.currentTime > RESUME_MIN_SECONDS) params.set('t', String(Math.floor(video.currentTime)));
+      if (watched && video.currentTime > RESUME_MIN_SECONDS) params.set('t', String(Math.floor(video.currentTime)));
       video.addEventListener('play', keepPaused);
       pausedVideo = video;
-    } else {
+    } else if (watched) {
       params.set('novideo', '1');
     }
 
@@ -101,6 +105,7 @@
     document.documentElement.append(frame);
     frame.focus();
     openVideoId = videoId;
+    openPage = pageKey();
 
     window.addEventListener('message', onMessage);
     window.addEventListener('keydown', onKeyDown, true);
@@ -124,8 +129,11 @@
   }
 
   function toggle() {
+    const asked = window.__metubeOverlayVideo;
+    window.__metubeOverlayVideo = undefined;
+    const showing = openVideoId;
     if (frame) close();
-    else open();
+    if (!showing || (asked && asked !== showing)) open(asked ?? currentVideoId());
   }
 
   window[HOST_KEY] = { toggle };

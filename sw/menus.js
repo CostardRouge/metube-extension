@@ -2,11 +2,13 @@
 // entry on pages, links, selections and the video player, and the extension
 // icon's own menu.
 
-import { loadSettings, parseSubtitleLangs } from '../lib/config.js';
+import { loadSettings } from '../lib/config.js';
+import { KINDS } from '../lib/formats.js';
 import { t } from '../lib/i18n.js';
-import { buildMenuItems, menuDownloads, parseMenuItemId } from '../lib/menu.js';
+import { buildMenuItems, parseMenuItemId } from '../lib/menu.js';
 import { dedupeLinks, findYouTubeUrlsInText, normalizeUrl, parseYouTubeUrl } from '../lib/youtube.js';
 import { reportNothing } from './feedback.js';
+import { openPopup } from './icon.js';
 import { toggleOverlay } from './overlay.js';
 import { sendDownloads } from './send.js';
 
@@ -16,11 +18,7 @@ async function playerShortcut() {
 }
 
 async function rebuild() {
-  const settings = await loadSettings();
-  const items = buildMenuItems(settings.menu, {
-    langs: parseSubtitleLangs(settings.subtitleLangs).langs,
-    shortcut: await playerShortcut(),
-  });
+  const items = buildMenuItems(await loadSettings(), { shortcut: await playerShortcut() });
   await chrome.contextMenus.removeAll();
   for (const item of items) {
     chrome.contextMenus.create(item, () => {
@@ -46,10 +44,8 @@ export async function handleMenuClick(info, tab) {
   if (entry.action === 'settings') return chrome.runtime.openOptionsPage();
   if (entry.action === 'open') return openMeTube();
   if (entry.action === 'play') return toggleOverlay(tab);
-
-  const settings = await loadSettings();
-  const download = menuDownloads(entry, settings.menu, parseSubtitleLangs(settings.subtitleLangs).langs);
-  if (!download) return;
+  if (entry.action === 'popup') return openPopup(tab);
+  if (!KINDS.includes(entry.action)) return;
 
   // The extension icon's menu acts on the current tab.
   const urls = (entry.toolbar ? [normalizeUrl(tab?.url)] : await targetUrls(info, tab)).filter(Boolean);
@@ -57,7 +53,7 @@ export async function handleMenuClick(info, tab) {
     await reportNothing(!entry.toolbar && info.selectionText ? t('errNoLinksInSelection') : t('errNotDownloadable'));
     return;
   }
-  const results = await sendDownloads(urls, () => download.downloads, { label: download.label });
+  const results = await sendDownloads(urls, { kind: entry.action, value: entry.value, tabId: tab?.id });
   if (results.some((r) => r.code === 'config')) chrome.runtime.openOptionsPage();
 }
 

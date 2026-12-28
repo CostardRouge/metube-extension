@@ -43,6 +43,20 @@
     "https://*/*",
     "http://*/*"
   ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": [
+        "content/quick-button.js",
+        "content/page-model.js",
+        "content/youtube.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
   "commands": {
     "toggle-overlay": {
       "suggested_key": {

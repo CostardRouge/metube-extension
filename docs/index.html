@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title data-i18n="metaTitle">MeTube Sender – YouTube to your MeTube, in one right-click</title>
-    <meta name="description" data-i18n-content="metaDescription" content="A Chrome and Arc extension that sends YouTube videos, shorts and playlists to your self-hosted MeTube, and plays its downloads in an overlay on YouTube." />
+    <title data-i18n="metaTitle">MeTube Sender – YouTube to your MeTube, in one click</title>
+    <meta name="description" data-i18n-content="metaDescription" content="A Chrome and Arc extension that puts a download button on YouTube videos, sends them to your self-hosted MeTube, and plays its downloads in an overlay on YouTube." />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0f1115" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" data-i18n-content="metaTitle" content="MeTube Sender – YouTube to your MeTube, in one right-click" />
-    <meta property="og:description" data-i18n-content="metaDescription" content="A Chrome and Arc extension that sends YouTube videos, shorts and playlists to your self-hosted MeTube, and plays its downloads in an overlay on YouTube." />
+    <meta property="og:title" data-i18n-content="metaTitle" content="MeTube Sender – YouTube to your MeTube, in one click" />
+    <meta property="og:description" data-i18n-content="metaDescription" content="A Chrome and Arc extension that puts a download button on YouTube videos, sends them to your self-hosted MeTube, and plays its downloads in an overlay on YouTube." />
     <meta property="og:image" content="og.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
@@ -55,8 +55,8 @@
       <section class="hero" id="top">
         <div class="hero-text">
           <p class="eyebrow"><span>Chrome</span><span>Arc</span><span>Manifest V3</span><span data-i18n="heroNoBuild">No build step</span></p>
-          <h1 data-i18n="heroTitle">YouTube → your MeTube,<br />in one right-click.</h1>
-          <p class="lead" data-i18n="heroLead">MeTube Sender sends videos, shorts and playlists to your self-hosted <a href="https://github.com/alexta69/metube">MeTube</a> from any page, then plays what MeTube downloaded in an overlay, right on top of YouTube.</p>
+          <h1 data-i18n="heroTitle">YouTube → your MeTube,<br />in one click.</h1>
+          <p class="lead" data-i18n="heroLead">MeTube Sender puts a download button on every YouTube video and sends it to your self-hosted <a href="https://github.com/alexta69/metube">MeTube</a>, then plays what MeTube downloaded in an overlay, right on top of YouTube.</p>
           <div class="cta">
             <a class="btn primary" id="download" href="https://github.com/CostardRouge/metube-extension/releases/latest">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11" /><path d="M7 10l5 5 5-5" /><path d="M5 19h14" /></svg>
@@ -87,33 +87,10 @@
                 </div>
                 <aside class="yt-side">
                   <div class="yt-item" id="t-link1"><i></i><span><b style="width: 88%"></b><b style="width: 55%"></b></span></div>
-                  <div class="yt-item" id="t-link2"><i></i><span><b style="width: 70%"></b><b style="width: 45%"></b></span></div>
+                  <div class="yt-item" id="t-link2"><i><em class="t-quick" id="t-quick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10" /><path d="M7 10l5 5 5-5" /><path d="M5 19h14" /></svg><b id="t-quick-text">1080p</b></em></i><span><b style="width: 70%"></b><b style="width: 45%"></b></span></div>
                   <div class="yt-item" id="t-link3"><i></i><span><b style="width: 92%"></b><b style="width: 38%"></b></span></div>
                   <div class="yt-item" id="t-link4"><i></i><span><b style="width: 64%"></b><b style="width: 50%"></b></span></div>
                 </aside>
-              </div>
-
-              <!-- Chrome's context menu -->
-              <div class="ctx" id="t-ctx">
-                <div class="ctx-item" data-i18n="ctxOpenTab">Open link in new tab</div>
-                <div class="ctx-item" data-i18n="ctxOpenWindow">Open link in new window</div>
-                <div class="ctx-item" data-i18n="ctxCopy">Copy link address</div>
-                <div class="ctx-sep"></div>
-                <div class="ctx-item has-sub" id="t-ctx-metube"><img src="icon.svg" alt="" width="14" height="14" />MeTube<span class="chev">›</span></div>
-                <div class="ctx-sep"></div>
-                <div class="ctx-item" data-i18n="ctxInspect">Inspect</div>
-              </div>
-              <div class="ctx sub" id="t-sub">
-                <div class="ctx-item" data-i18n="menuSettings">MeTube settings…</div>
-                <div class="ctx-item" data-i18n="menuOpen">Open MeTube</div>
-                <div class="ctx-sep"></div>
-                <div class="ctx-item" id="t-sub-video" data-i18n="menuVideo1080">Video · 1080p · MP4</div>
-                <div class="ctx-item" data-i18n="menuAudioM4a">Audio · M4A</div>
-                <div class="ctx-item" data-i18n="menuSubsFrEn">Subtitles · French + English (SRT)</div>
-                <div class="ctx-sep"></div>
-                <div class="ctx-item has-sub" data-i18n="menuMoreVideo">More video qualities</div>
-                <div class="ctx-item has-sub" data-i18n="menuMoreAudio">More audio formats</div>
-                <div class="ctx-item has-sub" data-i18n="menuOneLanguage">Subtitles in one language</div>
               </div>
 
               <!-- Toast (browser notification) -->
@@ -124,19 +101,16 @@
 
               <!-- Popup -->
               <div class="t-popup" id="t-popup">
-                <div class="t-popup-bar"><img src="icon.svg" alt="" width="14" height="14" /><span>MeTube</span><i class="gear"></i></div>
-                <div class="t-popup-current">
-                  <div><small data-i18n="popupCurrentPage">Current page</small><div class="t-ellipsis">Big Buck Bunny (2008) · 4K</div></div>
-                  <span class="t-btn primary" data-i18n="popupPlay">Play</span>
-                </div>
-                <div class="t-popup-head"><span id="t-popup-count" data-i18n="popupLinks">4 YouTube links</span><em id="t-all" data-i18n="popupAll">All</em><em data-i18n="popupNone">None</em></div>
+                <div class="t-popup-bar"><img src="icon.svg" alt="" width="14" height="14" /><span>MeTube</span><em data-i18n="optSettingsTitle">Settings</em></div>
+                <div class="t-popup-current"><i></i><div class="t-ellipsis">Big Buck Bunny (2008) · 4K</div></div>
+                <span class="t-btn primary t-popup-main" data-i18n="popupDownload">Download · 1080p · MP4</span>
+                <div class="t-popup-head"><span id="t-popup-count" data-i18n="popupOthers">3 other videos on this page</span><em id="t-all" data-i18n="popupAll">All</em><em data-i18n="popupNone">None</em></div>
                 <ul class="t-popup-list">
                   <li><i class="chk"></i><span>Sintel (2010) · Blender Foundation</span><b class="ok">✓</b></li>
                   <li><i class="chk"></i><span>Tears of Steel · Official trailer</span><b class="ok">✓</b></li>
                   <li><i class="chk"></i><span>Caminandes 3 · Llamigos</span><b class="ok">✓</b></li>
-                  <li><i class="chk"></i><span>Spring · Blender Open Movie</span><b class="ok">✓</b></li>
                 </ul>
-                <div class="t-popup-foot"><label><i class="chk small"></i><span data-i18n="popupAudioOnly">Audio only (m4a)</span></label><span class="t-btn primary" id="t-send" data-i18n="popupSendSelected">Send selected</span></div>
+                <div class="t-popup-foot"><label><i class="chk"></i><span data-i18n="popupAudioOnly">Audio only (M4A)</span></label><span class="t-btn primary" id="t-send" data-i18n="popupSendSelected">Send selected</span></div>
               </div>
 
               <!-- Overlay player -->
@@ -181,9 +155,9 @@
           </div>
 
           <div class="t-captions" aria-live="polite">
-            <p data-cap="0" data-i18n="teaser0">Any page, any YouTube link.</p>
-            <p data-cap="1" data-i18n="teaser1">One right-click, and it's on its way to MeTube, in the quality you chose.</p>
-            <p data-cap="2" data-i18n="teaser2">Or open the popup: it lists every video on the page. Tick, send.</p>
+            <p data-cap="0" data-i18n="teaser0">Any video on YouTube.</p>
+            <p data-cap="1" data-i18n="teaser1">Hover it, click the button: it's on its way to MeTube, in the quality you chose.</p>
+            <p data-cap="2" data-i18n="teaser2">Or open the popup: the current video, and every other one on the page. Tick, send.</p>
             <p data-cap="3" data-i18n="teaser3">Then press Alt+Shift+M and watch it from MeTube, right on YouTube.</p>
             <p data-cap="4" data-i18n="teaser4">Watched once? Delete it from MeTube. Done.</p>
           </div>
@@ -198,19 +172,26 @@
       <section class="section" id="features">
         <header class="section-head">
           <p class="kicker" data-i18n="featKicker">What it does</p>
-          <h2 data-i18n="featTitle">Every way to send a video, and one way to watch it.</h2>
+          <h2 data-i18n="featTitle">One button on every video, and one place to watch it.</h2>
         </header>
         <div class="grid features">
+          <article class="card reveal">
+            <div class="card-art">
+              <div class="mini-thumb"><em class="t-quick show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10" /><path d="M7 10l5 5 5-5" /><path d="M5 19h14" /></svg><b>1080p</b></em></div>
+            </div>
+            <h3 data-i18n="featQuickTitle">Download button on videos</h3>
+            <p data-i18n="featQuickText">On thumbnails and on the video you're watching: one click sends it to MeTube in your format, the arrow offers the others. The button then shows the progress, and turns into <b>Play</b> once MeTube has the video.</p>
+          </article>
           <article class="card reveal">
             <div class="card-art">
               <div class="mini-menu">
                 <span data-i18n="menuVideo1080">Video · 1080p · MP4</span>
                 <span data-i18n="menuAudioM4a">Audio · M4A</span>
-                <span data-i18n="menuSubsFrEn">Subtitles · French + English (SRT)</span>
+                <span data-i18n="menuSubsFrEn">Subtitles · French + English</span>
               </div>
             </div>
             <h3 data-i18n="featMenuTitle">Right-click menu</h3>
-            <p data-i18n="featMenuText">One <b>MeTube</b> entry on links, pages, selected text and the YouTube player. Three blocks (video, audio, subtitles), with the entries, the one-click choices and the layout you decide.</p>
+            <p data-i18n="featMenuText">One <b>MeTube</b> entry on links, pages, selected text and the YouTube player, on any site: your formats in one click, the others under <b>Other qualities</b>.</p>
           </article>
           <article class="card reveal">
             <div class="card-art">
@@ -220,15 +201,22 @@
                 <span><i></i>Caminandes 3<b>✓</b></span>
               </div>
             </div>
-            <h3 data-i18n="featPopupTitle">Popup that scans the page</h3>
-            <p data-i18n="featPopupText">The toolbar button lists the videos, shorts and playlists linked from the current page, embedded players included, with their titles. Tick some or all, then send. <b>Audio only</b> is one toggle away.</p>
+            <h3 data-i18n="featPopupTitle">Popup: this video, and the others</h3>
+            <p data-i18n="featPopupText">The toolbar button shows the current video with its downloads, what MeTube is working on, and the other videos, shorts and playlists linked from the page. Prefer no popup? A setting makes the click download at once.</p>
           </article>
           <article class="card reveal">
             <div class="card-art">
               <div class="mini-player"><i class="bar"></i><b></b></div>
             </div>
             <h3 data-i18n="featPlayerTitle">Player on YouTube</h3>
-            <p data-i18n="featPlayerText">On a video page, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> opens the video from MeTube in an overlay: it resumes where you were, shows the download's progress if it's still running, and plays your subtitles.</p>
+            <p data-i18n="featPlayerText"><b>Play</b> on a thumbnail, or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> on a video page, opens MeTube's copy in an overlay: it resumes where you were, shows the download's progress if it's still running, and plays your subtitles.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-art">
+              <div class="mini-tab"><i></i><span>↓ 42% · Sintel (2010)</span></div>
+            </div>
+            <h3 data-i18n="featTabTitle">Progress in the tab's title</h3>
+            <p data-i18n="featTabText">Start a download, go to another tab: the YouTube tab's title says how far it is, then that it's done. The original title comes back afterwards.</p>
           </article>
           <article class="card reveal">
             <div class="card-art">
@@ -273,7 +261,7 @@
               <li><span data-i18n="installStep1">Open <code class="browser-url">chrome://extensions</code>.</span></li>
               <li><span data-i18n="installStep2">Turn on <b>Developer mode</b> (top-right toggle).</span></li>
               <li><span data-i18n="installStep3">Click <b>Load unpacked</b> and select the folder that contains <code>manifest.json</code>.</span></li>
-              <li><span data-i18n="installStep4">The settings page opens. Enter your MeTube URL, <b>Save</b>, <b>Allow</b>, <b>Test connection</b>.</span></li>
+              <li><span data-i18n="installStep4">The settings page opens. Enter your MeTube address, click <b>Connect</b>, then <b>Allow</b>.</span></li>
               <li data-browser="chrome"><span data-i18n="installStep5Chrome">Optional: click the puzzle icon and pin <b>MeTube Sender</b>, so its badge is always visible.</span></li>
               <li data-browser="arc"><span data-i18n="installStep5Arc">Pin the extension (extensions menu in the sidebar / URL bar) to reach the popup and see the badge. Arc rarely shows extension notifications: the badge and the popup show every result anyway.</span></li>
             </ol>
@@ -303,7 +291,7 @@
           <div class="grid two">
             <article class="card small reveal">
               <h3 data-i18n="shortcutTitle">Keyboard shortcut</h3>
-              <p data-i18n="shortcutText">The player's shortcut is <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> (<kbd>Option</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> on a Mac). To change it, or if another extension already took it, open <code class="browser-url">chrome://extensions</code><code>/shortcuts</code> and edit <b>Play the current YouTube video from MeTube</b>. The settings page shows the current shortcut and has a <b>Change shortcut</b> button.</p>
+              <p data-i18n="shortcutText">The player's shortcut is <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> (<kbd>Option</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> on a Mac). To change it, or if another extension already took it, open <code class="browser-url">chrome://extensions</code><code>/shortcuts</code> and edit <b>Play the current YouTube video from MeTube</b>. The settings show the current shortcut in the <b>Player</b> tab, with a <b>Change</b> button.</p>
             </article>
             <article class="card small reveal">
               <h3 data-i18n="updateTitle">Updating</h3>
@@ -317,39 +305,40 @@
       <section class="section" id="configure">
         <header class="section-head">
           <p class="kicker" data-i18n="confKicker">Configure</p>
-          <h2 data-i18n="confTitle">One URL, and you're connected.</h2>
-          <p class="section-lead" data-i18n="confLead">When you click <b>Save</b>, the browser asks for permission to access your MeTube host: click <b>Allow</b>. Then <b>Test connection</b> calls <code>/version</code> and shows the MeTube and yt-dlp versions it finds.</p>
+          <h2 data-i18n="confTitle">One address, and you're connected.</h2>
+          <p class="section-lead" data-i18n="confLead">Your formats at the top, used everywhere. Below, one tab per place where the extension acts, each with a live preview. Everything is saved as you change it; only the connection has a button: <b>Connect</b> asks the browser for access to your MeTube (click <b>Allow</b>), then shows the MeTube and yt-dlp versions it finds.</p>
         </header>
 
         <div class="configure">
           <div class="settings-mock" aria-hidden="true">
-            <div class="sm-head"><img src="icon.svg" alt="" width="22" height="22" /><b>MeTube Sender</b><span data-i18n="optSettingsTitle">Settings</span></div>
-            <label><span data-i18n="optBaseUrl">MeTube URL</span><i class="sm-input">https://metube.example.com</i></label>
-            <div class="sm-row">
-              <label><span data-i18n="optUsername">Username</span><i class="sm-input">alice</i></label>
-              <label><span data-i18n="optPassword">Password</span><i class="sm-input">••••••••••</i></label>
-            </div>
-            <div class="sm-row">
-              <label><span data-i18n="optDownloadType">Download type</span><i class="sm-seg"><b class="on" data-i18n="video">Video</b><b data-i18n="audio">Audio</b></i></label>
-              <label><span data-i18n="optFormat">Format</span><i class="sm-input">MP4 ▾</i></label>
-              <label><span data-i18n="optQuality">Quality</span><i class="sm-input">1080p ▾</i></label>
-            </div>
-            <div class="sm-actions">
-              <button class="btn small" type="button" id="test-conn" data-i18n="optTest">Test connection</button>
-              <span class="btn small primary" data-i18n="optSave">Save</span>
+            <div class="sm-head"><img src="icon.svg" alt="" width="22" height="22" /><b>MeTube Sender</b></div>
+            <div class="sm-body">
+              <div class="sm-row">
+                <label><span data-i18n="smVideo">Video</span><i class="sm-input">1080p ▾</i></label>
+                <label><span data-i18n="smAudio">Audio</span><i class="sm-input">M4A ▾</i></label>
+                <label><span data-i18n="smSubtitles">Subtitles</span><i class="sm-input">fr, en</i></label>
+              </div>
+              <div class="sm-tabs"><b data-i18n="tabThumbs">Thumbnails</b><b data-i18n="tabPlayer">Player</b><b data-i18n="tabMenu">Right-click</b><b data-i18n="tabIcon">Icon</b><b data-i18n="tabTitle">Browser tab</b><b class="on" data-i18n="tabServer">Connection</b></div>
+              <label><span data-i18n="optBaseUrl">MeTube address</span><i class="sm-input">https://metube.example.com</i></label>
+              <div class="sm-row">
+                <label><span data-i18n="optUsername">Username</span><i class="sm-input">alice</i></label>
+                <label><span data-i18n="optPassword">Password</span><i class="sm-input">••••••••••</i></label>
+              </div>
+              <button class="sm-connect" type="button" id="test-conn" data-i18n="optConnect">Connect</button>
               <span class="sm-result" id="test-result"></span>
             </div>
           </div>
 
           <dl class="settings">
-            <div><dt data-i18n="optBaseUrl">MeTube URL</dt><dd data-i18n="setUrl">e.g. <code>https://metube.example.com</code>. If MeTube runs under a path prefix (<code>URL_PREFIX</code>), include it: <code>https://example.com/metube</code>.</dd></div>
-            <div><dt data-i18n="setAuthName">Username / Password</dt><dd data-i18n="setAuth">Sent as <code>Authorization: Basic …</code> with every request, e.g. for Traefik <code>basicAuth</code>. Leave both empty if MeTube isn't behind auth.</dd></div>
-            <div><dt data-i18n="setAccessName">Access client ID / secret</dt><dd data-i18n="setAccess">A Cloudflare Access <b>service token</b>, sent as <code>CF-Access-Client-Id</code> and <code>CF-Access-Client-Secret</code> with every request, for a MeTube behind Cloudflare Access, whose sign-in page the extension cannot fill in. Create it under <b>Access controls → Service credentials</b>, and allow it on MeTube's application with a <b>Service Auth</b> policy (an <i>Allow</i> policy does not accept it). Leave both empty otherwise.</dd></div>
-            <div><dt data-i18n="setDefaultsName">Download type / Format / Quality</dt><dd data-i18n="setDefaults">Defaults for every send. Video: format Any or MP4, quality Best, 2160p … 240p or Worst. Audio: M4A, MP3 or Opus, with the qualities MeTube accepts for each format.</dd></div>
-            <div><dt data-i18n="setFolderName">Folder</dt><dd data-i18n="setFolder">Optional sub-folder of MeTube's download directory. MeTube must run with <code>CUSTOM_DIRS=true</code>, plus <code>CREATE_CUSTOM_DIRS=true</code> if the folder doesn't exist yet.</dd></div>
-            <div><dt data-i18n="optMenu">Right-click menu</dt><dd data-i18n="setMenu">Layout, where it appears, and the entries of each block. See <a href="#menu">Right-click menu</a>.</dd></div>
-            <div><dt data-i18n="optSubtitleLangs">Subtitle languages</dt><dd data-i18n="setLangs">Languages the player looks for, comma-separated (default <code>fr, en</code>). They must match the <code>subtitleslangs</code> MeTube downloads. The menu's subtitles block uses the same list.</dd></div>
-            <div><dt data-i18n="setEndName">When a video ends, offer to delete it</dt><dd data-i18n="setEnd">On by default. See <a href="#deleting">Deleting a video</a>.</dd></div>
+            <div><dt data-i18n="setDefaultsName">Your formats</dt><dd data-i18n="setDefaults">Used by every button, menu and shortcut. Video: Best, 2160p … 360p, in MP4 or any format. Audio: M4A, MP3, Opus, FLAC or WAV. Subtitles: language codes, in order (<code>fr, en</code>); the player looks for the same ones, so they must match the <code>subtitleslangs</code> MeTube downloads. Folder: an optional sub-folder of MeTube's download directory (MeTube needs <code>CUSTOM_DIRS=true</code>, plus <code>CREATE_CUSTOM_DIRS=true</code> if the folder doesn't exist yet).</dd></div>
+            <div><dt data-i18n="tabThumbs">Thumbnails</dt><dd data-i18n="setThumbs">The button on thumbnails: on or off, which corner, on hover or always.</dd></div>
+            <div><dt data-i18n="tabPlayer">Player</dt><dd data-i18n="setPlayer">The button on the video you're watching: in the control bar, under the video, or none. The player's shortcut, and whether it offers to delete a video once watched (on by default, see <a href="#deleting">Deleting a video</a>).</dd></div>
+            <div><dt data-i18n="tabMenu">Right-click</dt><dd data-i18n="setMenu">Whether it shows, and what it offers: video, audio, subtitles, <b>Play here</b>. See <a href="#menu">Right-click menu</a>.</dd></div>
+            <div><dt data-i18n="tabIcon">Icon</dt><dd data-i18n="setIcon">What a click on the extension's icon does: open the popup, or download the tab's video at once.</dd></div>
+            <div><dt data-i18n="tabTitle">Browser tab</dt><dd data-i18n="setTitle">Progress in the YouTube tab's title, on or off.</dd></div>
+            <div><dt data-i18n="tabServer">Connection</dt><dd data-i18n="setUrl">The MeTube address, e.g. <code>https://metube.example.com</code>. If MeTube runs under a path prefix (<code>URL_PREFIX</code>), include it: <code>https://example.com/metube</code>.</dd></div>
+            <div><dt data-i18n="setAuthName">Protection: password</dt><dd data-i18n="setAuth">Sent as <code>Authorization: Basic …</code> with every request, e.g. for Traefik <code>basicAuth</code>.</dd></div>
+            <div><dt data-i18n="setAccessName">Protection: Cloudflare Access</dt><dd data-i18n="setAccess">A Cloudflare Access <b>service token</b>, sent as <code>CF-Access-Client-Id</code> and <code>CF-Access-Client-Secret</code> with every request, for a MeTube behind Cloudflare Access, whose sign-in page the extension cannot fill in. Create it under <b>Access controls → Service credentials</b>, and allow it on MeTube's application with a <b>Service Auth</b> policy (an <i>Allow</i> policy does not accept it).</dd></div>
           </dl>
         </div>
         <p class="note" data-i18n="confPrivacy">All settings, including the password and the Access client secret, are stored in this browser's extension storage (<code>chrome.storage.local</code>). They are never sent anywhere except to your MeTube host.</p>
@@ -359,24 +348,16 @@
       <section class="section" id="menu">
         <header class="section-head">
           <p class="kicker" data-i18n="menuKicker">Right-click menu</p>
-          <h2 data-i18n="menuTitle">Your menu, your layout.</h2>
-          <p class="section-lead" data-i18n="menuLead">Right-click a link, a page, selected text, or a YouTube video (second right-click on the player: the first one opens YouTube's own menu, which extensions can't change). Pick a layout below to see what the <b>MeTube</b> entry offers.</p>
+          <h2 data-i18n="menuTitle">Your formats first, everything else one level down.</h2>
+          <p class="section-lead" data-i18n="menuLead">Right-click a link, a page, selected text, or a YouTube video (second right-click on the player: the first one opens YouTube's own menu, which extensions can't change).</p>
         </header>
 
         <div class="menu-demo">
           <div class="menu-controls">
-            <div class="segmented" role="radiogroup" aria-label="Layout" id="layout">
-              <label><input type="radio" name="layout" value="hybrid" checked /><span data-i18n="layoutHybrid">Hybrid</span></label>
-              <label><input type="radio" name="layout" value="flat" /><span data-i18n="layoutFlat">Flat</span></label>
-              <label><input type="radio" name="layout" value="submenus" /><span data-i18n="layoutSubmenus">Submenus</span></label>
-            </div>
-            <p class="menu-help" id="layout-help"></p>
             <ul class="menu-notes">
-              <li data-i18n="menuNoteBlocks"><b>Blocks</b>: video (MP4 or any format, qualities from Best to 360p), audio (M4A, MP3 320/192/128, Opus, FLAC, WAV), subtitles (SRT, VTT or TXT, one download per language). Each block can be turned off and has its one-click choice.</li>
-              <li data-i18n="menuNoteContexts"><b>Show MeTube on</b>: pages, links, selected text, the video player. A text selection sends every YouTube link in it, <code>&lt;a&gt;</code> links and URLs written out as plain text alike, without duplicates.</li>
-              <li data-i18n="menuNoteExtras"><b>Other entries</b>: settings at the top or the bottom, <b>Open MeTube</b>, <b>Play here</b>, and the extension icon's own menu (play, download video/audio/subtitles, open MeTube for the current tab).</li>
-              <li data-i18n="menuNoteSubs"><b>Subtitle files</b>: the subtitles block asks MeTube for the subtitle file alone. Hand-made subtitles when the video has some, YouTube's automatic ones otherwise.</li>
-              <li data-i18n="menuNotePlace">Chrome places the MeTube entry itself, near <b>Inspect</b>: no extension can put it at the very top. The extension icon's menu is the one place where its entries come first.</li>
+              <li data-i18n="menuNoteContexts"><b>On selected text</b>, it sends every YouTube link in it, <code>&lt;a&gt;</code> links and URLs written out as plain text alike, without duplicates.</li>
+              <li data-i18n="menuNoteSubs"><b>Subtitles</b> are files of their own, in SRT, one per language: hand-made when the video has some, YouTube's automatic ones otherwise.</li>
+              <li data-i18n="menuNotePlace"><b>The extension icon</b> has the same downloads on right-click, for the current tab. In a page's menu, Chrome places the MeTube entry itself, near <b>Inspect</b>: no extension can put it at the very top.</li>
             </ul>
           </div>
           <div class="menu-stage">
@@ -390,13 +371,13 @@
         <header class="section-head">
           <p class="kicker" data-i18n="playerKicker">Player on YouTube</p>
           <h2 data-i18n="playerTitle">Watch it from MeTube, without leaving YouTube.</h2>
-          <p class="section-lead" data-i18n="playerLead">On a <code>youtube.com/watch?v=…</code> page, press the shortcut or click <b>Play</b> in the popup. The overlay pauses YouTube's player, notes where you were, and looks the video up in MeTube's history by video ID. Then:</p>
+          <p class="section-lead" data-i18n="playerLead">Click <b>Play</b> on a thumbnail MeTube already has, or press the shortcut on a <code>youtube.com/watch?v=…</code> page; <b>Play here</b> is in the popup and the right-click menu too. The overlay pauses YouTube's player, notes where you were, and looks the video up in MeTube's history by video ID. Then:</p>
         </header>
 
         <div class="grid four states">
           <article class="card state reveal"><i class="dot ok"></i><h3 data-i18n="stateDoneTitle">Already downloaded</h3><p data-i18n="stateDoneText">Plays the file. If you had watched more than 5 seconds on YouTube, it starts from there.</p></article>
           <article class="card state reveal"><i class="dot accent"></i><h3 data-i18n="stateQueuedTitle">Queued or downloading</h3><p data-i18n="stateQueuedText">Shows the progress, refreshed every 2 seconds, and starts playing when the download finishes.</p></article>
-          <article class="card state reveal"><i class="dot warn"></i><h3 data-i18n="stateNewTitle">Not in MeTube</h3><p data-i18n="stateNewText">Adds it with your default options, then shows the progress.</p></article>
+          <article class="card state reveal"><i class="dot warn"></i><h3 data-i18n="stateNewTitle">Not in MeTube</h3><p data-i18n="stateNewText">Adds it in your format, then shows the progress.</p></article>
           <article class="card state reveal"><i class="dot err"></i><h3 data-i18n="stateFailedTitle">Failed in MeTube</h3><p data-i18n="stateFailedText">Shows MeTube's error (private, age-restricted, removed…), with <b>Try again</b>.</p></article>
         </div>
 
@@ -427,7 +408,7 @@
 
         <details class="more reveal">
           <summary data-i18n="authHowTitle">How the video gets past basic auth</summary>
-          <p data-i18n="authHowText">A <code>&lt;video&gt;</code> element can't send an <code>Authorization</code> header. The extension adds one with a <code>declarativeNetRequest</code> rule, rebuilt whenever you save the settings. The rule only applies to <b>GET</b> requests for media, started by the extension's own player, to your MeTube URL. Requests made by YouTube or any other site never get your credentials, so a web page can't use them to add or delete downloads. Every other request (<code>/history</code>, <code>/add</code>, subtitle files) is sent by the service worker.</p>
+          <p data-i18n="authHowText">A <code>&lt;video&gt;</code> element can't send an <code>Authorization</code> header. The extension adds one with a <code>declarativeNetRequest</code> rule, rebuilt whenever the settings change. The rule only applies to <b>GET</b> requests for media, started by the extension's own player, to your MeTube URL. Requests made by YouTube or any other site never get your credentials, so a web page can't use them to add or delete downloads. Every other request (<code>/history</code>, <code>/add</code>, subtitle files) is sent by the service worker.</p>
         </details>
       </section>
 
@@ -458,9 +439,9 @@
           </article>
           <article class="card reveal">
             <h3 data-i18n="srvEntryTitle">One entry per video</h3>
-            <p data-i18n="srvEntryText">MeTube keeps one history entry per video URL. Downloading the audio or the subtitles of a video that's already downloaded replaces its entry (the video file stays on disk); the player then no longer finds the video and would download it again. For subtitles to watch with, prefer <code>YTDL_OPTIONS</code>; use the menu's subtitles block to get the files themselves.</p>
+            <p data-i18n="srvEntryText">MeTube keeps one history entry per video URL. Downloading the audio or the subtitles of a video that's already downloaded replaces its entry (the video file stays on disk); the player then no longer finds the video and would download it again. For subtitles to watch with, prefer <code>YTDL_OPTIONS</code>; use the menu's subtitles entry to get the files themselves.</p>
             <h3 data-i18n="srvFormatsTitle">Formats</h3>
-            <p data-i18n="srvFormatsText">The browser must be able to play the file. MP4 (H.264/AAC) and WebM play everywhere. If you get <i>can't play this file</i>, set the default video format to <b>MP4</b> in the settings.</p>
+            <p data-i18n="srvFormatsText">The browser must be able to play the file. MP4 (H.264/AAC) and WebM play everywhere. If you get <i>can't play this file</i>, set the video format to <b>MP4</b> in the settings.</p>
           </article>
         </div>
 
@@ -508,16 +489,17 @@
           <details class="reveal"><summary><i data-i18n="ts3q">Not found (404)</i></summary><p data-i18n="ts3a">The URL is missing MeTube's path prefix, or points to the wrong service.</p></details>
           <details class="reveal"><summary><i data-i18n="ts4q">MeTube rejected the request (400): …</i></summary><p data-i18n="ts4a">MeTube refused the options; the reason comes from MeTube. Example: a folder was set but <code>CUSTOM_DIRS</code> is off.</p></details>
           <details class="reveal"><summary><i data-i18n="ts5q">did not answer with JSON</i></summary><p data-i18n="ts5a">Something other than MeTube answered, such as a login page from Authelia or Authentik, or a proxy error page. Basic auth and a Cloudflare Access service token are the only login methods this extension supports.</p></details>
-          <details class="reveal"><summary><i data-i18n="tsRedirQ">redirected the request</i></summary><p data-i18n="tsRedirA">A sign-in page is in front of MeTube. Behind Cloudflare Access, set a service token in the settings (<b>Access client ID / secret</b>, above); otherwise check the URL starts with <code>https://</code>.</p></details>
-          <details class="reveal"><summary><i data-i18n="ts6q">not allowed to access …</i></summary><p data-i18n="ts6a">Open the settings and click <b>Save</b>, then <b>Allow</b>. If no prompt appears, go to the extension's <b>Details</b> page → <b>Site access</b> and add your MeTube site.</p></details>
-          <details class="reveal"><summary><span data-i18n="tsPopup">Popup:</span> <i data-i18n="ts7q">Can't scan this page</i></summary><p data-i18n="ts7a">Browser pages (<code>chrome://</code>, <code>arc://</code>, the Web Store) can't be read by extensions. <b>Send page</b> still works for normal web pages.</p></details>
+          <details class="reveal"><summary><i data-i18n="tsRedirQ">redirected the request</i></summary><p data-i18n="tsRedirA">A sign-in page is in front of MeTube. Behind Cloudflare Access, set a service token in the settings (<b>Connection</b> → <b>Cloudflare Access</b>); otherwise check the URL starts with <code>https://</code>.</p></details>
+          <details class="reveal"><summary><i data-i18n="ts6q">not allowed to access …</i></summary><p data-i18n="ts6a">Open the settings, tab <b>Connection</b>, and click <b>Connect</b>, then <b>Allow</b>. If no prompt appears, go to the extension's <b>Details</b> page → <b>Site access</b> and add your MeTube site.</p></details>
+          <details class="reveal"><summary><span data-i18n="tsPopup">Popup:</span> <i data-i18n="ts7q">Can't scan this page</i></summary><p data-i18n="ts7a">Browser pages (<code>chrome://</code>, <code>arc://</code>, the Web Store) can't be read by extensions. On a normal web page, <b>Download</b> still sends the page itself.</p></details>
           <details class="reveal"><summary><span data-i18n="tsPlayer">Player:</span> <i data-i18n="ts8q">MeTube couldn't download this video</i></summary><p data-i18n="ts8a">MeTube's own error is shown below it (private, age-restricted, removed…). <b>Try again</b> re-adds the video.</p></details>
           <details class="reveal"><summary><span data-i18n="tsPlayer">Player:</span> <i data-i18n="ts9q">the file isn't on the server anymore</i></summary><p data-i18n="ts9a">The download was deleted from disk but is still in MeTube's history. <b>Download again</b> re-adds it.</p></details>
           <details class="reveal"><summary><span data-i18n="tsPlayer">Player:</span> <i data-i18n="ts10q">won't load http:// video</i></summary><p data-i18n="ts10a">Serve MeTube over HTTPS (see <a href="#server">Server setup</a>).</p></details>
-          <details class="reveal"><summary><span data-i18n="tsPlayer">Player:</span> <i data-i18n="ts11q">can't play this file</i></summary><p data-i18n="ts11a">The browser doesn't support the file's format. Set the default video format to <b>MP4</b>.</p></details>
+          <details class="reveal"><summary><span data-i18n="tsPlayer">Player:</span> <i data-i18n="ts11q">can't play this file</i></summary><p data-i18n="ts11a">The browser doesn't support the file's format. Set the video format to <b>MP4</b> in the settings.</p></details>
           <details class="reveal"><summary><span data-i18n="tsPlayer">Player:</span> <i data-i18n="ts12q">no subtitles</i></summary><p data-i18n="ts12a">Check <code>YTDL_OPTIONS</code> (see <a href="#server">Server setup</a>), and that the languages match. Videos downloaded before the change have none.</p></details>
           <details class="reveal"><summary><span data-i18n="tsPlayer">Player:</span> <i data-i18n="ts13q">the server kept the file</i></summary><p data-i18n="ts13a">MeTube removed the entry but not the file: run it with <code>DELETE_FILE_ON_TRASHCAN=ask</code>.</p></details>
-          <details class="reveal"><summary><i data-i18n="ts14q">A menu entry is missing</i></summary><p data-i18n="ts14a">Check <b>Right-click menu</b> in the settings (block turned off, quality not selected, context unchecked). Subtitles need at least one <b>Subtitle language</b>.</p></details>
+          <details class="reveal"><summary><i data-i18n="ts16q">No button on YouTube's videos</i></summary><p data-i18n="ts16a">Reload the YouTube page. Then check the <b>Thumbnails</b> and <b>Player</b> tabs in the settings, and that the extension may run on YouTube (<b>Details</b> → <b>Site access</b>).</p></details>
+          <details class="reveal"><summary><i data-i18n="ts14q">A menu entry is missing</i></summary><p data-i18n="ts14a">Check the <b>Right-click</b> tab in the settings. Subtitles need at least one language in <b>Your formats</b>.</p></details>
           <details class="reveal"><summary><i data-i18n="ts15q">The shortcut does nothing</i></summary><p data-i18n="ts15a">Another extension may use it: set a different one (see <a href="#install">Keyboard shortcut</a>). It only works on <code>youtube.com/watch?v=…</code> pages.</p></details>
         </div>
       </section>
@@ -527,16 +509,16 @@
         <header class="section-head">
           <p class="kicker" data-i18n="privKicker">Permissions and privacy</p>
           <h2 data-i18n="privTitle">Nothing leaves your browser, except toward your MeTube.</h2>
-          <p class="section-lead" data-i18n="privLead">Every network call is made by the background service worker, never by the pages you visit. The player page is the only file YouTube pages can load from the extension.</p>
+          <p class="section-lead" data-i18n="privLead">Every call to MeTube is made by the background service worker, never by the pages you visit. The player page is the only file YouTube pages can load from the extension.</p>
         </header>
         <ul class="perms">
           <li class="reveal"><code>contextMenus</code><span data-i18n="permMenus">The right-click menus, including the extension icon's.</span></li>
           <li class="reveal"><code>storage</code><span data-i18n="permStorage">Saving settings, and remembering the last error for the popup.</span></li>
-          <li class="reveal"><code>scripting</code> + <code>activeTab</code><span data-i18n="permScripting">Reading links from the current tab, and opening the player on it, only after you open the popup, use a menu item or press the shortcut.</span></li>
+          <li class="reveal"><code>scripting</code> + <code>activeTab</code><span data-i18n="permScripting">Reading the current tab's links, and opening the player on it, only after you click something of the extension or press the shortcut.</span></li>
           <li class="reveal"><code>notifications</code><span data-i18n="permNotif">Result notifications, when the browser shows them.</span></li>
           <li class="reveal"><code>declarativeNetRequestWithHostAccess</code><span data-i18n="permDnr">The rule that adds your credentials to the player's video requests. Unlike <code>declarativeNetRequest</code>, it only acts on hosts you granted, and adds no install warning.</span></li>
-          <li class="reveal"><code>https://*.youtube.com/*</code><span data-i18n="permYoutube">Scanning YouTube pages for links, and opening the player there.</span></li>
-          <li class="reveal"><span class="perm-host" data-i18n="permHostName">Your MeTube host</span><span data-i18n="permHost">Optional, requested on Save. Sending requests to MeTube.</span></li>
+          <li class="reveal"><code>https://*.youtube.com/*</code><span data-i18n="permYoutube">The download button on YouTube's videos and the progress in the tab's title, shown on every YouTube page; reading its links, and opening the player there. YouTube's pages never receive your MeTube address nor your credentials.</span></li>
+          <li class="reveal"><span class="perm-host" data-i18n="permHostName">Your MeTube host</span><span data-i18n="permHost">Optional, requested on Connect. Sending requests to MeTube.</span></li>
         </ul>
       </section>
 
@@ -567,13 +549,13 @@ scripts/build.sh 1.2.0   # or with a given version</code></pre>
           <summary data-i18n="devTreeTitle">Where things are</summary>
           <pre class="code tree"><code>manifest.json
 background.js            <span data-i18n="treeBackground">service worker entry: registers listeners, routes messages</span>
-sw/                      <span data-i18n="treeSw">menus, sending, feedback, player requests, the auth rule</span>
-lib/                     <span data-i18n="treeLib">settings, i18n, menu model, MeTube API client, history, YouTube URLs</span>
-content/overlay-host.js  <span data-i18n="treeContent">injected into YouTube on demand: the overlay iframe, pause, navigation</span>
+sw/                      <span data-i18n="treeSw">menus, sending, download status, feedback, player requests, the auth rule</span>
+lib/                     <span data-i18n="treeLib">settings, formats, i18n, menu model, MeTube API client, history, YouTube URLs</span>
+content/                 <span data-i18n="treeContent">on YouTube: the download button, the tab's title, and the overlay iframe</span>
 overlay/                 <span data-i18n="treeOverlay">the player page shown in that iframe</span>
-popup/  options/  ui/    <span data-i18n="treeUi">toolbar popup, settings page, shared dark theme</span>
+popup/  options/  ui/    <span data-i18n="treeUi">toolbar popup, settings page, shared look</span>
 _locales/                <span data-i18n="treeLocales">English (default) and French messages</span>
-vendor/media-chrome/     <span data-i18n="treeVendor">Media Chrome (MIT), unmodified ES modules</span>
+vendor/                  <span data-i18n="treeVendor">Media Chrome (MIT) and the Archivo font (OFL), unmodified</span>
 tests/                   <span data-i18n="treeTests">URL handling, history matching, menus, messages, the manifest, this site</span>
 docs/                    <span data-i18n="treeDocs">this website (GitHub Pages)</span></code></pre>
         </details>

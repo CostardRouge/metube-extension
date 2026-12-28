@@ -1,5 +1,6 @@
-import { describeOptions, downloadOptions, loadSettings } from '../lib/config.js';
-import { localizePage, t, tn } from '../lib/i18n.js';
+import { loadSettings } from '../lib/config.js';
+import { downloadFor } from '../lib/formats.js';
+import { formatPercent, localizePage, t, tn } from '../lib/i18n.js';
 import { normalizeUrl, parseYouTubeUrl, watchVideoId } from '../lib/youtube.js';
 
 const $ = (id) => document.getElementById(id);
@@ -11,26 +12,38 @@ const els = {
   notice: $('notice'),
   noticeText: $('notice-text'),
   noticeClose: $('notice-close'),
+  thumb: $('thumb'),
   pageTitle: $('page-title'),
   pageUrl: $('page-url'),
-  sendPage: $('send-page'),
+  pageState: $('page-state'),
+  sendVideo: $('send-video'),
+  sendVideoLabel: $('send-video-label'),
+  sendAudio: $('send-audio'),
+  sendAudioLabel: $('send-audio-label'),
+  sendSubtitles: $('send-subtitles'),
   playPage: $('play-page'),
+  queue: $('queue'),
+  linksToggle: $('links-toggle'),
+  linksAction: $('links-action'),
+  linksBody: $('links-body'),
   count: $('count'),
+  selected: $('selected'),
   selectAll: $('select-all'),
   selectNone: $('select-none'),
   list: $('list'),
-  empty: $('empty'),
   audioOnly: $('audio-only'),
-  defaults: $('defaults'),
+  audioOnlyLabel: $('audio-only-label'),
   sendSelected: $('send-selected'),
 };
+const SEND_BUTTONS = [els.sendVideo, els.sendAudio, els.sendSubtitles];
+const QUEUE_MS = 2000;
 
 const state = {
   settings: null,
   tab: null,
   pageUrl: null,
+  videoId: null,
   items: [],
-  scanned: false,
   busy: false,
   lastClicked: -1,
 };
@@ -78,8 +91,8 @@ function displayUrl(url) {
 
 function cleanPageTitle(title, url) {
   if (!parseYouTubeUrl(url)) return title;
-  // "(3) Some video - YouTube" → "Some video"
-  return title.replace(/^\(\d+\+?\)\s*/, '').replace(/\s+-\s+YouTube(?: Music)?$/, '');
+  // "↓ 42 % · (3) Some video - YouTube" → "Some video"
+  return title.replace(/^(?:↓ [^·]{1,8} · |✓ )/, '').replace(/^\(\d+\+?\)\s*/, '').replace(/\s+-\s+YouTube(?: Music)?$/, '');
 }
 
 function showNotice(text, kind = '') {
@@ -97,37 +110,82 @@ function updateControls() {
   const boxes = checkboxes();
   const checked = boxes.filter((box) => box.checked).length;
 
-  els.sendPage.disabled = state.busy || !configured || !state.pageUrl;
-  els.playPage.disabled = !configured;
+  for (const button of SEND_BUTTONS) button.disabled = state.busy || !configured || !state.pageUrl;
+  if (configured && !downloadFor(state.settings, 'subtitles')) els.sendSubtitles.disabled = true;
+  els.playPage.disabled = !configured || !watchVideoId(state.tab?.url);
   els.sendSelected.disabled = state.busy || !configured || checked === 0;
   els.selectAll.disabled = state.busy || boxes.length === 0 || checked === boxes.length;
   els.selectNone.disabled = state.busy || checked === 0;
+  els.selected.textContent = checked ? tn('popupSelectedCount', checked) : '';
   if (!state.busy) els.sendSelected.textContent = checked ? tn('popupSendCount', checked) : t('popupSendSelected');
-
-  if (state.scanned && state.items.length) {
-    const parts = [tn('popupLinkCount', state.items.length)];
-    if (checked) parts.push(tn('popupSelectedCount', checked));
-    els.count.textContent = parts.join(' · ');
-  }
 }
 
-function renderDefaults() {
-  if (!state.settings?.baseUrl) {
-    els.defaults.textContent = t('popupDefaultsNotConfigured');
-    return;
-  }
-  const options = downloadOptions(state.settings, { audio: els.audioOnly.checked });
-  els.defaults.textContent = describeOptions(options);
+function renderFormats() {
+  const { settings } = state;
+  els.sendVideoLabel.textContent = t('popupDownload', downloadFor(settings, 'video').label);
+  els.sendAudioLabel.textContent = downloadFor(settings, 'audio').short;
+  els.audioOnlyLabel.textContent = t('popupAudioOnly', downloadFor(settings, 'audio').short);
+  els.sendSubtitles.title = downloadFor(settings, 'subtitles')?.label ?? t('errNoLanguages');
 }
 
 function renderCurrentPage() {
   const { tab } = state;
+  const link = tab?.url ? parseYouTubeUrl(tab.url) : null;
   state.pageUrl = tab?.url ? normalizeUrl(tab.url) : null;
+  state.videoId = link && link.kind !== 'playlist' ? link.id : null;
   els.pageTitle.textContent = tab?.title ? cleanPageTitle(tab.title, tab.url) : t('popupUntitled');
   els.pageTitle.title = els.pageTitle.textContent;
   els.pageUrl.textContent = state.pageUrl ? displayUrl(state.pageUrl) : t('popupCantSend');
   els.pageUrl.title = state.pageUrl ?? '';
-  els.playPage.hidden = !watchVideoId(tab?.url);
+  if (state.videoId) {
+    els.thumb.addEventListener('load', () => {
+      els.thumb.hidden = false;
+    });
+    els.thumb.referrerPolicy = 'no-referrer';
+    els.thumb.src = `https://i.ytimg.com/vi/${state.videoId}/mqdefault.jpg`;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// What MeTube is working on, refreshed while the popup is open
+
+function renderJob({ title, text, percent }) {
+  const row = document.createElement('div');
+  row.className = 'job';
+  const name = document.createElement('span');
+  name.className = 'title';
+  name.textContent = title;
+  name.title = title;
+  const value = document.createElement('b');
+  value.textContent = percent === null ? '…' : formatPercent(Math.floor(percent));
+  value.title = text;
+  const track = document.createElement('div');
+  track.className = 'track';
+  const bar = document.createElement('i');
+  bar.style.width = `${percent ?? 0}%`;
+  track.append(bar);
+  row.append(name, value, track);
+  return row;
+}
+
+async function followQueue() {
+  const res = await chrome.runtime.sendMessage({ type: 'queue', videoId: state.videoId }).catch(() => null);
+  if (res?.ok) {
+    const { items, more, current } = res;
+    els.queue.replaceChildren(...items.map(renderJob));
+    if (more) {
+      const rest = document.createElement('div');
+      rest.className = 'muted';
+      rest.textContent = tn('popupQueueMore', more);
+      els.queue.append(rest);
+    }
+    els.queue.hidden = items.length === 0;
+    const inMeTube = current?.state === 'finished';
+    els.pageState.hidden = !inMeTube;
+    els.pageState.textContent = inMeTube ? t('popupInMeTube') : '';
+  }
+  // A server that doesn't answer isn't asked again and again.
+  setTimeout(followQueue, res?.ok ? QUEUE_MS : QUEUE_MS * 10);
 }
 
 async function playInOverlay() {
@@ -187,14 +245,20 @@ function renderItem(item, index) {
 }
 
 function renderList(emptyMessage) {
-  state.scanned = true;
   const { items } = state;
   els.list.replaceChildren(...items.map(renderItem));
-  els.list.hidden = items.length === 0;
-  els.empty.hidden = items.length > 0;
-  els.empty.textContent = emptyMessage;
-  if (!items.length) els.count.textContent = t('popupNoLinks');
+  els.linksToggle.disabled = items.length === 0;
+  if (!items.length) els.count.textContent = emptyMessage;
+  else els.count.textContent = state.videoId ? tn('popupOtherCount', items.length) : tn('popupLinkCount', items.length);
+  // Without a video of its own, the page's list is what the popup is for.
+  if (items.length && !state.videoId) toggleList(true);
   updateControls();
+}
+
+function toggleList(open = els.linksBody.hidden) {
+  els.linksBody.hidden = !open;
+  els.linksToggle.setAttribute('aria-expanded', String(open));
+  els.linksAction.textContent = open ? t('popupHide') : t('popupChoose');
 }
 
 function collectLinks(rawLinks) {
@@ -206,7 +270,8 @@ function collectLinks(rawLinks) {
     if (!existing) byKey.set(link.key, { ...link, title, score });
     else if (score > existing.score) Object.assign(existing, { title, score });
   }
-  return [...byKey.values()];
+  // The page's own video has the big button.
+  return [...byKey.values()].filter((link) => link.kind === 'playlist' || link.id !== state.videoId);
 }
 
 async function scan() {
@@ -226,15 +291,22 @@ async function scan() {
 
 function setBusy(busy, button) {
   state.busy = busy;
+  if (button) button.setAttribute('aria-busy', String(busy));
+  const label = button?.querySelector('span') ?? button;
   if (busy && button) {
-    button.dataset.label = button.textContent;
-    const spinner = document.createElement('span');
-    spinner.className = 'spinner';
-    button.replaceChildren(spinner, document.createTextNode(t('popupSending')));
+    button.dataset.label = label.textContent;
+    label.textContent = t('popupSending');
   } else if (button?.dataset.label) {
-    button.textContent = button.dataset.label;
+    label.textContent = button.dataset.label;
   }
   updateControls();
+}
+
+/** One result per link: subtitles make one request per language. */
+function perLink(results) {
+  const byUrl = new Map();
+  for (const result of results) if (!byUrl.has(result.url) || !result.ok) byUrl.set(result.url, result);
+  return [...byUrl.values()];
 }
 
 function markResults(results) {
@@ -252,13 +324,12 @@ function markResults(results) {
   }
 }
 
-async function send(urls, button) {
-  const audio = els.audioOnly.checked;
+async function send(urls, button, kind) {
   els.notice.hidden = true;
   setBusy(true, button);
   let response;
   try {
-    response = await chrome.runtime.sendMessage({ type: 'send', urls, audio });
+    response = await chrome.runtime.sendMessage({ type: 'send', urls, kind, tabId: state.tab?.id });
   } catch (err) {
     response = { ok: false, error: err.message };
   }
@@ -268,31 +339,39 @@ async function send(urls, button) {
     showNotice(response?.error ?? t('errNoAnswer'), 'error');
     return;
   }
-  const { results } = response;
+  const results = perLink(response.results);
   markResults(results);
   updateControls();
 
   const failed = results.filter((r) => !r.ok);
-  const sent = results.length - failed.length;
   if (!failed.length) {
-    showNotice(audio ? tn('popupSentAudioCount', sent) : tn('popupSentCount', sent), 'ok');
+    showNotice(tn('popupSentCount', results.length), 'ok');
   } else {
     const prefix = results.length === 1 ? t('popupNotSent') : t('countFailed', failed.length, results.length);
     showNotice(t('withReason', prefix, failed[0].error), 'error');
-    // The error is on screen now: clear the red badge.
-    chrome.action.setBadgeText({ text: '' });
+    failureSeen();
   }
 }
 
+// The error is on screen now: clear the red badge.
+function failureSeen() {
+  chrome.action.setBadgeText({ text: '' });
+  chrome.runtime.sendMessage({ type: 'popup:seen' }).catch(() => {});
+}
+
 async function showLastFailure() {
-  if ((await chrome.action.getBadgeText({})) !== '!') return;
+  if ((await chrome.action.getBadgeText({})) !== '!') {
+    // Opened from the icon's menu, or from a click: the icon goes back to its setting.
+    chrome.runtime.sendMessage({ type: 'popup:seen' }).catch(() => {});
+    return;
+  }
   const { lastResult } = await chrome.storage.session.get('lastResult');
   if (lastResult?.failed?.length) {
     const { failed, total } = lastResult;
     const prefix = total === 1 ? t('popupLastFailed') : t('popupLastCountFailed', failed.length, total);
     showNotice(t('withReason', prefix, failed[0].error), 'error');
   }
-  chrome.action.setBadgeText({ text: '' });
+  failureSeen();
 }
 
 function openOptions() {
@@ -310,7 +389,7 @@ function wireEvents() {
   els.noticeClose.addEventListener('click', () => {
     els.notice.hidden = true;
   });
-  els.audioOnly.addEventListener('change', renderDefaults);
+  els.linksToggle.addEventListener('click', () => toggleList());
 
   els.selectAll.addEventListener('click', () => {
     for (const box of checkboxes()) box.checked = true;
@@ -334,31 +413,38 @@ function wireEvents() {
     updateControls();
   });
 
-  els.sendPage.addEventListener('click', () => send([state.pageUrl], els.sendPage));
+  for (const button of SEND_BUTTONS) {
+    button.addEventListener('click', () => send([state.pageUrl], button, button.dataset.kind));
+  }
   els.playPage.addEventListener('click', playInOverlay);
   els.sendSelected.addEventListener('click', () => {
     const urls = checkboxes()
       .filter((box) => box.checked)
       .map((box) => state.items[Number(box.dataset.index)].url);
-    send(urls, els.sendSelected);
+    send(urls, els.sendSelected, els.audioOnly.checked ? 'audio' : 'video');
   });
 }
 
 async function init() {
   localizePage();
   wireEvents();
-  const [settings, [tab]] = await Promise.all([
+  // In a window of its own (sw/icon.js), the tab is named in the address.
+  const tabId = Number(new URLSearchParams(location.search).get('tab'));
+  const [settings, tab] = await Promise.all([
     loadSettings(),
-    chrome.tabs.query({ active: true, currentWindow: true }),
+    tabId
+      ? chrome.tabs.get(tabId).catch(() => null)
+      : chrome.tabs.query({ active: true, currentWindow: true }).then(([active]) => active),
   ]);
   state.settings = settings;
   state.tab = tab;
 
   els.setup.hidden = Boolean(settings.baseUrl);
   els.openMetube.hidden = !settings.baseUrl;
-  renderDefaults();
+  renderFormats();
   renderCurrentPage();
   updateControls();
+  if (settings.baseUrl) followQueue();
   await showLastFailure();
   await scan();
 }

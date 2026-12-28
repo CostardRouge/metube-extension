@@ -19,12 +19,13 @@ The memory was opened on 2026-10-17, three weeks into the project, and seeded fr
 
 - 2026-10-17 — **Answers in French, short, results first.** He does not want the implementation detailed before he has something to try. **How to apply**: end a task with what to load and click in Chrome or Arc; keep the how in the commit bodies and the pull request.
 - 2026-10-17 — **He does not write code and tests by hand**, in Chrome and Arc, against his own MeTube behind Traefik basic auth. What costs is his time (reloading the extension, trying it on real videos, decisions), not code volume.
-- 2026-10-17 — **He picks among mockups.** The right-click menu (variant C, plus the icon menu E) and deleting from the player were chosen from options shown to him first (#5). **How to apply**: for a visible change with more than one sensible shape, show two or three options before building one.
+- 2026-10-17 — **He picks among mockups.** The right-click menu (variant C, plus the icon menu E) and deleting from the player were chosen from options shown to him first (#5); on 2026-12-28 the settings page and the look were chosen the same way, from a clickable mockup. **How to apply**: for a visible change with more than one sensible shape, show two or three options before building one.
 
 ## Direction in five lines
 
 - A personal tool first: send what is on screen to his MeTube in one gesture, and watch MeTube's copy in place of YouTube's player.
 - Plain files, no build step, no dependency, no remote code: what is in the repo is what the browser runs (Manifest V3).
+- One set of formats, and one settings tab per place where the extension acts, each with its preview; few options (owner, 2026-12-28).
 - Credentials never reach a page: the service worker makes the calls, and the player's media gets its header from a rule scoped to the extension.
 - Touch YouTube as little as possible, so its redesigns do not break the extension.
 - English and French everywhere, the extension and its website alike.
@@ -37,8 +38,9 @@ The memory was opened on 2026-10-17, three weeks into the project, and seeded fr
 - 2026-11-20 — Behind Cloudflare Access (the owner's MeTube since 2026-11-18/19), the extension sends a service token (`CF-Access-Client-Id`/`-Secret`, settings fields) with every request and the player's media; redirects are not followed and read as "a sign-in page is in the way" — `architecture.md`, `cloudflare-access.md`.
 - The overlay finds a video in `/history` by video ID, prefers the in-progress entry after a re-add, and probes the file before playing — `metube.md`.
 - Deleting from the player re-reads `/history`, then probes whether the file is really gone; it never deletes without a click — `metube.md`.
-- The right-click menu is pure (`lib/menu.js`), rebuilt from the settings on each save, previewed by the same builder in the options page — `architecture.md`.
+- The right-click menu is pure (`lib/menu.js`), rebuilt from the settings on each save, previewed by the same builder in the options page; one layout since 2026-12-28 — `architecture.md`.
 - Versions (C13 in `second-brain`, 2026-10-17): one SemVer version in `package.json` and `manifest.json`, `CHANGELOG.md` in English as source, tags, Releases and the attached zip made by `release.yml` on `main`; a release is its own PR on the owner's word, never a pushed tag; 4.1.0 "Egret" (birds, alphabetical) with `v1`–`v4` restated as 1.0.0–4.0.0 at their commits; the settings page shows the version — `CLAUDE.md` rule 4, `release.md`.
+- 2026-12-28 — **Tabs, in the "Cassette" style** (owner: « On part en mode onglet, en style cassette »): settings by place, yellow and black look, a quick-download button on YouTube's videos (his wish: it saves him time), in its "Étiquette" shape (the mockup's default; he did not name one). Three menu layouts and many options dropped on purpose: he found the old page incoherent and unreadable — `architecture.md`.
 - The website is plain files in `docs/`, deployed by `pages.yml`, which turns Pages on itself — `release.md`.
 - Workflows on Node 24 actions and `ubuntu-24.04`, named rather than `ubuntu-latest` (Ubuntu 26 from 2026-10-19) — `release.md`.
 - MIT license (owner, 2026-10-17), like `tamalou`: the repository is public, and without a license nobody could reuse the code. `LICENSE` ships in the release zip (`FILES` in `scripts/build.sh`), since MIT asks for the notice in every copy — `release.md`.
@@ -48,6 +50,7 @@ The memory was opened on 2026-10-17, three weeks into the project, and seeded fr
 
 ## Open items
 
+- 2026-12-28 — The quick button was checked on a fake YouTube only (the real one answered the automated browser with a bot check): the owner's first look on the real site tells whether `.ytp-right-controls` and `#top-level-buttons-computed` still hold — `testing.md`.
 - 2026-11-20 — The owner's Access service token `metube-sender` expires 2027-11-20: refresh it before, and paste the new secret into the settings — `cloudflare-access.md`.
 - 2026-10-17 — The owner runs `bin/registry-setup.sh metube-extension` in `second-brain` (from his machine, `gh` logged in) so `registry.yml`'s `send` job can report; until then it says so and stays green. Then he re-runs the `Registry` workflow on the merge commit that brought this scaffold, so its block ticks the fiche's box.
 - 2026-10-17 — The backfilled releases v1.0.0–v4.0.0 wait on `second-brain`'s "Backfill releases" workflow, run once by the owner with his token; the next push to `main` (or a "Run workflow" of Release) then attaches their zips. Whether to delete the older `v1`–`v4` Releases afterwards is his call.
@@ -58,7 +61,7 @@ The memory was opened on 2026-10-17, three weeks into the project, and seeded fr
 
 | file | read when |
 | --- | --- |
-| `memory/architecture.md` | touching the service worker, the permissions, the auth rule, the menus, the vendored player, the layout of the code |
+| `memory/architecture.md` | touching the service worker, the permissions, the auth rule, the menus, the vendored player, the buttons on YouTube, the settings page, the layout of the code |
 | `memory/metube.md` | touching a MeTube request, the overlay's lookup, deleting, subtitles, URL normalisation |
 | `memory/release.md` | touching CI, `scripts/build.sh`, releases, the website's deployment |
 | `memory/testing.md` | checking a change in a real browser, the unit tests' scope |

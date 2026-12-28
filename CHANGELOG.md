@@ -11,6 +11,33 @@ one-number versions: the same commits and the same numbers Chrome showed (`4` is
 
 ## [Unreleased]
 
+### Added
+
+- A download button on YouTube's videos: hover a thumbnail and click it, and the video goes to MeTube in your format;
+  its arrow offers the audio and the subtitles. It then shows the progress, and becomes "Play" once MeTube has the
+  video, to watch it right there. The video you are watching has the same button, in its control bar or under it.
+- The YouTube tab's title shows a download's progress, then that it is done, so you can follow it from another tab.
+- A click on the extension's icon can download the tab's video at once instead of opening the popup.
+- FLAC and WAV can be your usual audio format.
+
+### Changed
+
+- A new look, yellow and black, for the settings, the popup and the player.
+- New settings page: your formats at the top, then one tab per place where the extension acts (thumbnails, player,
+  right-click, icon, browser tab, connection), each with a live preview. Everything is saved as you change it; Connect
+  replaces Save and Test connection.
+- One set of formats for everything: the buttons, the popup, the right-click menu and the shortcut. Settings from
+  earlier versions are carried over.
+- The popup starts with the current video (download, audio, subtitles, play), shows what MeTube is working on, and
+  keeps the page's other videos in a list to open.
+- One right-click menu: your formats first, everything else under "Other qualities".
+
+### Removed
+
+- The menu's three layouts, its choice of places and its choice of listed qualities; subtitles in VTT or TXT (they are
+  SRT now); the 240p and "Worst" qualities (360p takes their place); audio as the default kind of download (it has its
+  own button and entries).
+
 ## [4.3.0] - 2026-11-20 — Gannet
 
 ### Added

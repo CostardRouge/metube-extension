@@ -4,44 +4,56 @@
 
 import { syncAuthRule } from './sw/auth-rule.js';
 import { onNotificationClicked } from './sw/feedback.js';
+import { onIconClicked, syncIcon } from './sw/icon.js';
 import { createMenus, onMenuClicked } from './sw/menus.js';
 import { OVERLAY_HANDLERS, onCommand } from './sw/overlay.js';
+import { PAGE_HANDLERS, adoptOpenPages, isYouTubePage, pushConfig } from './sw/pages.js';
+import { POPUP_HANDLERS } from './sw/popup.js';
 import { SEND_HANDLERS } from './sw/send.js';
 
 function logError(err) {
   console.error(err);
 }
 
-chrome.runtime.onInstalled.addListener(({ reason }) => {
+// The settings hold the credentials: only the extension's own pages read them,
+// never its scripts on YouTube.
+chrome.storage.local.setAccessLevel?.({ accessLevel: 'TRUSTED_CONTEXTS' })?.catch(logError);
+
+/** What is built from the settings: the menus, the player's auth rule, the icon's click. */
+function applySettings() {
   createMenus().catch(logError);
   syncAuthRule().catch(logError);
+  syncIcon().catch(logError);
+}
+
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  applySettings();
+  adoptOpenPages().catch(logError);
   if (reason === chrome.runtime.OnInstalledReason.INSTALL) chrome.runtime.openOptionsPage();
 });
-chrome.runtime.onStartup.addListener(() => {
-  createMenus().catch(logError);
-  syncAuthRule().catch(logError);
-});
+chrome.runtime.onStartup.addListener(applySettings);
 
-// Settings saved: rebuild the menus (their entries come from the settings)
-// and the player's auth rule (URL, credentials).
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local' || !changes.settings) return;
-  createMenus().catch(logError);
-  syncAuthRule().catch(logError);
+  applySettings();
+  pushConfig().catch(logError);
 });
 
 chrome.contextMenus.onClicked.addListener(onMenuClicked);
+chrome.action.onClicked.addListener((tab) => onIconClicked(tab).catch(logError));
 chrome.commands.onCommand.addListener(onCommand);
 chrome.notifications?.onClicked?.addListener(onNotificationClicked);
 
-const HANDLERS = { ...SEND_HANDLERS, ...OVERLAY_HANDLERS };
+const HANDLERS = { ...SEND_HANDLERS, ...OVERLAY_HANDLERS, ...POPUP_HANDLERS };
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  // Only this extension's own pages may trigger requests.
-  if (sender.id !== chrome.runtime.id || !sender.url?.startsWith(chrome.runtime.getURL(''))) return false;
-  const handler = HANDLERS[message?.type];
-  if (!handler) return false;
-  handler(message, sender).then(sendResponse, (err) =>
+  if (sender.id !== chrome.runtime.id) return false;
+  // The extension's own pages may ask anything; its script on YouTube only
+  // what sw/pages.js answers.
+  const own = sender.url?.startsWith(chrome.runtime.getURL(''));
+  const handlers = own ? HANDLERS : isYouTubePage(sender) ? PAGE_HANDLERS : {};
+  if (!Object.hasOwn(handlers, message?.type)) return false;
+  handlers[message.type](message, sender).then(sendResponse, (err) =>
     sendResponse({ ok: false, error: err?.message ?? String(err), code: err?.code }),
   );
   return true;

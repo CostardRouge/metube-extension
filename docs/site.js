@@ -153,7 +153,7 @@ for (const btn of $$('.copy')) {
   });
 }
 
-/* ----------------------------------------------------- fake "Test connection" */
+/* ----------------------------------------------------- fake "Connect" */
 
 $('#test-conn').addEventListener('click', async () => {
   const out = $('#test-result');
@@ -166,54 +166,26 @@ $('#test-conn').addEventListener('click', async () => {
 
 /* ----------------------------------------------------------- menu demo */
 
-const LAYOUT_HELP = {
-  hybrid: () => t('layoutHybridHelp'),
-  flat: () => t('layoutFlatHelp'),
-  submenus: () => t('layoutSubmenusHelp'),
-};
-
-function menuModel(layout) {
-  const video = [t('mBest'), t('m1080'), t('m720'), t('m480')];
-  const audio = [t('mM4a'), t('mMp3'), t('mOpus')];
-  const subs = [t('mSubsBoth'), t('mSubsFr'), t('mSubsEn')];
-  const oneClick = (label) => ({ label, oneclick: true });
-  const head = [{ label: t('menuSettings') }, { label: t('menuOpen') }, 'sep'];
-  const tail = ['sep', { label: t('menuPlay'), hint: 'Alt+Shift+M' }];
-
-  if (layout === 'flat') {
-    return [
-      ...head,
-      { header: t('menuHeaderVideo') },
-      oneClick(t('menuVideo1080')),
-      ...[video[0], video[2], video[3]].map((label) => ({ label })),
-      { header: t('menuHeaderAudio') },
-      oneClick(t('menuAudioM4a')),
-      ...audio.slice(1).map((label) => ({ label })),
-      { header: t('menuHeaderSubtitles') },
-      oneClick(t('menuSubsFrEn')),
-      ...subs.slice(1).map((label) => ({ label })),
-      ...tail,
-    ];
-  }
-  if (layout === 'submenus') {
-    return [
-      ...head,
-      { label: t('video'), sub: [oneClick(t('m1080')), ...[video[0], video[2], video[3]].map((label) => ({ label }))], open: true },
-      { label: t('audio'), sub: [oneClick(t('mM4a')), ...audio.slice(1).map((label) => ({ label }))] },
-      { label: t('subtitles'), sub: subs.map((label, i) => (i ? { label } : oneClick(label))) },
-      ...tail,
-    ];
-  }
+// The one menu the extension builds (lib/menu.js), with its default formats.
+function menuModel() {
+  const items = (...labels) => labels.map((label) => ({ label }));
   return [
-    ...head,
-    oneClick(t('menuVideo1080')),
-    oneClick(t('menuAudioM4a')),
-    oneClick(t('menuSubsFrEn')),
+    ...items(t('menuVideo1080'), t('menuAudioM4a'), t('menuSubsFrEn')),
+    {
+      label: t('menuMore'),
+      open: true,
+      sub: [
+        ...items(t('menuVideoBest'), t('menuVideo4k'), t('menuVideo720')),
+        'sep',
+        ...items(t('menuAudioMp3'), t('menuAudioFlac')),
+        'sep',
+        ...items(t('menuSubsFr'), t('menuSubsEn')),
+      ],
+    },
     'sep',
-    { label: t('menuMoreVideo'), sub: [video[0], video[2], video[3]].map((label) => ({ label })), open: true },
-    { label: t('menuMoreAudio'), sub: audio.slice(1).map((label) => ({ label })) },
-    { label: t('menuOneLanguage'), sub: subs.slice(1).map((label) => ({ label })) },
-    ...tail,
+    { label: t('menuPlay'), hint: 'Alt+Shift+M' },
+    'sep',
+    ...items(t('menuOpen'), t('menuSettings')),
   ];
 }
 
@@ -225,15 +197,8 @@ function buildMenu(items) {
       menu.insertAdjacentHTML('beforeend', '<div class="m-sep"></div>');
       continue;
     }
-    if (item.header) {
-      const h = document.createElement('div');
-      h.className = 'm-header';
-      h.textContent = item.header;
-      menu.append(h);
-      continue;
-    }
     const el = document.createElement('div');
-    el.className = `m-item${item.oneclick ? ' oneclick' : ''}${item.sub ? ' has-sub' : ''}${item.open ? ' open' : ''}`;
+    el.className = `m-item${item.sub ? ' has-sub' : ''}${item.open ? ' open' : ''}`;
     el.textContent = item.label;
     if (item.hint) {
       const hint = document.createElement('span');
@@ -275,20 +240,17 @@ function fitSubmenus() {
 }
 
 function renderMenu() {
-  const layout = $('input[name="layout"]:checked').value;
-  $('#layout-help').textContent = LAYOUT_HELP[layout]();
   const root = $('#menu-render');
   root.replaceChildren();
   // The "MeTube ›" entry of Chrome's menu, and its submenu beside it in normal
-  // flow, so the stage grows with the layout. Deeper submenus float (.m .m).
+  // flow, so the stage grows with it. Deeper submenus float (.m .m).
   const rootMenu = document.createElement('div');
   rootMenu.className = 'm';
   rootMenu.innerHTML = '<div class="m-item root has-sub open"><img src="icon.svg" alt="" width="14" height="14" />MeTube</div>';
-  root.append(rootMenu, buildMenu(menuModel(layout)));
+  root.append(rootMenu, buildMenu(menuModel()));
   fitSubmenus();
 }
 
-$('#layout').addEventListener('change', renderMenu);
 // The stage's width settles after fonts load or a scrollbar appears: refit then too.
 new ResizeObserver(fitSubmenus).observe($('.menu-stage'));
 
@@ -324,33 +286,13 @@ function caption(n) {
   for (const dot of $$('.t-steps i')) dot.classList.toggle('on', Number(dot.dataset.dot) <= n);
 }
 
-function placeMenus(anchor) {
-  const body = $('.browser-body');
-  const b = body.getBoundingClientRect();
-  const r = anchor.getBoundingClientRect();
-  const ctx = el('t-ctx');
-  const sub = el('t-sub');
-  // Hidden menus keep their layout (only the opacity changes), so they can be measured.
-  const cw = ctx.offsetWidth;
-  const ch = ctx.offsetHeight;
-  const sw = sub.offsetWidth;
-  const sh = sub.offsetHeight;
-  const left = Math.max(8, Math.min(r.left - b.left + r.width * 0.35, b.width - cw - 8));
-  const top = Math.max(8, Math.min(r.top - b.top + r.height * 0.5, b.height - ch - 8));
-  ctx.style.left = `${left}px`;
-  ctx.style.top = `${top}px`;
-  // Submenu next to the MeTube entry: to the right if it fits, else to the left.
-  const subLeft = left + cw + sw < b.width - 8 ? left + cw - 4 : Math.max(8, left - sw + 4);
-  const subTop = Math.max(8, Math.min(top + 78, b.height - sh - 8));
-  sub.style.left = `${subLeft}px`;
-  sub.style.top = `${subTop}px`;
-}
-
 function resetTeaser() {
   for (const node of $$('.show', teaser)) node.classList.remove('show');
   for (const node of $$('.hot, .hover', teaser)) node.classList.remove('hot', 'hover');
   for (const node of $$('.t-popup-list li', teaser)) node.classList.remove('sent');
   for (const node of $$('.chk', teaser)) node.classList.remove('on');
+  el('t-quick-text').textContent = '1080p';
+  el('t-quick').classList.remove('done');
   el('t-badge').classList.remove('on');
   el('t-badge').textContent = '';
   el('t-progress-bar').style.width = '0';
@@ -388,33 +330,28 @@ async function timeline(id) {
   cursor.classList.add('show');
   await wait(1200);
 
-  // 1. Right-click a link, pick "Video · 1080p · MP4".
-  moveTo(link, 0.55, 0.5);
+  // 1. Hover a thumbnail, click its button: sent, in progress, ready to play.
+  const quick = el('t-quick');
+  const quickText = el('t-quick-text');
+  moveTo(link, 0.3, 0.7);
   await wait(700);
   link.classList.add('hot');
-  await click('right');
-  placeMenus(link);
-  show(el('t-ctx'));
-  await wait(750);
-  const rootItem = el('t-ctx-metube');
-  moveTo(rootItem, 0.4, 0.5);
+  show(quick);
   await wait(500);
-  rootItem.classList.add('hover');
-  show(el('t-sub'));
-  await wait(650);
-  const videoItem = el('t-sub-video');
-  moveTo(videoItem, 0.4, 0.5);
+  moveTo(quick, 0.5, 0.6);
   await wait(550);
-  videoItem.classList.add('hover');
-  await wait(350);
   await click();
-  show(el('t-ctx'), false);
-  show(el('t-sub'), false);
-  link.classList.remove('hot');
   caption(1);
   badge('1');
-  await Promise.all([toast(t('toastSent1')), wait(1800)]);
-  await wait(800);
+  toast(t('toastSent1'));
+  for (let p = 0; p <= 100; p += 10) {
+    quickText.textContent = `${p}%`;
+    await wait(170);
+  }
+  quickText.textContent = t('quickPlay');
+  quick.classList.add('done');
+  link.classList.remove('hot');
+  await wait(1200);
 
   // 2. Popup: select all, send.
   const icon = el('t-icon');
@@ -429,8 +366,8 @@ async function timeline(id) {
   await wait(550);
   await click();
   for (const chk of $$('.t-popup-list .chk')) chk.classList.add('on');
-  el('t-popup-count').textContent = t('popupSelected4');
-  el('t-send').textContent = t('popupSend4');
+  el('t-popup-count').textContent = t('popupSelected3');
+  el('t-send').textContent = t('popupSend3');
   await wait(650);
   moveTo(el('t-send'), 0.5, 0.5);
   await wait(550);

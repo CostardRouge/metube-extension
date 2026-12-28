@@ -4,176 +4,188 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title data-i18n="optionsTitle">MeTube Sender – Settings</title>
+    <link rel="icon" href="../icons/icon-32.png" />
     <link rel="stylesheet" href="../ui/base.css" />
     <link rel="stylesheet" href="options.css" />
+    <script src="../content/quick-button.js"></script>
     <script type="module" src="options.js"></script>
   </head>
   <body>
-    <main class="page">
-      <header class="page-head">
-        <img src="../icons/icon-48.png" alt="" width="36" height="36" />
-        <div>
-          <h1 data-i18n="extName">MeTube Sender</h1>
-          <p class="muted" data-i18n="optionsTagline">Send YouTube links to your self-hosted MeTube, and watch them there from YouTube.</p>
+    <header class="top">
+      <div class="in">
+        <img src="../icons/icon-128.png" alt="" width="34" height="34" />
+        <h1>MeTube Sender</h1>
+        <span id="saved" class="saved" role="status"></span>
+        <button type="button" id="chip" class="chip" data-state="busy"></button>
+      </div>
+    </header>
+
+    <main class="in">
+      <section class="formats" aria-labelledby="formats-title">
+        <h2 id="formats-title" data-i18n="optFormats">Your formats, everywhere</h2>
+        <div class="field video">
+          <span id="video-label" data-i18n="video">Video</span>
+          <span class="duo">
+            <select data-bind="videoQuality" id="videoQuality" aria-label="Video quality" data-i18n-aria-label="optVideoQuality"></select>
+            <select data-bind="videoFormat" id="videoFormat" aria-label="Video format" data-i18n-aria-label="optVideoFormat"></select>
+          </span>
         </div>
-      </header>
+        <label class="field">
+          <span data-i18n="audio">Audio</span>
+          <select data-bind="audioFormat" id="audioFormat"></select>
+        </label>
+        <label class="field">
+          <span data-i18n="subtitles">Subtitles</span>
+          <input type="text" id="subtitleLangs" size="9" spellcheck="false" autocomplete="off" placeholder="fr, en" aria-describedby="formats-hint" />
+        </label>
+        <label class="field">
+          <span data-i18n="optFolder">Folder</span>
+          <input type="text" id="folder" size="10" spellcheck="false" autocomplete="off" placeholder="none" data-i18n-placeholder="optFolderNone" aria-describedby="formats-hint" />
+        </label>
+        <p id="formats-hint" class="hint" role="status" hidden></p>
+      </section>
 
-      <form id="form" novalidate>
-        <section class="card">
-          <h2 data-i18n="optServer">Server</h2>
-          <div class="field">
-            <label for="baseUrl" data-i18n="optBaseUrl">MeTube URL</label>
-            <input id="baseUrl" type="url" placeholder="https://metube.example.com" autocomplete="url" spellcheck="false" />
-            <p class="hint" data-i18n-html="optBaseUrlHint">Include the path prefix if MeTube is served under one, e.g. <code>https://example.com/metube</code>.</p>
-          </div>
-          <div class="row">
-            <div class="field">
-              <label for="username" data-i18n="optUsername">Username</label>
-              <input id="username" type="text" autocomplete="username" spellcheck="false" />
-            </div>
-            <div class="field">
-              <label for="password" data-i18n="optPassword">Password</label>
-              <div class="password">
-                <input id="password" type="password" autocomplete="current-password" />
-                <button type="button" id="toggle-password" class="icon-btn" title="Show password" data-i18n-title="showPassword" aria-pressed="false">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-          <p class="hint" data-i18n-html="optAuthHint">Sent as HTTP Basic auth (e.g. Traefik <code>basicAuth</code>) with every request. Leave both empty if MeTube isn't behind auth.</p>
-          <div class="row">
-            <div class="field">
-              <label for="accessClientId" data-i18n="optAccessClientId">Access client ID</label>
-              <input id="accessClientId" type="text" autocomplete="off" spellcheck="false" />
-            </div>
-            <div class="field">
-              <label for="accessClientSecret" data-i18n="optAccessClientSecret">Access client secret</label>
-              <input id="accessClientSecret" type="password" autocomplete="off" />
-            </div>
-          </div>
-          <p class="hint" data-i18n-html="optAccessHint">For a MeTube behind Cloudflare Access: a <em>service token</em> of your Access account, allowed by a <em>Service Auth</em> policy on MeTube's application. Leave both empty otherwise.</p>
-        </section>
+      <div class="tabs" role="tablist" aria-label="Where the extension acts" data-i18n-aria-label="optPlaces">
+        <button type="button" role="tab" id="tab-thumbs" aria-controls="pane-thumbs">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M3 20h12" /></svg><span data-i18n="tabThumbs">Thumbnails</span>
+        </button>
+        <button type="button" role="tab" id="tab-player" aria-controls="pane-player">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M10 9l5 3-5 3z" /></svg><span data-i18n="tabPlayer">Player</span>
+        </button>
+        <button type="button" role="tab" id="tab-menu" aria-controls="pane-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3l6 16 2.4-6.6L20 10z" /></svg><span data-i18n="tabMenu">Right-click</span>
+        </button>
+        <button type="button" role="tab" id="tab-icon" aria-controls="pane-icon">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M12 8v7M9 12l3 3 3-3" /></svg><span data-i18n="tabIcon">Icon</span>
+        </button>
+        <button type="button" role="tab" id="tab-title" aria-controls="pane-title">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19V8a2 2 0 012-2h5a2 2 0 012 2v3h9v8z" /></svg><span data-i18n="tabTitle">Browser tab</span>
+        </button>
+        <button type="button" role="tab" id="tab-server" aria-controls="pane-server">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2" /><rect x="4" y="13" width="16" height="7" rx="2" /><path d="M8 7.5h.01M8 16.5h.01" /></svg><span data-i18n="tabServer">Connection</span>
+        </button>
+      </div>
 
-        <section class="card">
-          <h2 data-i18n="optDefaults">Download defaults</h2>
-          <div class="field">
-            <span class="field-label" id="type-label" data-i18n="optDownloadType">Download type</span>
-            <div class="segmented" role="radiogroup" aria-labelledby="type-label">
-              <label><input type="radio" name="downloadType" value="video" /><span data-i18n="video">Video</span></label>
-              <label><input type="radio" name="downloadType" value="audio" /><span data-i18n="audio">Audio</span></label>
+      <!-- Each pane: the place itself on the left, its few settings on the right. -->
+      <section class="pane" role="tabpanel" id="pane-thumbs" aria-labelledby="tab-thumbs" hidden>
+        <div class="preview" id="preview-thumbs"></div>
+        <div class="options">
+          <label class="switch">
+            <span><b data-i18n="optThumbs">Button on thumbnails</b><small data-i18n="optThumbsHint">Home, search, channels, suggested videos</small></span>
+            <input type="checkbox" data-bind="thumbs.enabled" />
+          </label>
+          <fieldset data-needs="thumbs.enabled">
+            <legend><b data-i18n="optCorner">Where</b><small data-i18n="optCornerHint">Or click a corner in the preview</small></legend>
+            <div class="seg corners">
+              <label><input type="radio" name="corner" data-bind="thumbs.corner" value="tl" /><span data-i18n="cornerTl">Top left</span></label>
+              <label><input type="radio" name="corner" data-bind="thumbs.corner" value="tr" /><span data-i18n="cornerTr">Top right</span></label>
+              <label><input type="radio" name="corner" data-bind="thumbs.corner" value="bl" /><span data-i18n="cornerBl">Bottom left</span></label>
+              <label><input type="radio" name="corner" data-bind="thumbs.corner" value="br" /><span data-i18n="cornerBr">Bottom right</span></label>
             </div>
-          </div>
-          <div class="row">
-            <div class="field">
-              <label for="format" data-i18n="optFormat">Format</label>
-              <select id="format"></select>
+          </fieldset>
+          <fieldset data-needs="thumbs.enabled">
+            <legend><b data-i18n="optWhen">When</b><small data-i18n="optWhenHint">Videos on their way or already in MeTube always show it</small></legend>
+            <div class="seg">
+              <label><input type="radio" name="when" data-bind="thumbs.when" value="hover" /><span data-i18n="whenHover">On hover</span></label>
+              <label><input type="radio" name="when" data-bind="thumbs.when" value="always" /><span data-i18n="whenAlways">Always</span></label>
             </div>
-            <div class="field">
-              <label for="quality" data-i18n="optQuality">Quality</label>
-              <select id="quality"></select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="folder" data-i18n-html="optFolder">Folder <span class="muted">(optional)</span></label>
-            <input id="folder" type="text" placeholder="e.g. youtube" data-i18n-placeholder="optFolderPlaceholder" spellcheck="false" />
-            <p class="hint" data-i18n-html="optFolderHint">Sub-folder of MeTube's download directory. Needs <code>CUSTOM_DIRS</code> on the server (and <code>CREATE_CUSTOM_DIRS</code> for folders that don't exist yet).</p>
-          </div>
-          <p class="hint" data-i18n="optDefaultsHint">Used by the popup (whose "Audio only" toggle uses M4A at best quality) and by the player when it adds a video. Every download goes into this folder.</p>
-        </section>
-
-        <section class="card" id="menu-card">
-          <h2 data-i18n="optMenu">Right-click menu</h2>
-          <div class="field">
-            <span class="field-label" id="menu-layout-label" data-i18n="optMenuLayout">Layout</span>
-            <div class="segmented" role="radiogroup" aria-labelledby="menu-layout-label" id="menu-layout"></div>
-            <p class="hint" id="menu-layout-help"></p>
-          </div>
-          <div class="field">
-            <span class="field-label" data-i18n="optMenuContexts">Show MeTube on</span>
-            <div class="checks" id="menu-contexts"></div>
-          </div>
-
-          <div class="block" id="menu-video">
-            <div class="block-head" id="menu-video-head"></div>
-            <div class="chips" id="menu-video-choices"></div>
-            <!-- biome-ignore lint/a11y/noLabelWithoutControl: menu-editor.js puts the select inside the label at run time -->
-            <label class="inline-select"><span data-i18n="optOneClick">One click</span> <span id="menu-video-oneclick"></span></label>
-          </div>
-          <div class="block" id="menu-audio">
-            <div class="block-head" id="menu-audio-head"></div>
-            <div class="chips" id="menu-audio-choices"></div>
-            <!-- biome-ignore lint/a11y/noLabelWithoutControl: menu-editor.js puts the select inside the label at run time -->
-            <label class="inline-select"><span data-i18n="optOneClick">One click</span> <span id="menu-audio-oneclick"></span></label>
-          </div>
-          <div class="block" id="menu-subs">
-            <div class="block-head" id="menu-subs-head"></div>
-            <p class="hint">
-              <span data-i18n="optMenuSubsLangs">Languages:</span> <span id="menu-subs-langs"></span>.
-              <span data-i18n-html="optMenuSubsHint">One download per language; set them under <b>Subtitle languages</b>.</span>
-            </p>
-          </div>
-
-          <div class="field">
-            <span class="field-label" data-i18n="optMenuExtras">Other entries</span>
-            <div class="checks one-column" id="menu-extras"></div>
-          </div>
-
-          <div class="menu-preview">
-            <div class="preview-head">
-              <span class="field-label" data-i18n="optPreview">Preview</span>
-              <div class="segmented small" role="radiogroup" aria-label="Right-click on" data-i18n-aria-label="optPreviewOn" id="menu-preview-context"></div>
-            </div>
-            <div class="preview-stage" id="menu-preview"></div>
-            <p class="hint" id="menu-preview-caption"></p>
-          </div>
-        </section>
-
-        <section class="card">
-          <h2 data-i18n="optPlayer">Player on YouTube</h2>
-          <div class="field">
-            <label for="subtitleLangs" data-i18n="optSubtitleLangs">Subtitle languages</label>
-            <input id="subtitleLangs" type="text" placeholder="fr, en" spellcheck="false" />
-            <p class="hint" data-i18n-html="optSubtitleLangsHint">
-              Language codes, comma-separated. The player loads <code>&lt;video&gt;.&lt;lang&gt;.vtt</code> for each one it
-              finds next to the file. MeTube only writes them with <code>writesubtitles</code> in
-              <code>YTDL_OPTIONS</code> (see the README).
-            </p>
-          </div>
-          <div class="field shortcut-row">
-            <div>
-              <span class="field-label" data-i18n="optShortcut">Keyboard shortcut</span>
-              <kbd id="shortcut">…</kbd>
-            </div>
-            <button type="button" id="change-shortcut" class="btn" data-i18n="optChangeShortcut">Change shortcut</button>
-          </div>
-          <p class="hint" data-i18n-html="optShortcutHint">On a YouTube video page, the shortcut (or the popup's <b>Play</b> button) opens the video from MeTube in an overlay.</p>
-          <div class="field">
-            <label class="check"><input type="checkbox" id="endScreen" /><span data-i18n="optEndScreen">When a video ends, offer to delete it from MeTube</span></label>
-            <p class="hint" data-i18n-html="optEndScreenHint">
-              The player's trash button deletes it at any time. MeTube only erases the file from disk if it runs with
-              <code>DELETE_FILE_ON_TRASHCAN=ask</code> (see the README); otherwise only its entry goes away.
-            </p>
-          </div>
-        </section>
-
-        <div id="status" class="notice" role="status" hidden></div>
-
-        <div class="actions">
-          <button type="button" id="test" class="btn" data-i18n="optTest">Test connection</button>
-          <button type="submit" id="save" class="btn primary" data-i18n="optSave">Save</button>
+          </fieldset>
         </div>
-      </form>
+      </section>
 
-      <footer class="page-foot muted">
-        <p data-i18n="optFooter">
-          Saving asks for permission to access your MeTube host. Settings, password included, are stored only in this
-          browser's extension storage.
-        </p>
-        <p id="version" class="page-version"></p>
-      </footer>
+      <section class="pane" role="tabpanel" id="pane-player" aria-labelledby="tab-player" hidden>
+        <div class="preview" id="preview-player"></div>
+        <div class="options">
+          <fieldset>
+            <legend><b data-i18n="optPlayerButton">Download button</b></legend>
+            <div class="seg">
+              <label><input type="radio" name="playerButton" data-bind="playerButton" value="bar" /><span data-i18n="playerBar">In the control bar</span></label>
+              <label><input type="radio" name="playerButton" data-bind="playerButton" value="under" /><span data-i18n="playerUnder">Under the video</span></label>
+              <label><input type="radio" name="playerButton" data-bind="playerButton" value="none" /><span data-i18n="playerNone">None</span></label>
+            </div>
+          </fieldset>
+          <div class="field-row">
+            <span><b data-i18n="optShortcut">Play from MeTube</b><small data-i18n="optShortcutHint">This shortcut opens or closes the player</small></span>
+            <span class="shortcut"><kbd id="shortcut"></kbd><button type="button" id="change-shortcut" class="btn" data-i18n="optChangeShortcut">Change</button></span>
+          </div>
+          <label class="switch">
+            <span><b data-i18n="optEndScreen">Offer to delete at the end</b><small data-i18n-html="optEndScreenHint">Once the video has been watched. The file only leaves the server if MeTube runs with <code>DELETE_FILE_ON_TRASHCAN=ask</code>.</small></span>
+            <input type="checkbox" data-bind="endScreen" />
+          </label>
+        </div>
+      </section>
+
+      <section class="pane" role="tabpanel" id="pane-menu" aria-labelledby="tab-menu" hidden>
+        <div class="preview" id="preview-menu"></div>
+        <div class="options">
+          <label class="switch">
+            <span><b data-i18n="optMenu">MeTube in the right-click menu</b><small data-i18n="optMenuHint">On a page, a link, selected text or a video</small></span>
+            <input type="checkbox" data-bind="menu.enabled" />
+          </label>
+          <fieldset data-needs="menu.enabled">
+            <legend><b data-i18n="optMenuEntries">What it offers</b></legend>
+            <label class="switch"><span data-i18n="video">Video</span><input type="checkbox" data-bind="menu.video" /></label>
+            <label class="switch"><span data-i18n="audio">Audio</span><input type="checkbox" data-bind="menu.audio" /></label>
+            <label class="switch"><span data-i18n="subtitles">Subtitles</span><input type="checkbox" data-bind="menu.subtitles" /></label>
+            <label class="switch"><span data-i18n="playHere">Play here</span><input type="checkbox" data-bind="menu.play" /></label>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="pane" role="tabpanel" id="pane-icon" aria-labelledby="tab-icon" hidden>
+        <div class="preview" id="preview-icon"></div>
+        <div class="options">
+          <fieldset>
+            <legend><b data-i18n="optIconClick">A click on the icon</b></legend>
+            <div class="seg">
+              <label><input type="radio" name="iconClick" data-bind="iconClick" value="popup" /><span data-i18n="iconPopup">Opens the window</span></label>
+              <label><input type="radio" name="iconClick" data-bind="iconClick" value="download" /><span data-i18n="iconDownload">Downloads at once</span></label>
+            </div>
+          </fieldset>
+          <p id="icon-help" class="muted"></p>
+        </div>
+      </section>
+
+      <section class="pane" role="tabpanel" id="pane-title" aria-labelledby="tab-title" hidden>
+        <div class="preview" id="preview-title"></div>
+        <div class="options">
+          <label class="switch">
+            <span><b data-i18n="optTabTitle">Progress in the tab's title</b><small data-i18n="optTabTitleHint">To follow a download from another tab. The original title comes back afterwards.</small></span>
+            <input type="checkbox" data-bind="tabTitle" />
+          </label>
+        </div>
+      </section>
+
+      <section class="pane" role="tabpanel" id="pane-server" aria-labelledby="tab-server" hidden>
+        <div class="preview" id="preview-server"></div>
+        <form class="options" id="connection" novalidate>
+          <label class="field">
+            <b data-i18n="optBaseUrl">MeTube address</b>
+            <input type="url" id="baseUrl" placeholder="https://metube.example.com" spellcheck="false" autocomplete="off" />
+          </label>
+          <fieldset>
+            <legend><b data-i18n="optProtection">Protection</b></legend>
+            <div class="seg">
+              <label><input type="radio" name="protection" value="none" /><span data-i18n="protectionNone">None</span></label>
+              <label><input type="radio" name="protection" value="basic" /><span data-i18n="optPassword">Password</span></label>
+              <label><input type="radio" name="protection" value="access" /><span>Cloudflare Access</span></label>
+            </div>
+          </fieldset>
+          <div class="credentials" data-protection="basic" hidden>
+            <label class="field"><b data-i18n="optUsername">Username</b><input type="text" id="username" spellcheck="false" autocomplete="off" /></label>
+            <label class="field"><b data-i18n="optPassword">Password</b><input type="password" id="password" autocomplete="off" /></label>
+          </div>
+          <div class="credentials" data-protection="access" hidden>
+            <label class="field"><b data-i18n="optAccessClientId">Client ID</b><input type="text" id="accessClientId" spellcheck="false" autocomplete="off" /></label>
+            <label class="field"><b data-i18n="optAccessClientSecret">Client secret</b><input type="password" id="accessClientSecret" autocomplete="off" /></label>
+            <p class="muted" data-i18n-html="optAccessHint">A <em>service token</em> of your Access account, allowed by a <em>Service Auth</em> policy on MeTube's application.</p>
+          </div>
+          <button type="submit" id="connect" class="btn primary" data-i18n="optConnect">Connect</button>
+          <p class="muted" data-i18n="optConnectHint">Your browser asks for permission to reach this address. The credentials stay in this browser and go to your server only.</p>
+        </form>
+      </section>
     </main>
+
+    <footer class="in foot muted" id="version"></footer>
   </body>
 </html>

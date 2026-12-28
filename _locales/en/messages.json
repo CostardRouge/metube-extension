@@ -65,20 +65,11 @@
   "errNoAnswer": {
     "message": "The extension background did not answer."
   },
-  "formatAny": {
-    "message": "Any"
-  },
   "formatAnyLong": {
     "message": "Any format"
   },
-  "qualityBest": {
-    "message": "Best"
-  },
   "qualityBestLong": {
     "message": "Best quality"
-  },
-  "qualityWorst": {
-    "message": "Worst"
   },
   "quality4k": {
     "message": "$1p (4K)"
@@ -107,41 +98,8 @@
   "errUrlCredentials": {
     "message": "Put the credentials in the username/password fields, not in the URL."
   },
-  "layoutHybrid": {
-    "message": "Hybrid"
-  },
-  "layoutHybridHelp": {
-    "message": "Your defaults in one click; the other choices under “More…”."
-  },
-  "layoutFlat": {
-    "message": "Flat"
-  },
-  "layoutFlatHelp": {
-    "message": "Everything in one submenu, under section titles: one hover, one click."
-  },
-  "layoutSubmenus": {
-    "message": "Submenus"
-  },
-  "layoutSubmenusHelp": {
-    "message": "One submenu per block: a short menu, every choice one level down."
-  },
-  "contextPage": {
-    "message": "Pages"
-  },
-  "contextLink": {
-    "message": "Links"
-  },
-  "contextSelection": {
-    "message": "Selected text"
-  },
-  "contextVideo": {
-    "message": "Video player (2nd right-click on YouTube)"
-  },
   "menuRoot": {
     "message": "MeTube"
-  },
-  "menuPlay": {
-    "message": "Play here with MeTube"
   },
   "menuSelectionHeader": {
     "message": "FOR EACH YOUTUBE LINK IN THE SELECTION"
@@ -152,71 +110,11 @@
   "menuOpen": {
     "message": "Open MeTube"
   },
-  "menuVideoOneClick": {
-    "message": "Video · $1"
-  },
-  "menuAudioOneClick": {
-    "message": "Audio · $1"
-  },
-  "menuSubtitlesOneClick": {
-    "message": "Subtitles · $1"
-  },
-  "menuMoreVideo": {
-    "message": "More video qualities"
-  },
-  "menuMoreAudio": {
-    "message": "More audio formats"
-  },
-  "menuOneLanguage": {
-    "message": "Subtitles in one language"
-  },
-  "menuHeaderVideo": {
-    "message": "VIDEO"
-  },
-  "menuHeaderAudio": {
-    "message": "AUDIO"
-  },
-  "menuHeaderSubtitles": {
-    "message": "SUBTITLES"
-  },
-  "menuAll": {
-    "message": "All: $1",
-    "description": "$1: the subtitle languages, e.g. \"French + English (SRT)\"."
-  },
-  "toolbarPlay": {
-    "message": "Play this video here"
-  },
-  "toolbarVideo": {
-    "message": "Download this page · $1"
-  },
-  "toolbarAudio": {
-    "message": "Audio of this page · $1"
-  },
-  "toolbarSubtitles": {
-    "message": "Subtitles of this page · $1"
-  },
-  "subtitlesLabel": {
-    "message": "$1 subtitles",
-    "description": "$1: languages, e.g. \"French + English\"."
-  },
-  "labelAudio": {
-    "message": "audio",
-    "description": "What the popup sent with \"Audio only\" on, in a notification."
-  },
   "optionsTitle": {
     "message": "MeTube Sender – Settings"
   },
-  "optionsTagline": {
-    "message": "Send YouTube links to your self-hosted MeTube, and watch them there from YouTube."
-  },
-  "optServer": {
-    "message": "Server"
-  },
   "optBaseUrl": {
-    "message": "MeTube URL"
-  },
-  "optBaseUrlHint": {
-    "message": "Include the path prefix if MeTube is served under one, e.g. <code>https://example.com/metube</code>."
+    "message": "MeTube address"
   },
   "optUsername": {
     "message": "Username"
@@ -224,110 +122,44 @@
   "optPassword": {
     "message": "Password"
   },
-  "showPassword": {
-    "message": "Show password"
-  },
-  "hidePassword": {
-    "message": "Hide password"
-  },
-  "optAuthHint": {
-    "message": "Sent as HTTP Basic auth (e.g. Traefik <code>basicAuth</code>) with every request. Leave both empty if MeTube isn't behind auth."
-  },
   "optAccessClientId": {
-    "message": "Access client ID"
+    "message": "Client ID"
   },
   "optAccessClientSecret": {
-    "message": "Access client secret"
+    "message": "Client secret"
   },
   "optAccessHint": {
-    "message": "For a MeTube behind Cloudflare Access: a <em>service token</em> of your Access account, allowed by a <em>Service Auth</em> policy on MeTube's application. Leave both empty otherwise."
-  },
-  "optDefaults": {
-    "message": "Download defaults"
-  },
-  "optDownloadType": {
-    "message": "Download type"
-  },
-  "optFormat": {
-    "message": "Format"
-  },
-  "optQuality": {
-    "message": "Quality"
+    "message": "A <em>service token</em> of your Access account, allowed by a <em>Service Auth</em> policy on MeTube’s application."
   },
   "optFolder": {
-    "message": "Folder <span class=\"muted\">(optional)</span>"
-  },
-  "optFolderPlaceholder": {
-    "message": "e.g. youtube"
+    "message": "Folder"
   },
   "optFolderHint": {
-    "message": "Sub-folder of MeTube's download directory. Needs <code>CUSTOM_DIRS</code> on the server (and <code>CREATE_CUSTOM_DIRS</code> for folders that don't exist yet)."
-  },
-  "optDefaultsHint": {
-    "message": "Used by the popup (whose \"Audio only\" toggle uses M4A at best quality) and by the player when it adds a video. Every download goes into this folder."
+    "message": "Sub-folder of MeTube’s download directory, for every download. The server needs CUSTOM_DIRS (and CREATE_CUSTOM_DIRS for folders that don’t exist yet)."
   },
   "optMenu": {
-    "message": "Right-click menu"
-  },
-  "optMenuLayout": {
-    "message": "Layout"
-  },
-  "optMenuContexts": {
-    "message": "Show MeTube on"
-  },
-  "optOneClick": {
-    "message": "One click"
-  },
-  "optMenuSubsLangs": {
-    "message": "Languages:"
-  },
-  "optMenuSubsHint": {
-    "message": "One download per language; set them under <b>Subtitle languages</b>."
-  },
-  "optMenuExtras": {
-    "message": "Other entries"
-  },
-  "optPreview": {
-    "message": "Preview"
-  },
-  "optPreviewOn": {
-    "message": "Right-click on"
-  },
-  "optPlayer": {
-    "message": "Player on YouTube"
-  },
-  "optSubtitleLangs": {
-    "message": "Subtitle languages"
+    "message": "MeTube in the right-click menu"
   },
   "optSubtitleLangsHint": {
-    "message": "Language codes, comma-separated. The player loads <code>&lt;video&gt;.&lt;lang&gt;.vtt</code> for each one it finds next to the file. MeTube only writes them with <code>writesubtitles</code> in <code>YTDL_OPTIONS</code> (see the README)."
+    "message": "Language codes, separated by commas: fr, en, pt-BR. The player also shows these subtitles."
   },
   "optShortcut": {
-    "message": "Keyboard shortcut"
+    "message": "Play from MeTube"
   },
   "optChangeShortcut": {
-    "message": "Change shortcut"
+    "message": "Change"
   },
   "optShortcutNotSet": {
     "message": "Not set"
   },
   "optShortcutHint": {
-    "message": "On a YouTube video page, the shortcut (or the popup's <b>Play</b> button) opens the video from MeTube in an overlay."
+    "message": "This shortcut opens or closes the player"
   },
   "optEndScreen": {
-    "message": "When a video ends, offer to delete it from MeTube"
+    "message": "Offer to delete at the end"
   },
   "optEndScreenHint": {
-    "message": "The player's trash button deletes it at any time. MeTube only erases the file from disk if it runs with <code>DELETE_FILE_ON_TRASHCAN=ask</code> (see the README); otherwise only its entry goes away."
-  },
-  "optTest": {
-    "message": "Test connection"
-  },
-  "optSave": {
-    "message": "Save"
-  },
-  "optFooter": {
-    "message": "Saving asks for permission to access your MeTube host. Settings, password included, are stored only in this browser's extension storage."
+    "message": "Once the video has been watched. The file only leaves the server if MeTube runs with <code>DELETE_FILE_ON_TRASHCAN=ask</code>."
   },
   "optVersion": {
     "message": "Version $1"
@@ -336,85 +168,19 @@
     "message": "Not a language code: $1. Use codes like fr, en or pt-BR."
   },
   "optDenied": {
-    "message": "Access to $1 was not granted, so the extension can't reach MeTube. Click Save or Test again and allow it."
+    "message": "Access to $1 was refused, so the extension can’t reach MeTube. Click Connect again and allow it."
   },
   "optConnecting": {
     "message": "Connecting to $1…"
   },
-  "optConnected": {
-    "message": "Connected."
-  },
-  "optConnectedVersion": {
-    "message": "Connected to MeTube $1."
-  },
-  "optConnectedYtdlp": {
-    "message": "Connected (yt-dlp $1)."
-  },
-  "optConnectedBoth": {
-    "message": "Connected to MeTube $1 (yt-dlp $2)."
-  },
   "optSaved": {
     "message": "Saved."
-  },
-  "optSavedBut": {
-    "message": "Saved, but: $1"
-  },
-  "optSavedHttp": {
-    "message": "Saved. Note: over http://, the player on YouTube can't load videos (it needs https://)."
-  },
-  "optSavedHttpCredentials": {
-    "message": "Saved. Note: over http://, the credentials travel unencrypted, and the player on YouTube can't load videos (it needs https://)."
   },
   "optSaveFailed": {
     "message": "Could not save: $1"
   },
   "optNotGranted": {
-    "message": "The extension can't access $1 yet: click Save to grant it."
-  },
-  "previewContextAction": {
-    "message": "Extension icon"
-  },
-  "menuExtraSettingsFirst": {
-    "message": "Settings and “Open MeTube” at the top of the submenu"
-  },
-  "menuExtraOpen": {
-    "message": "“Open MeTube”"
-  },
-  "menuExtraPlayer": {
-    "message": "“Play here with MeTube” (on YouTube video pages)"
-  },
-  "menuExtraToolbar": {
-    "message": "Entries in the extension icon’s right-click menu"
-  },
-  "videoFormat": {
-    "message": "Video format"
-  },
-  "subtitleFormat": {
-    "message": "Subtitle format"
-  },
-  "menuLangsNone": {
-    "message": "none: add some under “Subtitle languages” below"
-  },
-  "previewChromeEntries": {
-    "message": "Chrome’s own entries…"
-  },
-  "previewNoToolbar": {
-    "message": "No entries in the extension icon’s menu (turned off above)."
-  },
-  "previewCaptionLink": {
-    "message": "Right-click on a link: the link is sent."
-  },
-  "previewCaptionSelection": {
-    "message": "Right-click on selected text: every YouTube link in it is sent."
-  },
-  "previewCaptionPage": {
-    "message": "Right-click on a page (here, a YouTube video page): the page is sent."
-  },
-  "previewCaptionVideo": {
-    "message": "Second right-click on the YouTube player: that video is sent."
-  },
-  "previewHidden": {
-    "message": "MeTube doesn’t appear here (turned off in “Show MeTube on”)."
+    "message": "The extension can’t access $1 yet: click Connect to allow it."
   },
   "popupSettings": {
     "message": "Settings"
@@ -422,17 +188,11 @@
   "popupNotConfigured": {
     "message": "MeTube isn't configured yet."
   },
-  "popupCurrentPage": {
-    "message": "Current page"
-  },
   "popupPlay": {
     "message": "Play"
   },
   "popupPlayTitle": {
-    "message": "Play this video from MeTube in an overlay"
-  },
-  "popupSendPage": {
-    "message": "Send page"
+    "message": "Play this video from MeTube, over the page"
   },
   "popupScanning": {
     "message": "Scanning page…"
@@ -444,7 +204,7 @@
     "message": "None"
   },
   "popupAudioOnly": {
-    "message": "Audio only (m4a)"
+    "message": "Audio only ($1)"
   },
   "popupSendSelected": {
     "message": "Send selected"
@@ -466,9 +226,6 @@
   },
   "popupSelectedCount_other": {
     "message": "$1 selected"
-  },
-  "popupDefaultsNotConfigured": {
-    "message": "Not configured"
   },
   "popupUntitled": {
     "message": "Untitled"
@@ -494,14 +251,11 @@
   "tagInPlaylistTitle": {
     "message": "Video link that also carries a playlist ID"
   },
-  "popupNoLinks": {
-    "message": "No links"
-  },
   "popupCantScan": {
     "message": "This page can't be scanned."
   },
   "popupNoYouTubeLinks": {
-    "message": "No YouTube links found on this page."
+    "message": "No other YouTube video on this page"
   },
   "popupScanFailed": {
     "message": "Can't scan this page: $1"
@@ -517,12 +271,6 @@
   },
   "popupSentCount_other": {
     "message": "Sent $1 links to MeTube."
-  },
-  "popupSentAudioCount_one": {
-    "message": "Sent $1 link to MeTube (audio)."
-  },
-  "popupSentAudioCount_other": {
-    "message": "Sent $1 links to MeTube (audio)."
   },
   "popupNotSent": {
     "message": "Not sent"
@@ -546,10 +294,10 @@
     "message": "The extension is not allowed to access $1."
   },
   "errNoAccessSave": {
-    "message": "The extension is not allowed to access $1. Open the options and click Save to grant it."
+    "message": "The extension is not allowed to access $1. Open its settings and click Connect to allow it."
   },
   "errNotConfigured": {
-    "message": "MeTube is not configured yet: set its URL in the extension options."
+    "message": "MeTube is not configured yet: set its address in the extension’s settings."
   },
   "notifySent": {
     "message": "Sent to MeTube"
@@ -779,5 +527,287 @@
   },
   "overlayNoYouTubePlayer": {
     "message": "YouTube's player wasn't found on this page: playback starts from the beginning."
+  },
+  "qualityMax": {
+    "message": "Max"
+  },
+  "titleVideo": {
+    "message": "Video · $1"
+  },
+  "titleAudio": {
+    "message": "Audio · $1"
+  },
+  "titleSubtitles": {
+    "message": "Subtitles · $1"
+  },
+  "menuMore": {
+    "message": "Other qualities"
+  },
+  "playHere": {
+    "message": "Play here"
+  },
+  "toolbarPopup": {
+    "message": "Open the window"
+  },
+  "errNoLanguages": {
+    "message": "No subtitle language is set: add some in the settings."
+  },
+  "quickDownload": {
+    "message": "Download to MeTube · $1"
+  },
+  "quickPlay": {
+    "message": "In MeTube: play it here"
+  },
+  "quickMore": {
+    "message": "Other downloads"
+  },
+  "optFormats": {
+    "message": "Your formats, everywhere"
+  },
+  "optVideoQuality": {
+    "message": "Video quality"
+  },
+  "optVideoFormat": {
+    "message": "Video format"
+  },
+  "optFolderNone": {
+    "message": "none"
+  },
+  "optPlaces": {
+    "message": "Where the extension acts"
+  },
+  "tabThumbs": {
+    "message": "Thumbnails"
+  },
+  "tabPlayer": {
+    "message": "Player"
+  },
+  "tabMenu": {
+    "message": "Right-click"
+  },
+  "tabIcon": {
+    "message": "Icon"
+  },
+  "tabTitle": {
+    "message": "Browser tab"
+  },
+  "tabServer": {
+    "message": "Connection"
+  },
+  "optThumbs": {
+    "message": "Button on thumbnails"
+  },
+  "optThumbsHint": {
+    "message": "Home, search, channels, suggested videos"
+  },
+  "optCorner": {
+    "message": "Where"
+  },
+  "optCornerHint": {
+    "message": "Or click a corner in the preview"
+  },
+  "cornerTl": {
+    "message": "Top left"
+  },
+  "cornerTr": {
+    "message": "Top right"
+  },
+  "cornerBl": {
+    "message": "Bottom left"
+  },
+  "cornerBr": {
+    "message": "Bottom right"
+  },
+  "optWhen": {
+    "message": "When"
+  },
+  "optWhenHint": {
+    "message": "Videos on their way or already in MeTube always show it"
+  },
+  "whenHover": {
+    "message": "On hover"
+  },
+  "whenAlways": {
+    "message": "Always"
+  },
+  "optPlayerButton": {
+    "message": "Download button"
+  },
+  "playerBar": {
+    "message": "In the control bar"
+  },
+  "playerUnder": {
+    "message": "Under the video"
+  },
+  "playerNone": {
+    "message": "None"
+  },
+  "optMenuHint": {
+    "message": "On a page, a link, selected text or a video"
+  },
+  "optMenuEntries": {
+    "message": "What it offers"
+  },
+  "optIconClick": {
+    "message": "A click on the icon"
+  },
+  "iconPopup": {
+    "message": "Opens the window"
+  },
+  "iconDownload": {
+    "message": "Downloads at once"
+  },
+  "iconPopupHint": {
+    "message": "The window shows the current video, what MeTube is working on, and the other videos of the page."
+  },
+  "iconDownloadHint": {
+    "message": "The current tab’s video leaves in your format, without a window. A right-click on the icon still opens it."
+  },
+  "optTabTitle": {
+    "message": "Progress in the tab’s title"
+  },
+  "optTabTitleHint": {
+    "message": "To follow a download from another tab. The original title comes back afterwards."
+  },
+  "optProtection": {
+    "message": "Protection"
+  },
+  "protectionNone": {
+    "message": "None"
+  },
+  "optConnect": {
+    "message": "Connect"
+  },
+  "optConnectHint": {
+    "message": "Your browser asks for permission to reach this address. The credentials stay in this browser and go to your server only."
+  },
+  "optHttp": {
+    "message": "Over http://, the player can’t load videos on YouTube: it needs https://."
+  },
+  "optHttpCredentials": {
+    "message": "Over http://, the credentials travel unencrypted, and the player can’t load videos on YouTube: it needs https://."
+  },
+  "chipOk": {
+    "message": "Connected · $1"
+  },
+  "chipOff": {
+    "message": "No connection · $1"
+  },
+  "chipDenied": {
+    "message": "Access not allowed"
+  },
+  "chipNone": {
+    "message": "Not connected"
+  },
+  "optAnswers": {
+    "message": "MeTube answers."
+  },
+  "optConnectedTo": {
+    "message": "Connected to $1"
+  },
+  "optNoAnswer": {
+    "message": "The connection doesn’t work."
+  },
+  "optDeniedTitle": {
+    "message": "Your browser hasn’t allowed it."
+  },
+  "optNotConnected": {
+    "message": "Not connected yet."
+  },
+  "optNotConnectedHint": {
+    "message": "Enter your MeTube’s address, then click Connect."
+  },
+  "demoWatched": {
+    "message": "Crossing Iceland on foot in 12 days"
+  },
+  "demoWatchedBy": {
+    "message": "Far From Roads · 480K views"
+  },
+  "demoFirst": {
+    "message": "Why Saturn is losing its rings"
+  },
+  "demoFirstBy": {
+    "message": "Night Sky · 1.2M views"
+  },
+  "demoSecond": {
+    "message": "A whole track on one synthesizer"
+  },
+  "demoSecondBy": {
+    "message": "Patch Bay · 96K views"
+  },
+  "demoThird": {
+    "message": "Fried rice in nine minutes"
+  },
+  "demoThirdBy": {
+    "message": "Small Kitchen · 310K views"
+  },
+  "demoFourth": {
+    "message": "Building a wooden boat, start to finish"
+  },
+  "demoFourthBy": {
+    "message": "The Boatyard · 740K views"
+  },
+  "captionThumbs": {
+    "message": "Try the buttons: nothing is really sent from here."
+  },
+  "captionMenu": {
+    "message": "The menu as your browser shows it. On a link or selected text, it sends the link or every YouTube link in the text."
+  },
+  "previewEnding": {
+    "message": "Video finished. Delete it from MeTube?"
+  },
+  "previewKeep": {
+    "message": "Keep"
+  },
+  "previewLike": {
+    "message": "Like"
+  },
+  "previewShare": {
+    "message": "Share"
+  },
+  "previewBack": {
+    "message": "Back"
+  },
+  "previewReload": {
+    "message": "Reload"
+  },
+  "previewInspect": {
+    "message": "Inspect"
+  },
+  "previewMail": {
+    "message": "Inbox"
+  },
+  "previewDuring": {
+    "message": "During the download"
+  },
+  "previewAfter": {
+    "message": "Once it’s in MeTube"
+  },
+  "popupDownload": {
+    "message": "Download · $1"
+  },
+  "popupQueue": {
+    "message": "In progress"
+  },
+  "popupQueueMore_one": {
+    "message": "and $1 more"
+  },
+  "popupQueueMore_other": {
+    "message": "and $1 more"
+  },
+  "popupInMeTube": {
+    "message": "✓ Already in MeTube"
+  },
+  "popupChoose": {
+    "message": "Choose"
+  },
+  "popupHide": {
+    "message": "Hide"
+  },
+  "popupOtherCount_one": {
+    "message": "$1 other video on this page"
+  },
+  "popupOtherCount_other": {
+    "message": "$1 other videos on this page"
   }
 }
