@@ -1,15 +1,32 @@
 // The overlay player on YouTube watch pages: opening it, and answering the
 // overlay page's requests. Every MeTube call stays in the service worker.
 
-import { downloadOptions, parseSubtitleLangs } from '../lib/config.js';
+import { downloadFor, parseSubtitleLangs } from '../lib/formats.js';
 import { fileUrl, findDownload, subtitleUrls } from '../lib/history.js';
 import { t } from '../lib/i18n.js';
 import { MeTubeError, addDownload, deleteDownload, fetchText, getHistory, probeFile } from '../lib/metube.js';
 import { watchVideoId } from '../lib/youtube.js';
+import { announce } from './broadcast.js';
 import { BADGE_COLORS, notify, setBadge } from './feedback.js';
 import { requireSettings } from './settings.js';
+import { forgetHistory, recentHistory } from './status.js';
 
 const VIDEO_ID_RE = /^[A-Za-z0-9_-]{11}$/;
+
+/** Open a given video in the overlay, over whatever YouTube page the tab shows. */
+export async function playVideo(tabId, videoId) {
+  checkVideoId(videoId);
+  await chrome.scripting.executeScript({
+    target: { tabId },
+    // Read by content/overlay-host.js, which runs next in the same isolated world.
+    func: (id) => {
+      window.__metubeOverlayVideo = id;
+    },
+    args: [videoId],
+  });
+  await chrome.scripting.executeScript({ target: { tabId }, files: ['content/overlay-host.js'] });
+  return { ok: true };
+}
 
 /**
  * Open or close the overlay in a tab. The injected script toggles on every
@@ -72,7 +89,9 @@ export const OVERLAY_HANDLERS = {
   async 'overlay:lookup'({ videoId, preferActive }) {
     checkVideoId(videoId);
     const settings = await requireSettings();
-    const found = findDownload(await getHistory(settings), videoId, { preferActive: Boolean(preferActive) });
+    const found = findDownload(await recentHistory(settings, { fresh: true }), videoId, {
+      preferActive: Boolean(preferActive),
+    });
     const result = { ok: true, state: found.state };
     if (found.item) result.item = publicItem(found.item);
     if (found.state === 'finished') {
@@ -82,11 +101,14 @@ export const OVERLAY_HANDLERS = {
     return result;
   },
 
-  /** Queue the video with the default options. Only the ID is sent: no t/list. */
-  async 'overlay:add'({ videoId }) {
+  /** Queue the video in the preferred format. Only the ID is sent: no t/list. */
+  async 'overlay:add'({ videoId }, sender) {
     checkVideoId(videoId);
     const settings = await requireSettings();
-    await addDownload(settings, `https://www.youtube.com/watch?v=${videoId}`, downloadOptions(settings));
+    const url = `https://www.youtube.com/watch?v=${videoId}`;
+    const [options] = downloadFor(settings, 'video').downloads;
+    await addDownload(settings, url, { folder: settings.folder, ...options });
+    announce([url], { tabId: sender?.tab?.id });
     return { ok: true };
   },
 
@@ -130,6 +152,8 @@ export const OVERLAY_HANDLERS = {
     }
     const file = found.state === 'finished' ? fileUrl(settings.baseUrl, found.item) : null;
     await deleteDownload(settings, found.item.url);
+    forgetHistory();
+    announce([`https://www.youtube.com/watch?v=${videoId}`], { kind: 'deleted' });
 
     // true: gone; false: still served; null: unknown (no file, or check failed).
     let fileRemoved = null;

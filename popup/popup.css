@@ -1,34 +1,45 @@
 body {
-  display: flex;
-  flex-direction: column;
   width: 380px;
-  max-height: 580px;
+  max-height: 600px;
 }
 
 .bar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
   display: flex;
   align-items: center;
-  gap: 2px;
-  padding: 8px 8px 8px 14px;
-  border-bottom: 1px solid var(--border);
+  gap: 9px;
+  padding: 7px 10px 7px 14px;
+  background: var(--head);
+  color: var(--head-text);
 }
 
-.brand {
-  display: flex;
+.bar h1 {
   flex: 1;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.bar-link {
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
   font-weight: 600;
 }
 
+.bar-link:hover {
+  background: rgba(255, 208, 46, 0.2);
+}
+
 main {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 0;
-  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px;
 }
 
 .setup {
@@ -40,30 +51,28 @@ main {
 
 #notice {
   position: relative;
-  padding-right: 34px;
+  padding-right: 40px;
 }
 
 .notice-close {
   position: absolute;
-  top: 3px;
-  right: 3px;
-  width: 24px;
-  height: 24px;
-}
-
-.notice-close svg {
-  width: 14px;
-  height: 14px;
+  top: 5px;
+  right: 5px;
+  width: 30px;
+  height: 30px;
 }
 
 .current {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+}
+
+.thumb {
+  flex: none;
+  border-radius: 3px;
+  background: var(--ink);
+  object-fit: cover;
 }
 
 .current-meta {
@@ -71,11 +80,13 @@ main {
   min-width: 0;
 }
 
-.label {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.page-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-weight: 700;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .title,
@@ -86,42 +97,135 @@ main {
 }
 
 .url {
-  font-size: 12px;
+  font-size: 13px;
 }
 
-.links {
-  display: flex;
-  flex: 1;
+.page-state {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.main {
+  width: 100%;
+  min-height: 48px;
+  font-size: 16px;
+}
+
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.three .btn {
   flex-direction: column;
-  min-height: 0;
+  gap: 4px;
+  min-height: 58px;
+  padding: 6px 4px;
+  font-size: 13px;
+  line-height: 1.15;
+}
+
+/* What MeTube is working on */
+
+.queue {
+  display: grid;
+  gap: 9px;
+  padding-top: 11px;
+  border-top: var(--border) solid var(--line);
+  font-size: 14px;
+}
+
+.job {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 10px;
+}
+
+.job b {
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  grid-column: 1 / -1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.4s ease;
+}
+
+/* The other videos of the page */
+
+.links {
+  border-top: var(--border) solid var(--line);
+}
+
+.links-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: -6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.links-toggle b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.links-toggle:disabled {
+  cursor: default;
+}
+
+.links-toggle:disabled b {
+  display: none;
+}
+
+.links-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding-top: 6px;
 }
 
 .links-head {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 0 2px 6px;
+  gap: 8px;
 }
 
-.spacer {
+.links-head .muted {
   flex: 1;
 }
 
 .list {
-  flex: 1;
-  min-height: 0;
-  max-height: 300px;
+  max-height: 236px;
   margin: 0;
   padding: 0;
   overflow-y: auto;
-  border: 1px solid var(--border);
+  border: var(--border) solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
   list-style: none;
 }
 
 .item + .item {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid #d8cfae;
 }
 
 .item label {
@@ -148,7 +252,8 @@ main {
 }
 
 .item .title {
-  line-height: 1.35;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .item-sub {
@@ -156,7 +261,6 @@ main {
   align-items: center;
   gap: 6px;
   min-width: 0;
-  font-size: 12px;
 }
 
 .item-sub .url {
@@ -166,19 +270,18 @@ main {
 .tag {
   flex: none;
   padding: 0 5px;
-  border: 1px solid var(--border-strong);
-  border-radius: 4px;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 15px;
-  text-transform: uppercase;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 16px;
 }
 
 .status {
   flex: none;
   width: 16px;
-  margin-top: 1px;
-  font-weight: 700;
+  font-weight: 800;
   text-align: center;
 }
 
@@ -186,58 +289,35 @@ main {
   color: var(--ok);
 }
 
-.item.failed .status {
-  color: var(--error);
-}
-
+.item.failed .status,
 .item.failed .title {
   color: var(--error);
 }
 
-.empty {
-  padding: 18px 12px;
-  border: 1px dashed var(--border);
-  border-radius: var(--radius);
-  text-align: center;
-}
-
-.footer {
+.send-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-}
-
-.footer-options {
-  flex: 1;
-  min-width: 0;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .toggle {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
+  min-height: 40px;
   cursor: pointer;
 }
 
-.defaults {
-  overflow: hidden;
-  margin-top: 2px;
-  font-size: 11.5px;
-  text-overflow: ellipsis;
+.send-row,
+.setup .btn {
   white-space: nowrap;
 }
 
-.current-actions {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: 6px;
+.send-row {
+  font-size: 14px;
 }
 
-#play-page svg {
-  width: 14px;
-  height: 14px;
+.send-row .btn {
+  padding: 0 12px;
 }

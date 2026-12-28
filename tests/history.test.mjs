@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { describeProgress, fileUrl, findDownload, formatSize, subtitleUrls } from '../lib/history.js';
+import { describeProgress, fileUrl, findDownload, formatSize, queuedItems, subtitleUrls, videoStates } from '../lib/history.js';
 import { useMessages } from '../lib/i18n.js';
 
 useMessages(JSON.parse(readFileSync(new URL('../_locales/en/messages.json', import.meta.url), 'utf8')));
@@ -120,4 +120,33 @@ test('formatSize', () => {
   assert.equal(formatSize(734_003_200), '734 MB');
   assert.equal(formatSize(512), '512 B');
   assert.equal(formatSize(null), '');
+});
+
+test("a page's videos: what is on its way first, then what is there", () => {
+  const other = 'aaaaaaaaaaa';
+  const history = {
+    queue: [item({ status: 'downloading', percent: 40 }), item({ url: `https://youtu.be/${other}`, status: 'queued' })],
+    done: [item({ status: 'finished', filename: 'a.mp4' })],
+  };
+  const states = videoStates(history, [ID, 'bbbbbbbbbbb']);
+  assert.deepEqual(states, { [ID]: { state: 'active', percent: 40, error: '' } }, 'only the videos asked for');
+  assert.equal(videoStates({ done: history.done }, [ID])[ID].state, 'finished');
+  const failed = videoStates({ done: [item({ status: 'error', msg: 'Video unavailable' })] }, [ID])[ID];
+  assert.deepEqual([failed.state, failed.error], ['error', 'Video unavailable']);
+  assert.deepEqual(videoStates({}, [ID]), {});
+});
+
+test("what MeTube is working on, for the popup", () => {
+  const items = queuedItems({
+    queue: [item({ status: 'downloading', percent: 40 })],
+    pending: [item({ status: 'pending', title: '' })],
+    done: [item({ status: 'finished', filename: 'a.mp4' })],
+  });
+  assert.deepEqual(
+    items.map(({ id, title, percent }) => [id, title, percent]),
+    [
+      [ID, 'Never Gonna Give You Up', 40],
+      [ID, `https://www.youtube.com/watch?v=${ID}`, null],
+    ],
+  );
 });

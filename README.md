@@ -5,34 +5,38 @@ A Chrome extension (Manifest V3) that sends YouTube videos, shorts and playlists
 on top of YouTube. It works in Chrome and in Arc.
 
 It's plain JavaScript, HTML and CSS with no build step: load the folder as-is. Its one library,
-[Media Chrome](https://github.com/muxinc/media-chrome) for the player, is included in `vendor/`
-(Manifest V3 doesn't allow loading code from the internet).
+[Media Chrome](https://github.com/muxinc/media-chrome) for the player, and its font, Archivo, are
+included in `vendor/` (Manifest V3 doesn't allow loading code from the internet).
 
 **Website (English and French):** <https://costardrouge.github.io/metube-extension/>
 
 ## Features
 
-- **Right-click menu** (one **MeTube** entry): download what you right-clicked on in the quality
-  you pick. See [Right-click menu](#right-click-menu).
-  - What gets sent: a link, the page (or a YouTube player embedded in it), or every YouTube link
-    in a text selection, both `<a>` links and URLs written out as plain text, without duplicates.
-  - Three blocks: **video** qualities, **audio** formats, and **subtitles** (subtitle files only,
-    one per language). You choose the entries and the layout in the settings.
-  - **MeTube settings…** and **Open MeTube** at the top, **Play here with MeTube** at the bottom.
+- **Download button on YouTube's videos**: hover a thumbnail (home, search, channels, suggested
+  videos…) and click the yellow button: the video goes to MeTube in your format. The arrow beside
+  it offers the other qualities, audio and subtitles. The button then shows the progress, and
+  becomes **Play** once MeTube has the video. The video you're watching has the same button in its
+  control bar (or under it, see [Configure](#configure)).
+- **Progress in the tab's title**: `↓ 42% · …` while a download runs, `✓ …` when it's done, so you
+  can follow it from another tab. The original title comes back afterwards.
+- **Popup** (toolbar button): the current video with **Download**, audio, subtitles and **Play
+  here**; what MeTube is working on; and the other YouTube videos, shorts and playlists linked from
+  the page, embedded players included: **Choose** opens the list, where you tick the ones to send
+  (**All**/**None**, or shift-click to select a range). A setting makes a click on the icon
+  download at once instead of opening the popup.
+- **Right-click menu** (one **MeTube** entry), on any site: a link, the page (or a YouTube player
+  embedded in it), or every YouTube link in a text selection. See
+  [Right-click menu](#right-click-menu).
 - **Extension icon menu**: right-click the toolbar icon to play, download (video, audio,
   subtitles) or open MeTube for the current tab, or reach the settings.
-- **Popup** (toolbar button): lists the YouTube videos, shorts and playlists linked from the current
-  page, including embedded players. It shows their titles, and you tick the ones to send
-  (**All**/**None**, or shift-click to select a range). **Send page** sends the page you're on. The
-  **Audio only (m4a)** toggle applies to both buttons.
 - **Feedback**: the toolbar badge shows how many links were sent. A red **!** means something
   failed; open the popup to see why. When the browser displays notifications, you also get one.
 - **Clean URLs**: YouTube links are cut down to `v`, `list` and `t`, so tracking parameters such
   as `si`, `pp`, `feature` and `index` are removed. `youtu.be/…`, `m.youtube.com`, `/live/…` and
   `/embed/…` links become the standard `https://www.youtube.com/watch?v=…` form. Links from other
   sites are sent unchanged, since MeTube supports everything yt-dlp does.
-- **Player on YouTube**: on a video page, press **Alt+Shift+M** (or **Play** in the popup) to watch
-  the video from MeTube in an overlay, then delete it from MeTube once watched. See
+- **Player on YouTube**: **Play** on a thumbnail, or **Alt+Shift+M** on a video page, plays MeTube's
+  copy in an overlay; delete it from MeTube once watched. See
   [Player on YouTube](#player-on-youtube).
 - **English and French**: the extension follows the browser's language. See [Languages](#languages).
 
@@ -56,7 +60,7 @@ folder you'll keep. To run the unreleased code instead, clone this repository.
 1. Open `arc://extensions`.
 2. Turn on **Developer mode**.
 3. Click **Load unpacked** and select the folder that contains `manifest.json`.
-4. The settings page opens. To reopen it later, use the gear in the extension's popup, or go to
+4. The settings page opens. To reopen it later, use **Settings** in the extension's popup, or go to
    `arc://extensions` → **MeTube Sender** → **Details** → **Extension options**.
 5. Pin the extension (extensions menu in the sidebar / URL bar) to reach the popup and see the
    badge.
@@ -73,7 +77,7 @@ if another extension already uses that key:
   MeTube**.
 - Arc: open `arc://extensions/shortcuts` and do the same.
 
-The settings page shows the current shortcut, and its **Change shortcut** button opens that page.
+The **Player** tab of the settings shows the current shortcut, and its **Change** button opens that page.
 
 ### Updating
 
@@ -84,20 +88,34 @@ without your settings.
 
 ## Configure
 
+The settings page has your formats at the top, then one tab per place where the extension acts, each
+with a live preview. Everything is saved as you change it; only the connection has a button.
+
+**Your formats**, used by every button, menu entry and shortcut:
+
 | Setting | Description |
 | --- | --- |
-| **MeTube URL** | e.g. `https://metube.example.com`. If MeTube runs under a path prefix (`URL_PREFIX`), include it: `https://example.com/metube`. |
-| **Username / Password** | Sent as `Authorization: Basic …` with every request, e.g. for Traefik `basicAuth`. Leave both empty if MeTube isn't behind auth. |
-| **Access client ID / secret** | A Cloudflare Access service token, sent as `CF-Access-Client-Id` and `CF-Access-Client-Secret` with every request, for a MeTube behind Cloudflare Access. See [MeTube behind Cloudflare Access](#metube-behind-cloudflare-access). Leave both empty otherwise. |
-| **Download type / Format / Quality** | Defaults for every send. Video: format Any or MP4, quality Best, 2160p … 240p or Worst. Audio: M4A, MP3 or Opus, with the qualities MeTube accepts for each format. |
+| **Video** | Quality: Best, 2160p, 1440p, 1080p, 720p, 480p or 360p. Format: MP4 or any. |
+| **Audio** | M4A (best, or 192 kbps), MP3 (320, 192 or 128 kbps), Opus, FLAC or WAV. |
+| **Subtitles** | Language codes, comma-separated (default `fr, en`). The same ones are downloaded and looked for by the player, so they must match the `subtitleslangs` MeTube downloads (see below). |
 | **Folder** | Optional sub-folder of MeTube's download directory. MeTube must run with `CUSTOM_DIRS=true`, plus `CREATE_CUSTOM_DIRS=true` if the folder doesn't exist yet. |
-| **Right-click menu** | Layout, where it appears, and the entries of each block. See [Right-click menu](#right-click-menu). |
-| **Subtitle languages** | Languages the player looks for, comma-separated (default `fr, en`). They must match the `subtitleslangs` MeTube downloads (see below). The menu's subtitles block uses the same list. |
-| **When a video ends, offer to delete it** | On by default. See [Deleting a video](#deleting-a-video). |
 
-When you click **Save**, the browser asks for permission to access your MeTube host. Click
-**Allow**: without it the extension can't reach MeTube. Then click **Test connection**. It calls
-`/version` and shows the MeTube and yt-dlp versions it finds.
+**The tabs**:
+
+| Tab | What it sets |
+| --- | --- |
+| **Thumbnails** | The button on thumbnails: on or off, which corner, on hover or always. A video on its way or already in MeTube always shows it. |
+| **Player** | The button on the video you're watching: in the control bar, under the video, or none. The player's shortcut. **Offer to delete at the end**, on by default: see [Deleting a video](#deleting-a-video). |
+| **Right-click** | Whether **MeTube** is in the right-click menu, and what it offers: video, audio, subtitles, **Play here**. |
+| **Icon** | What a click on the extension's icon does: open the popup, or download the tab's video at once. |
+| **Browser tab** | Progress in the YouTube tab's title, on or off. |
+| **Connection** | **MeTube address**, e.g. `https://metube.example.com`. If MeTube runs under a path prefix (`URL_PREFIX`), include it: `https://example.com/metube`. |
+| | **Protection: Password**: a username and password, sent as `Authorization: Basic …` with every request, e.g. for Traefik `basicAuth`. |
+| | **Protection: Cloudflare Access**: a service token's client ID and secret, sent as `CF-Access-Client-Id` and `CF-Access-Client-Secret` with every request. See [MeTube behind Cloudflare Access](#metube-behind-cloudflare-access). |
+
+When you click **Connect**, the browser asks for permission to access your MeTube host. Click
+**Allow**: without it the extension can't reach MeTube. The page then shows the MeTube and yt-dlp
+versions it finds, or what went wrong.
 
 All settings, including the password and the Access client secret, are stored in this browser's
 extension storage (`chrome.storage.local`). They are never sent anywhere except to your MeTube host.
@@ -108,49 +126,32 @@ The foot of the settings page shows the extension's version, to tell which relea
 ## Right-click menu
 
 Right-click a link, a page, selected text, or a YouTube video (second right-click on the player:
-the first one opens YouTube's own menu, which extensions can't change). A **MeTube** entry offers,
-with the default **Hybrid** layout:
+the first one opens YouTube's own menu, which extensions can't change). The **MeTube** entry offers
+your formats in one click, and everything else one level down:
 
 ```
-MeTube ›  MeTube settings…
-          Open MeTube
-          ─────────────
-          Video · 1080p · MP4                    ← your one-click choices
+MeTube ›  Video · 1080p · MP4                    ← your formats
           Audio · M4A
-          Subtitles · French + English (SRT)
+          Subtitles · French + English
+          Other qualities  › every other video quality, audio format, and each language
           ─────────────
-          More video qualities      › Best quality · MP4, 720p · MP4, 480p · MP4
-          More audio formats        › MP3 · 320 kbps, Opus · best quality
-          Subtitles in one language › French · SRT, English · SRT
+          Play here (Alt+Shift+M)                ← on YouTube video pages
           ─────────────
-          Play here with MeTube (Alt+Shift+M)    ← on YouTube video pages
+          Open MeTube
+          MeTube settings…
 ```
 
-In the settings, under **Right-click menu**:
+The **Right-click** tab of the settings turns each kind on or off, and shows the result. Chrome
+places the MeTube entry itself (near **Inspect**): no extension can put it at the very top of the
+page menu. The extension icon's menu is the one place where its entries come first.
 
-- **Layout**:
-  - **Hybrid**: one-click entries, the rest under **More…**.
-  - **Flat**: everything in the MeTube submenu, under VIDEO / AUDIO / SUBTITLES titles.
-  - **Submenus**: one submenu per block.
-- **Show MeTube on**: pages, links, selected text, the video player.
-- **Blocks**:
-  - **Video**: MP4 or any format, and which qualities, from Best to 360p.
-  - **Audio**: M4A, MP3 320/192/128, Opus, FLAC, WAV.
-  - **Subtitles**: SRT, VTT or TXT, one download per language of **Subtitle languages**.
-  - Each block can be turned off, and has its one-click choice.
-- **Other entries**: settings at the top or at the bottom, **Open MeTube**, **Play here**, and
-  the extension icon's menu.
-
-A live preview shows the result for each kind of right-click. Chrome places the MeTube entry itself
-(near **Inspect**): no extension can put it at the very top of the page menu. The extension icon's
-menu is the one place where its entries come first.
-
-**Subtitle files.** The subtitles block asks MeTube for the subtitle file alone (`captions`
-download): hand-made subtitles when the video has some, YouTube's automatic ones otherwise.
+**Subtitle files.** The subtitles entry asks MeTube for the subtitle files alone, in SRT (`captions`
+downloads, one per language): hand-made subtitles when the video has some, YouTube's automatic ones otherwise.
 
 ## Player on YouTube
 
-On a `youtube.com/watch?v=…` page, press the shortcut or click **Play** in the popup. The overlay:
+Click **Play** on a thumbnail of a video MeTube already has, or press the shortcut on a
+`youtube.com/watch?v=…` page; **Play here** is also in the popup and the right-click menu. The overlay:
 
 1. Pauses YouTube's player and notes where you were.
 2. Looks the video up in MeTube's history, by video ID.
@@ -159,7 +160,7 @@ On a `youtube.com/watch?v=…` page, press the shortcut or click **Play** in the
      it starts from there.
    - **Queued or downloading**: shows the progress (refreshed every 2 seconds) and starts
      playing when the download finishes.
-   - **Not in MeTube**: adds it with your default options, then shows the progress.
+   - **Not in MeTube**: adds it in your format, then shows the progress.
    - **Failed in MeTube**: shows MeTube's error, with **Try again**.
 
 The player has play/pause, seeking, volume, speed (0.5× to 2×, in the **⋯** menu),
@@ -168,11 +169,13 @@ seek 5 seconds, **F** fullscreen, **C** subtitles on/off, **M** mute, **Del** de
 Double-click the picture to enter or leave fullscreen, like on YouTube.
 
 Esc (or the shortcut again, or a click outside the video) closes the overlay. YouTube stays paused.
-The overlay also closes when you navigate to another video.
+The overlay also closes when you navigate to another page.
 
 The overlay only reads the page's address and the first `<video>` element (to pause it and read
 its position). It doesn't depend on YouTube's page structure, so YouTube redesigns shouldn't break
-it. If there's no `<video>` on the page, the overlay still opens and plays from the beginning.
+it. The download button finds thumbnails by their links to videos, not by YouTube's own names; only
+its place on the player relies on two of YouTube's elements, and when they're missing the button
+floats over the video's corner instead. If there's no `<video>` on the page, the overlay still opens and plays from the beginning.
 
 ### Deleting a video
 
@@ -181,8 +184,8 @@ the file can go:
 
 - **Trash button** (top right) or **Del**: a confirmation shows the title, quality, size and
   subtitles. **Cancel** is selected, so Enter never deletes by accident.
-- **When the video ends** (unless turned off in the settings), the player asks: **Delete from
-  MeTube**, **Watch again**, or **Keep and close**. Nothing is deleted without a click.
+- **When the video ends** (unless **Offer to delete at the end** is off), the player asks: **Delete
+  from MeTube**, **Watch again**, or **Keep and close**. Nothing is deleted without a click.
 
 After deleting, the extension checks whether the file is really gone from the server and says so.
 MeTube only erases files when it's set up for it: see below.
@@ -221,11 +224,11 @@ default, the player tells you the file was kept.
 **One entry per video.** MeTube keeps one history entry per video URL. Downloading the audio or
 the subtitles of a video that's already downloaded replaces its entry in MeTube's list (the
 video file stays on disk). The player then no longer finds the video and would download it
-again. For subtitles to watch with, prefer `YTDL_OPTIONS` above; use the menu's subtitles block
+again. For subtitles to watch with, prefer `YTDL_OPTIONS` above; use the menu's subtitles entry
 to get the files themselves.
 
 **Formats.** The browser must be able to play the file. MP4 (H.264/AAC) and WebM play everywhere.
-If you get *can't play this file*, set the default video format to **MP4** in the extension's
+If you get *can't play this file*, set the video format to **MP4** in the extension's
 settings.
 
 ### MeTube behind Cloudflare Access
@@ -240,8 +243,8 @@ extension says *redirected the request*). Give the extension a **service token**
 2. Open MeTube's Access application → **Policies → Add a policy**: Action **Service Auth**, Include
    **Service Token** = the token above. Keep the policies that let you sign in from a tab. An
    *Allow* policy does not accept a service token: it has to be *Service Auth*.
-3. In the extension's settings, paste them into **Access client ID** and **Access client secret**,
-   then **Save** and **Test connection**.
+3. In the extension's settings, tab **Connection**, choose **Cloudflare Access** and paste them into
+   **Client ID** and **Client secret**, then click **Connect**.
 
 The token opens that one Access application and nothing else, and it is revocable from the same
 page. Treat it like a password: whoever holds it can add and delete downloads in your MeTube.
@@ -250,7 +253,7 @@ Don't replace it with a *Bypass* policy on MeTube's API paths: that would open `
 ### How the video gets past basic auth
 
 A `<video>` element can't send an `Authorization` header (nor a service token). The extension adds
-them with a `declarativeNetRequest` rule, which it rebuilds whenever you save the settings. The rule is
+them with a `declarativeNetRequest` rule, which it rebuilds whenever the settings change. The rule is
 limited to:
 
 - `GET` requests for media,
@@ -281,15 +284,16 @@ use them to add or delete downloads in your MeTube. Every other request, includi
 | *MeTube rejected the request (400): …* | MeTube refused the options; the reason comes from MeTube. Example: a folder was set but `CUSTOM_DIRS` is off. |
 | *redirected the request* | A sign-in page is in front of MeTube. Behind Cloudflare Access, set a service token (see [MeTube behind Cloudflare Access](#metube-behind-cloudflare-access)); otherwise check the URL starts with `https://`. |
 | *did not answer with JSON* | Something other than MeTube answered, such as a login page from Authelia or Authentik, or a proxy error page. Basic auth and a Cloudflare Access service token are the only login methods this extension supports. |
-| *not allowed to access …* | Open the settings and click **Save**, then **Allow**. If no prompt appears, go to the extension's **Details** page → **Site access** and add your MeTube site. |
-| Popup: *Can't scan this page* | Browser pages (`chrome://`, `arc://`, the Web Store) can't be read by extensions. **Send page** still works for normal web pages. |
+| *not allowed to access …* | Open the settings, tab **Connection**, and click **Connect**, then **Allow**. If no prompt appears, go to the extension's **Details** page → **Site access** and add your MeTube site. |
+| Popup: *This page can't be scanned* | Browser pages (`chrome://`, `arc://`, the Web Store) can't be read by extensions. On a normal web page, **Download** still sends the page itself. |
 | Player: *MeTube couldn't download this video* | MeTube's own error is shown below it (private, age-restricted, removed…). **Try again** re-adds the video. |
 | Player: *the file isn't on the server anymore* | The download was deleted from disk but is still in MeTube's history. **Download again** re-adds it. |
 | Player: *won't load http:// video* | Serve MeTube over HTTPS (see [MeTube server setup](#metube-server-setup-for-the-player)). |
-| Player: *can't play this file* | The browser doesn't support the file's format. Set the default video format to **MP4**. |
+| Player: *can't play this file* | The browser doesn't support the file's format. Set the video format to **MP4** in the settings. |
 | Player: no subtitles | Check `YTDL_OPTIONS` (above), and that the languages match. Videos downloaded before the change have none. |
 | Player: *the server kept the file* | MeTube removed the entry but not the file: run it with `DELETE_FILE_ON_TRASHCAN=ask` (see [Deleting files](#metube-server-setup-for-the-player)). |
-| A menu entry is missing | Check **Right-click menu** in the settings (block turned off, quality not selected, context unchecked). Subtitles need at least one **Subtitle language**. |
+| A menu entry is missing | Check the **Right-click** tab in the settings. Subtitles need at least one language in **Your formats**. |
+| No button on YouTube's videos | Reload the YouTube page. Then check the **Thumbnails** and **Player** tabs in the settings, and that the extension may run on YouTube (**Details** → **Site access**). |
 | The shortcut does nothing | Another extension may use it: set a different one (see [Keyboard shortcut](#keyboard-shortcut)). It only works on `youtube.com/watch?v=…` pages. |
 
 ## Permissions
@@ -298,14 +302,16 @@ use them to add or delete downloads in your MeTube. Every other request, includi
 | --- | --- |
 | `contextMenus` | The right-click menus, including the extension icon's. |
 | `storage` | Saving settings, and remembering the last error for the popup. |
-| `scripting` + `activeTab` | Reading links from the current tab, and opening the player on it, only after you open the popup, use a menu item or press the shortcut. |
+| `scripting` + `activeTab` | Reading the current tab's links, and opening the player on it, only after you click something of the extension or press the shortcut. |
 | `notifications` | Result notifications, when the browser shows them. |
 | `declarativeNetRequestWithHostAccess` | The rule that adds your credentials to the player's video requests (see above). Unlike `declarativeNetRequest`, it only acts on hosts you granted, and adds no install warning. |
-| `https://*.youtube.com/*` | Scanning YouTube pages for links, and opening the player there. |
-| Your MeTube host (optional, requested on Save) | Sending requests to MeTube. Every network call is made by the background service worker, never by the pages you visit. |
+| `https://*.youtube.com/*` | The download button on YouTube's videos and the progress in the tab's title, on every YouTube page (a content script); reading its links, and opening the player there. |
+| Your MeTube host (optional, requested on Connect) | Sending requests to MeTube. Every call to MeTube is made by the background service worker, never by the pages you visit. |
 
 The player page (`overlay/overlay.html`) is the only file YouTube pages can load from the extension
-(`web_accessible_resources`). The shortcut is declared under `commands` in the manifest, which isn't
+(`web_accessible_resources`). YouTube's pages never receive your MeTube address or credentials: the
+button asks the service worker, and gets back labels and percentages. The popup shows the current
+video's thumbnail, loaded from YouTube's image server. The shortcut is declared under `commands` in the manifest, which isn't
 a permission.
 
 ## Languages
@@ -333,25 +339,34 @@ manifest.json
 background.js            service worker entry: registers listeners, routes messages
 sw/menus.js              right-click menus: built from the settings, click handling
 sw/send.js               sending links to MeTube
+sw/status.js             what MeTube is doing with a video: queued, progress, playable
+sw/pages.js              answers the buttons on YouTube's pages
+sw/broadcast.js          tells the YouTube tabs what changed
+sw/popup.js, sw/icon.js  answers the popup; what a click on the icon does
 sw/feedback.js           badge, notifications, last result
 sw/overlay.js            opening the player; its lookup/add/probe/subtitle/delete requests
 sw/auth-rule.js          declarativeNetRequest rule adding Authorization to the player's media
 sw/settings.js           settings check shared by the above
-lib/config.js            settings, defaults, format/quality catalog
+lib/config.js            settings, defaults, and carrying older versions' settings over
+lib/formats.js           the formats: catalog, your choices, the /add options they become
 lib/i18n.js              messages (chrome.i18n), plurals, number and language name formatting
-lib/menu.js              menu settings and the chrome.contextMenus items built from them
+lib/menu.js              the chrome.contextMenus items, built from the settings
 lib/metube.js            MeTube API client (/add, /delete, /history, /version, files), errors
 lib/history.js           finding a video in /history; file and subtitle URLs
 lib/youtube.js           YouTube URL detection and normalization
+content/youtube.js       on YouTube: places the buttons, follows downloads, the tab's title
+content/quick-button.js  the button itself, with its menu (also used by the settings' preview)
+content/page-model.js    its pure logic: video IDs, states, titles
 content/overlay-host.js  injected into YouTube on demand: the overlay iframe, pause, navigation
 overlay/                 the player page shown in that iframe
 vendor/media-chrome/     Media Chrome 4.19.3 (MIT), unmodified ES modules, see its README
 _locales/                English (default) and French messages
-popup/                   toolbar popup (page scan + send + play)
-options/                 settings page (menu-editor.js: the right-click menu section)
-ui/base.css              shared dark theme
+vendor/archivo/          the Archivo font (SIL Open Font License), see its README
+popup/                   toolbar popup: current video, queue, the page's other videos
+options/                 settings page: tabs, live previews (preview.js, art.js)
+ui/base.css              shared look, light (popup, settings) and dark (player)
 icons/                   icon.svg source and PNG sizes
-tests/                   unit tests: URL handling, history matching, menus, messages, the manifest, the website
+tests/                   unit tests: URL handling, history matching, settings, menus, YouTube page logic, messages, the manifest, the website
 docs/                    the website (GitHub Pages): index.html, site.css, site.js, i18n.js, llms.txt
 scripts/build.sh       packages the extension into dist/metube-sender-<version>.zip
 scripts/icons.mjs      draws the website's icons into docs/ from its SVG sources (sharp, installed on the spot)
@@ -435,4 +450,5 @@ as 1.0.0 to 4.0.0, the same builds.
 
 ## License
 
-[MIT](LICENSE). Media Chrome, in `vendor/media-chrome/`, keeps its own MIT license.
+[MIT](LICENSE). Media Chrome, in `vendor/media-chrome/`, keeps its own MIT license; the Archivo
+font, in `vendor/archivo/`, its SIL Open Font License.

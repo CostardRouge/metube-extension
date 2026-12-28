@@ -1,28 +1,64 @@
-/* Shared tokens and controls for the popup and the options page. */
+/* Shared tokens and controls: the "Cassette" look, yellow and black, square and
+   bold. Light for the popup and the settings page; data-theme="dark" for the
+   player, which sits over a video. */
+
+@font-face {
+  font-family: Archivo;
+  src: url('../vendor/archivo/archivo-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: block;
+}
 
 :root {
-  color-scheme: dark;
-  --bg: #0f1115;
-  --surface: #161920;
-  --surface-2: #1d212a;
-  --border: #2a2f3a;
-  --border-strong: #3a4150;
-  --text: #e6e8ee;
-  --muted: #8b93a4;
-  --accent: #4f8cff;
-  --accent-hover: #6a9dff;
-  --accent-text: #ffffff;
-  --ok: #3fb950;
-  --error: #ff6b61;
-  --warn: #e3a52f;
-  --radius: 8px;
-  --focus: 0 0 0 2px rgba(79, 140, 255, 0.45);
+  color-scheme: light;
+  --yellow: #ffd02e;
+  --ink: #141414;
+
+  --bg: var(--yellow);
+  --surface: #ffffff;
+  --surface-2: #fff0b3;
+  --text: var(--ink);
+  --muted: #574c2c;
+  --line: var(--ink);
+  --accent: var(--ink);
+  --accent-hover: #38331f;
+  --accent-text: var(--yellow);
+  --head: var(--ink);
+  --head-text: var(--yellow);
+  --ok: #11622f;
+  --error: #b3121d;
+  --warn: #7a4300;
+  --danger: #b3121d;
+  --radius: 4px;
+  --border: 2px;
+  --focus: #1f63d6;
   font:
-    13px/1.45 system-ui,
+    500 15px/1.45 Archivo,
+    system-ui,
     -apple-system,
     'Segoe UI',
     Roboto,
     sans-serif;
+  font-stretch: 112%;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0b0b;
+  --surface: #141414;
+  --surface-2: #2b2820;
+  --text: #f6f1de;
+  --muted: #b9b196;
+  --line: #4a4431;
+  --accent: var(--yellow);
+  --accent-hover: #ffdf6e;
+  --accent-text: var(--ink);
+  --ok: #7ddc97;
+  --error: #ff8a84;
+  --warn: #ffb454;
+  --danger: #d5323c;
+  --focus: #8ab4ff;
 }
 
 *,
@@ -38,6 +74,12 @@ body {
   color: var(--text);
 }
 
+/* Chrome gives extension pages a font and 75% of its size, on <body>. */
+body {
+  font: inherit;
+  font-stretch: inherit;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -46,36 +88,34 @@ button,
 input,
 select {
   font: inherit;
+  font-stretch: inherit;
   color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 12px;
-  border: 1px solid var(--border-strong);
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: var(--border) solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface-2);
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    background-color 0.12s,
-    border-color 0.12s;
+  background: var(--surface);
+  font-weight: 650;
 }
 
 .btn:hover:not(:disabled) {
-  border-color: #4a5264;
-  background: #252a35;
-}
-
-.btn:focus-visible,
-.link-btn:focus-visible,
-.icon-btn:focus-visible {
-  outline: none;
-  box-shadow: var(--focus);
+  background: var(--surface-2);
 }
 
 .btn:disabled {
@@ -84,54 +124,57 @@ select {
 }
 
 .btn.primary {
-  border-color: transparent;
+  border-color: var(--accent);
   background: var(--accent);
   color: var(--accent-text);
-  font-weight: 600;
 }
 
 .btn.primary:hover:not(:disabled) {
   background: var(--accent-hover);
 }
 
-.link-btn {
-  padding: 2px 4px;
-  border: 0;
-  border-radius: 4px;
-  background: none;
-  color: var(--accent);
-  cursor: pointer;
+.btn svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
 }
 
-.link-btn:hover:not(:disabled) {
+.link-btn {
+  min-height: 28px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font-weight: 650;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .link-btn:disabled {
   color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
   cursor: default;
 }
 
 .icon-btn {
   display: inline-grid;
+  flex: none;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border: 0;
   border-radius: var(--radius);
   background: none;
-  color: var(--muted);
-  cursor: pointer;
 }
 
 .icon-btn:hover {
-  background: var(--surface-2);
-  color: var(--text);
+  background: rgba(255, 208, 46, 0.2);
 }
 
 .icon-btn svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 input[type='text'],
@@ -139,23 +182,23 @@ input[type='url'],
 input[type='password'],
 select {
   width: 100%;
-  height: 34px;
-  padding: 0 10px;
-  border: 1px solid var(--border-strong);
+  height: 44px;
+  padding: 0 12px;
+  border: var(--border) solid var(--line);
   border-radius: var(--radius);
-  background: var(--bg);
-  outline: none;
+  background: var(--surface);
+  font-size: 16px;
 }
 
-input:focus,
-select:focus {
-  border-color: var(--accent);
-  box-shadow: var(--focus);
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
-input[type='checkbox'] {
-  width: 15px;
-  height: 15px;
+input[type='checkbox'],
+input[type='radio'] {
+  width: 17px;
+  height: 17px;
   margin: 0;
   accent-color: var(--accent);
   cursor: pointer;
@@ -166,31 +209,32 @@ input[type='checkbox'] {
 }
 
 .notice {
-  padding: 8px 10px;
-  border: 1px solid var(--border);
+  padding: 10px 12px;
+  border: var(--border) solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
   overflow-wrap: anywhere;
 }
 
 .notice.ok {
-  border-color: rgba(63, 185, 80, 0.4);
-  background: rgba(63, 185, 80, 0.08);
+  border-color: var(--ok);
+  color: var(--ok);
 }
 
 .notice.error {
-  border-color: rgba(255, 107, 97, 0.45);
-  background: rgba(255, 107, 97, 0.08);
+  border-color: var(--error);
+  color: var(--error);
 }
 
 .notice.warn {
-  border-color: rgba(227, 165, 47, 0.45);
-  background: rgba(227, 165, 47, 0.08);
+  border-color: var(--warn);
+  color: var(--warn);
 }
 
 .spinner {
-  width: 12px;
-  height: 12px;
+  flex: none;
+  width: 14px;
+  height: 14px;
   border: 2px solid currentColor;
   border-right-color: transparent;
   border-radius: 50%;
@@ -200,5 +244,15 @@ input[type='checkbox'] {
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+
+  .spinner {
+    animation-duration: 2.5s;
   }
 }

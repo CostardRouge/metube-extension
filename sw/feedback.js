@@ -7,6 +7,8 @@ import { t, tn } from '../lib/i18n.js';
 const NOTIFICATION_ID = 'metube-result';
 export const BADGE_COLORS = { busy: '#5b6170', ok: '#1f9d55', error: '#d93025', warn: '#c77700' };
 
+export const POPUP_PAGE = 'popup/popup.html';
+
 let badgeTimer;
 
 export function setBadge(text, color, clearAfterMs) {
@@ -36,7 +38,7 @@ export function notify(title, message) {
 
 /**
  * @param {{url: string, ok: boolean, error?: string}[]} results
- * @param {{label?: string}} options  What was sent, e.g. "audio" or "720p · MP4".
+ * @param {{label?: string}} options  What was sent, e.g. "Video · 720p · MP4".
  */
 export async function report(results, { label = '' } = {}) {
   const sent = results.filter((r) => r.ok);
@@ -59,8 +61,10 @@ export async function report(results, { label = '' } = {}) {
     return;
   }
 
-  // The red "!" stays until the popup is opened (it shows the details).
+  // The red "!" stays until the popup is opened (it shows the details): the
+  // next click on the icon opens it, even when a click normally downloads.
   setBadge('!', BADGE_COLORS.error);
+  chrome.action.setPopup({ popup: POPUP_PAGE }).catch(() => {});
   notify(
     `${sent.length ? t('notifyFailed', failed.length, results.length) : t('notifyNotSent')}${suffix}`,
     failed[0].error,

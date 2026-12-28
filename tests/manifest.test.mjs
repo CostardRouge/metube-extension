@@ -28,10 +28,13 @@ test('files referenced by the manifest exist', () => {
     ...Object.values(manifest.icons),
     ...Object.values(manifest.action.default_icon),
     ...manifest.web_accessible_resources.flatMap((entry) => entry.resources),
+    ...manifest.content_scripts.flatMap((entry) => entry.js),
     // Injected with chrome.scripting, so not listed in the manifest itself.
     'content/overlay-host.js',
     'vendor/media-chrome/index.js',
     'vendor/media-chrome/lang/fr.js',
+    // Loaded by ui/base.css.
+    'vendor/archivo/archivo-latin.woff2',
   ];
   for (const file of files) {
     assert.ok(existsSync(new URL(file, root)), file);
@@ -42,6 +45,20 @@ test('the overlay page is only exposed to YouTube', () => {
   for (const entry of manifest.web_accessible_resources) {
     assert.deepEqual(entry.matches, ['https://*.youtube.com/*']);
   }
+});
+
+test('the quick button runs on YouTube only, and asks for no new permission', () => {
+  const [entry, ...others] = manifest.content_scripts;
+  assert.deepEqual(others, []);
+  for (const pattern of entry.matches) assert.match(pattern, /^https:\/\/(www|m)\.youtube\.com\/\*$/);
+  assert.deepEqual([...manifest.permissions].sort(), [
+    'activeTab',
+    'contextMenus',
+    'declarativeNetRequestWithHostAccess',
+    'notifications',
+    'scripting',
+    'storage',
+  ]);
 });
 
 test('build script packages every folder the extension loads from', () => {

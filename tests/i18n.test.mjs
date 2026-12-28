@@ -3,18 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { describeOptions, qualityLabel } from '../lib/config.js';
+import { DEFAULTS } from '../lib/config.js';
+import { AUDIO_CHOICES, KINDS, VIDEO_CHOICES, VIDEO_FORMATS, kindTitle } from '../lib/formats.js';
 import { describeProgress, formatSize } from '../lib/history.js';
 import { formatNumber, languageName, t, tn, useMessages } from '../lib/i18n.js';
-import {
-  AUDIO_CHOICES,
-  CONTEXTS,
-  LAYOUTS,
-  MENU_DEFAULTS,
-  VIDEO_CHOICES,
-  VIDEO_FORMATS,
-  buildMenuItems,
-} from '../lib/menu.js';
+import { buildMenuItems } from '../lib/menu.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -87,11 +80,13 @@ test('every message used by the code exists, and every message is used', () => {
   assert.deepEqual(unused, [], 'unused messages');
 });
 
-test('menu labels are all translated (no key shows through)', () => {
+test('format and menu labels are all translated (no key shows through)', () => {
   useMessages(en);
   const labels = [
     ...[...VIDEO_CHOICES, ...AUDIO_CHOICES].flatMap((c) => [c.label, c.short]),
-    ...[...LAYOUTS, ...CONTEXTS, ...VIDEO_FORMATS].flatMap((c) => [c.label, c.help ?? 'x']),
+    ...VIDEO_FORMATS.map((c) => c.label),
+    ...KINDS.map((kind) => kindTitle(DEFAULTS, kind)),
+    ...buildMenuItems(DEFAULTS).flatMap((item) => item.title ?? []),
   ];
   for (const label of labels) assert.doesNotMatch(label, /^[a-z]+[A-Z]\w*$/, label);
 });
@@ -109,19 +104,14 @@ test('French: messages, plurals, numbers, sizes and language names', () => {
     assert.equal(formatSize(1_234_567_890), '1,2\u00a0Go');
     assert.equal(formatSize(734_003_200), '734\u00a0Mo');
     assert.equal(languageName('en'), 'Anglais');
-    assert.equal(qualityLabel('audio', '320'), '320\u00a0kbit/s');
-    assert.equal(
-      describeOptions({ downloadType: 'video', format: 'any', quality: 'best' }),
-      'Vidéo · Tous · Meilleure',
-    );
+    assert.equal(AUDIO_CHOICES.find((c) => c.key === 'mp3-320').label, 'MP3 · 320\u00a0kbit/s');
     assert.equal(
       plain(describeProgress({ status: 'downloading', percent: 42.7, speed: 3_100_000, eta: 80 }).text),
       'Téléchargement 42 % · 3,1 Mo/s · encore 1:20',
     );
-    const items = buildMenuItems(structuredClone(MENU_DEFAULTS), { langs: ['fr', 'en'] });
-    const title = (id) => items.find((item) => item.id === id).title;
+    const title = (id) => buildMenuItems(DEFAULTS).find((item) => item.id === id).title;
     assert.equal(title('video:1080'), 'Vidéo · 1080p · MP4');
-    assert.equal(title('subs:*'), 'Sous-titres · Français + Anglais (SRT)');
+    assert.equal(title('subtitles:*'), 'Sous-titres · Français + Anglais');
   } finally {
     useMessages(en);
   }
