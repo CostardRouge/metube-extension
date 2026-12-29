@@ -19,6 +19,7 @@ const $ = (id) => document.getElementById(id);
 const els = {
   backdrop: $('backdrop'),
   title: $('title'),
+  now: $('now'),
   close: $('close'),
   openMetubeHead: $('open-metube-head'),
   status: $('status'),
@@ -32,7 +33,6 @@ const els = {
   openMetube: $('open-metube'),
   player: $('player'),
   video: $('video'),
-  subtitleInfo: $('subtitle-info'),
   toast: $('toast'),
   delete: $('delete'),
   endScreen: $('end-screen'),
@@ -77,7 +77,7 @@ async function sw(type, payload = {}) {
 function setTitle(title) {
   const text = title || t('youtubeVideo', videoId);
   els.title.textContent = text;
-  els.title.title = text;
+  els.now.textContent = text;
   document.title = `${text} – MeTube`;
 }
 
@@ -265,9 +265,6 @@ async function loadSubtitles(candidates) {
     track.src = URL.createObjectURL(new Blob([text], { type: 'text/vtt' }));
     els.video.append(track);
   }
-  els.subtitleInfo.textContent = tracks.length
-    ? t('overlaySubtitlesFound', tracks.map((track) => track.lang).join(', '))
-    : t('overlayNoSubtitles');
 }
 
 els.video.addEventListener('error', () => {
@@ -407,9 +404,7 @@ function close() {
 }
 
 function menuOpen() {
-  return [...document.querySelectorAll('media-settings-menu, media-captions-menu, media-playback-rate-menu')].some(
-    (menu) => !menu.hidden,
-  );
+  return [...document.querySelectorAll('media-captions-menu, media-playback-rate-menu')].some((menu) => !menu.hidden);
 }
 
 document.addEventListener('keydown', (event) => {
@@ -473,6 +468,7 @@ els.openMetubeHead.addEventListener('click', openMeTube);
 
 localizePage();
 setTitle('');
+document.body.dataset.ready = '';
 if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
   showError(t('overlayNoVideoId'), { code: 'internal' });
 } else {

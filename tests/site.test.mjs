@@ -23,8 +23,8 @@ const englishText = (key) => {
   // element nests one of its own kind on the page).
   const m =
     html.match(new RegExp(`<([a-z0-9]+)[^>]*data-i18n="${key}"[^>]*>([\\s\\S]*?)</\\1>`))?.slice(1) ||
-    html.match(new RegExp(`data-i18n-[a-z-]+="${key}"[^>]*?(?:title|aria-label|content|placeholder)="([^"]*)"`)) ||
-    html.match(new RegExp(`(?:title|aria-label|content|placeholder)="([^"]*)"[^>]*data-i18n-[a-z-]+="${key}"`));
+    html.match(new RegExp(`data-i18n-[a-z-]+="${key}"[^>]*?(?:title|aria-label|content|alt)="([^"]*)"`)) ||
+    html.match(new RegExp(`(?:title|aria-label|content|alt)="([^"]*)"[^>]*data-i18n-[a-z-]+="${key}"`));
   return m?.[1] ?? '';
 };
 
@@ -52,12 +52,27 @@ test('French keeps the placeholders and markup of the English text', () => {
   }
 });
 
+test('French punctuation carries its no-break space', () => {
+  for (const [key, text] of Object.entries(fr)) assert.doesNotMatch(text, / [:;?!»](?=[\s<]|$)|« /, key);
+});
+
 test('the site links to files that exist', () => {
   for (const file of ['site.css', 'site.js', 'i18n.js', 'icon.svg', '.nojekyll']) {
     assert.ok(existsSync(new URL(file, root)), `docs/${file}`);
   }
   for (const [, href] of html.matchAll(/(?:href|src)="([^"#:]+)"/g)) {
     assert.ok(existsSync(new URL(href, root)), `docs/${href}`);
+  }
+});
+
+// The page names its captures by data-shot and site.js picks the language's folder, so a missing French one would only
+// show to a French reader. site.css takes home.webp, and the settings captures follow their buttons.
+test('every capture exists in both languages', () => {
+  const names = [...html.matchAll(/data-shot="([^"]+)"/g)].map((m) => `${m[1]}.webp`);
+  const tabs = [...html.matchAll(/data-set="([^"]+)"/g)].map((m) => `set-${m[1]}.webp`);
+  assert.ok(names.length > 4 && tabs.length > 4);
+  for (const file of new Set([...names, ...tabs, 'home.webp', 'demo.webp', 'demo.mp4'])) {
+    for (const lang of ['en', 'fr']) assert.ok(existsSync(new URL(`shots/${lang}/${file}`, root)), `shots/${lang}/${file}`);
   }
 });
 

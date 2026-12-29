@@ -14,43 +14,75 @@ body {
   background: rgba(6, 6, 6, 0.94);
 }
 
+/* The picture takes the window, whatever its shape; everything else sits on it. */
 .dialog {
   position: fixed;
   top: 50%;
   left: 50%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  /* 16:9 stage that fits both dimensions, with room for the header and footer. */
-  width: min(1280px, 94vw, (100vh - 110px) * 16 / 9);
+  width: min(100vw - 40px, (100vh - 40px) * 16 / 9);
   transform: translate(-50%, -50%);
-}
-
-.head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.title {
-  flex: 1;
-  min-width: 0;
-  margin: 0 0 0 2px;
-  overflow: hidden;
-  font-size: 17px;
-  font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .stage {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  border: var(--border) solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 16px;
   background: #000;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Delete, open MeTube, close: they come and go with the player's controls. */
+.head {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  transition: opacity 0.25s;
+}
+
+.stage:has(media-controller[userinactive]:not([hidden], [mediapaused])) .head:not(:hover, :focus-within) {
+  opacity: 0;
+  transition-duration: 1s;
+}
+
+.head .icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.66);
+}
+
+.head .icon-btn:hover {
+  background: #f4f4f4;
+  color: #141414;
+}
+
+.head .icon-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 720px) {
+  .head {
+    top: 12px;
+    right: 12px;
+  }
+
+  .head .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.title {
+  max-width: min(760px, 90%);
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 .status {
@@ -60,15 +92,20 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 14px;
   padding: 24px;
   background: var(--surface);
   text-align: center;
 }
 
+/* The page's English stays unseen until overlay.js has put the browser's language in. */
+body:not([data-ready]) .status > :not(.spinner) {
+  visibility: hidden;
+}
+
 .status-text {
   max-width: 560px;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .status.error .status-text {
@@ -78,7 +115,7 @@ body {
 .status-detail {
   max-width: 560px;
   min-height: 1em;
-  font-size: 12.5px;
+  font-size: 14px;
   overflow-wrap: anywhere;
 }
 
@@ -96,15 +133,16 @@ body {
 
 .progress {
   width: min(420px, 80%);
-  height: 8px;
+  height: 6px;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 3px;
   background: var(--surface-2);
 }
 
 .progress-bar {
   width: 0;
   height: 100%;
+  border-radius: 3px;
   background: var(--accent);
   transition: width 0.4s ease;
 }
@@ -130,67 +168,333 @@ media-controller {
   height: 100%;
   outline: none;
   --media-font-family: Archivo, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --media-primary-color: #f6f1de;
+  --media-primary-color: #f4f4f4;
   --media-secondary-color: transparent;
   --media-control-background: transparent;
-  --media-control-hover-background: rgba(255, 208, 46, 0.2);
-  --media-range-bar-color: var(--accent);
-  --media-range-track-background: rgba(255, 255, 255, 0.22);
-  --media-menu-background: rgba(20, 20, 20, 0.97);
-  --media-settings-menu-background: rgba(20, 20, 20, 0.97);
+  --media-control-hover-background: transparent;
+  --media-focus-box-shadow: none;
+  --media-range-bar-color: var(--brand);
+  --media-range-track-background: rgba(255, 255, 255, 0.3);
+  --media-time-range-buffered-color: rgba(255, 255, 255, 0.25);
+  --media-range-track-border-radius: 4px;
+  --media-range-thumb-background: #ffffff;
+  --media-menu-background: rgba(28, 28, 28, 0.97);
+  --media-menu-border-radius: 16px;
+  --media-menu-item-hover-background: rgba(255, 255, 255, 0.14);
+  --media-menu-item-indicator-fill: var(--brand);
+  --media-tooltip-background-color: rgba(28, 28, 28, 0.97);
+  --media-tooltip-arrow-display: none;
+  --media-tooltip-border-radius: 8px;
+  --media-preview-time-background: rgba(28, 28, 28, 0.97);
+  --media-preview-time-border-radius: 8px;
+  --media-preview-time-text-shadow: none;
+  --media-box-arrow-display: none;
+  container: player / inline-size;
+}
+
+/* It holds the focus the whole time: a ring around the picture would say nothing. */
+media-controller:focus-visible {
+  outline: none;
 }
 
 media-controller video {
+  --lift: -176px;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-/* Lift subtitles above the control bar while it's visible. */
+/* Lift subtitles above the title while the controls are visible. */
 media-controller video::-webkit-media-text-track-container {
   transition: transform 0.2s ease;
 }
 
 media-controller:not([userinactive]) video::-webkit-media-text-track-container,
 media-controller[mediapaused] video::-webkit-media-text-track-container {
-  transform: translateY(-52px);
+  transform: translateY(var(--lift));
 }
 
-media-control-bar {
-  width: 100%;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+/* The title, the timeline across the picture, then one row of large round buttons. */
+.controls {
+  --size: 48px;
+  align-self: stretch;
+  display: grid;
+  gap: 10px;
+  padding: 110px 28px 24px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.62) 45%, rgba(0, 0, 0, 0.86));
+  line-height: 1.25;
 }
 
-media-time-range {
+/* A click on the shade is a click on the picture. */
+media-controller .controls {
+  pointer-events: none;
+}
+
+.timeline,
+.buttons > :not(.gap) {
+  pointer-events: auto;
+}
+
+.now {
+  overflow: hidden;
+  font-size: 24px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.timeline media-time-display,
+.timeline media-duration-display {
+  --media-control-padding: 0;
+  --media-font-size: 15px;
+  --media-font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline media-duration-display {
+  --media-text-color: #cccccc;
+}
+
+.timeline media-time-range {
+  --media-control-padding: 0;
+  --media-control-height: 28px;
+  --media-range-track-height: 5px;
+  --media-range-thumb-width: 18px;
+  --media-range-thumb-height: 18px;
+  --media-range-thumb-border-radius: 50%;
+  --media-range-thumb-opacity: 0;
+  flex: 1;
+  height: 28px;
+}
+
+.timeline:hover media-time-range,
+media-time-range:focus-within {
+  --media-range-track-height: 8px;
+  --media-range-thumb-opacity: 1;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gap {
   flex: 1;
 }
 
-.foot {
+.volume,
+.buttons > :where(:not(.gap, .volume)) {
+  flex: none;
+  min-width: var(--size);
+  height: var(--size);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.buttons > :where(:not(.gap, .volume)) {
+  --media-button-padding: 0;
+}
+
+.buttons > :where(:not(.gap, .volume)):hover,
+.buttons > [aria-expanded='true'] {
+  --media-primary-color: #141414;
+  --media-icon-color: #141414;
+  background: #f4f4f4;
+}
+
+/* The extension's icon, in effect: coral, with a black triangle. */
+.buttons media-play-button,
+.buttons media-play-button:hover {
+  --media-icon-color: var(--on-brand);
+  --media-button-icon-height: 30px;
+  width: calc(var(--size) + 10px);
+  height: calc(var(--size) + 10px);
+  background: var(--brand);
+}
+
+.buttons media-play-button:hover {
+  background: var(--accent-hover);
+}
+
+.buttons media-playback-rate-menu-button {
+  --media-font-size: 16px;
+  --media-font-weight: 650;
+  padding: 0 14px;
+}
+
+/* Nothing to choose from: no button. */
+media-captions-menu-button:not([mediasubtitleslist]) {
+  display: none;
+}
+
+.buttons svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.buttons svg text {
+  fill: currentColor;
+  stroke: none;
+  font: 750 7.8px Archivo, sans-serif;
+  font-stretch: 85%;
+  text-anchor: middle;
+}
+
+.volume {
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 2px;
-  font-size: 12px;
+  align-items: center;
+}
+
+.volume media-mute-button {
+  --media-button-padding: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+}
+
+.volume media-volume-range {
+  --media-control-padding: 0;
+  --media-range-bar-color: #f4f4f4;
+  --media-range-thumb-width: 14px;
+  --media-range-thumb-height: 14px;
+  --media-range-thumb-border-radius: 50%;
+  width: 84px;
+  height: 100%;
+  margin-right: 20px;
+}
+
+media-playback-rate-menu,
+media-captions-menu {
+  --media-font-size: 15px;
+  --media-font-weight: 550;
+  --media-control-height: 30px;
+  --media-menu-max-height: 60vh;
+  z-index: 1;
+  min-width: 170px;
+  margin-bottom: 12px;
+}
+
+/* A television's worth of picture gets larger controls. */
+@container player (min-width: 1500px) {
+  media-controller video {
+    --lift: -226px;
+  }
+
+  .controls {
+    --size: 56px;
+    gap: 14px;
+    padding: 140px 44px 36px;
+  }
+
+  .now {
+    font-size: 30px;
+  }
+
+  .timeline media-time-display,
+  .timeline media-duration-display,
+  .buttons media-playback-rate-menu-button {
+    --media-font-size: 18px;
+  }
+
+  .buttons > * {
+    --media-button-icon-height: 28px;
+  }
+
+  .buttons svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .buttons media-play-button {
+    --media-button-icon-height: 36px;
+  }
+
+  .volume media-volume-range {
+    width: 110px;
+  }
+}
+
+@container player (max-width: 720px) {
+  media-controller video {
+    --lift: -132px;
+  }
+
+  .controls {
+    --size: 44px;
+    gap: 6px;
+    padding: 60px 16px 14px;
+  }
+
+  .now {
+    font-size: 17px;
+  }
+
+  .buttons {
+    gap: 6px;
+  }
+
+  .volume media-volume-range,
+  .buttons media-pip-button {
+    display: none;
+  }
+}
+
+@container player (max-width: 440px) {
+  .buttons media-seek-backward-button,
+  .buttons media-seek-forward-button {
+    display: none;
+  }
 }
 
 .toast {
   position: absolute;
-  top: 44px;
+  top: 24px;
+  z-index: 4;
   left: 50%;
   max-width: 90%;
-  padding: 8px 12px;
-  border: var(--border) solid var(--warn);
-  border-radius: var(--radius);
+  padding: 10px 18px;
+  border-radius: 99px;
+  color: var(--warn);
   background: var(--surface);
   transform: translateX(-50%);
-  font-size: 12.5px;
+  font-size: 14px;
 }
 
 /* Deleting: header button, confirmation, end screen, results */
 
-.icon-btn.danger:hover {
-  background: rgba(213, 50, 60, 0.25);
-  color: var(--error);
+.head .icon-btn.danger:hover {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+/* The page's own buttons, in the shape of the player's */
+.btn {
+  min-height: 48px;
+  padding: 0 24px;
+  border-color: transparent;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.btn.primary {
+  border-color: transparent;
+}
+
+.btn:hover:not(:disabled, .primary, .danger) {
+  background: #f4f4f4;
+  color: #141414;
 }
 
 .btn.danger {
@@ -208,12 +512,7 @@ media-time-range {
 .btn.ghost {
   border-color: transparent;
   background: transparent;
-  color: #d6cfb5;
-}
-
-.btn svg {
-  width: 16px;
-  height: 16px;
+  color: #cccccc;
 }
 
 .status.ok .status-text {
@@ -238,6 +537,11 @@ media-time-range {
   text-align: center;
 }
 
+/* Its own buttons are the only ones left to press. */
+.stage:has(.end-screen:not([hidden])) .controls {
+  visibility: hidden;
+}
+
 .end-icon {
   width: 44px;
   height: 44px;
@@ -246,15 +550,15 @@ media-time-range {
 
 .end-screen h2 {
   margin: 0;
-  font-size: 20px;
-  font-weight: 800;
+  font-size: 26px;
+  font-weight: 700;
 }
 
 .end-screen p {
   max-width: 460px;
   margin: 0;
-  color: #d6cfb5;
-  font-size: 13.5px;
+  color: #cccccc;
+  font-size: 16px;
 }
 
 .end-actions {
@@ -265,23 +569,17 @@ media-time-range {
   padding-top: 8px;
 }
 
-.end-actions .btn {
-  height: 36px;
-  padding: 0 16px;
-}
-
 .end-hint {
   color: var(--muted);
   font-size: 12px;
 }
 
 .confirm {
-  width: min(460px, 90vw);
-  padding: 22px;
-  border: var(--border) solid var(--yellow);
-  border-radius: var(--radius);
+  width: min(500px, 90vw);
+  padding: 28px;
+  border: 0;
+  border-radius: 20px;
   background: var(--surface);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   color: var(--text);
 }
 
@@ -311,9 +609,9 @@ media-time-range {
   display: grid;
   flex: none;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   background: rgba(213, 50, 60, 0.25);
   color: var(--error);
 }
@@ -324,8 +622,8 @@ media-time-range {
 }
 
 .confirm-file {
-  padding: 10px 12px;
-  border-radius: var(--radius);
+  padding: 14px 16px;
+  border-radius: 12px;
   background: var(--surface-2);
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -337,7 +635,7 @@ media-time-range {
 
 .confirm p {
   margin: 0;
-  color: #d6cfb5;
+  color: #cccccc;
   line-height: 1.5;
 }
 
@@ -345,9 +643,4 @@ media-time-range {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-}
-
-.confirm-actions .btn {
-  height: 36px;
-  padding: 0 16px;
 }

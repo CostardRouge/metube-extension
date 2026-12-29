@@ -32,7 +32,7 @@ body {
 }
 
 .bar-link:hover {
-  background: rgba(255, 208, 46, 0.2);
+  background: rgba(128, 128, 128, 0.28);
 }
 
 main {
@@ -225,7 +225,7 @@ main {
 }
 
 .item + .item {
-  border-top: 1px solid #d8cfae;
+  border-top: 1px solid #dcdcdc;
 }
 
 .item label {
@@ -272,7 +272,7 @@ main {
   padding: 0 5px;
   border-radius: 2px;
   background: var(--ink);
-  color: var(--yellow);
+  color: #ffffff;
   font-size: 11px;
   font-weight: 650;
   line-height: 16px;

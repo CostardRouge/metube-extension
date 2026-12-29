@@ -16,23 +16,31 @@
 .q {
   position: relative; display: inline-flex; vertical-align: middle;
   color: #141414; font: 700 14px/1 Archivo, Roboto, system-ui, sans-serif;
-  --h: 36px;
+  --h: 36px; --tl: var(--round); --tr: var(--round); --bl: var(--round); --br: var(--round); --round: 12px;
 }
 .q.small { --h: 28px; font-size: 13px; }
 .q.player { --h: 30px; font-size: 13px; }
+.q.pill { --round: 18px; }
+/* Set into a thumbnail's corner: round there, like the picture (--picture, set by the page), straight elsewhere. */
+.q.at-tl, .q.at-tr, .q.at-bl { --round: 0px; }
+.q.at-tl { --tl: var(--picture, 12px); }
+.q.at-tr { --tr: var(--picture, 12px); }
+.q.at-bl { --bl: var(--picture, 12px); }
+/* Against the right edge, above the duration: no corner of the picture there. */
+.q.at-br { --round: 0px; --tl: var(--picture, 12px); --bl: var(--picture, 12px); }
 button { font: inherit; color: inherit; margin: 0; border: 0; padding: 0; background: none; cursor: pointer; }
-button:focus-visible { outline: 3px solid #2f7dff; outline-offset: 2px; }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 .go, .car {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: var(--h);
-  background: #ffd02e; box-shadow: 0 0 0 1px rgba(255, 255, 255, .28); white-space: nowrap;
+  background: #ff7a52; white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.go { padding: 0 9px; border-radius: 3px 0 0 3px; }
-.go:only-of-type { padding-right: 12px; border-radius: 3px; }
-.car { width: 28px; border-radius: 0 3px 3px 0; border-left: 1px solid rgba(20, 20, 20, .35); }
-.go:hover, .car:hover { background: #ffdf6e; }
-.go[aria-disabled=true] { cursor: default; background: #ffd02e; }
-.go.bad { background: #141414; color: #ffd02e; }
+.go { padding: 0 10px 0 11px; border-radius: var(--tl) 0 0 var(--bl); }
+.go:only-of-type { padding-right: 14px; border-radius: var(--tl) var(--tr) var(--br) var(--bl); }
+.car { width: 30px; border-radius: 0 var(--tr) var(--br) 0; border-left: 1px solid rgba(20, 20, 20, .35); }
+.go:hover, .car:hover { background: #ff9877; }
+.go[aria-disabled=true] { cursor: default; background: #ff7a52; }
+.go.bad { background: #141414; color: #ffffff; }
 svg { display: block; flex: none; width: 19px; height: 19px; }
 .car svg { width: 12px; height: 12px; }
 .ring circle { fill: none; stroke: currentColor; stroke-width: 3; }
@@ -40,12 +48,12 @@ svg { display: block; flex: none; width: 19px; height: 19px; }
 @keyframes turn { to { transform: rotate(360deg); } }
 .pop {
   position: fixed; inset: auto; margin: 0; z-index: 9; min-width: 210px; max-width: 320px; padding: 6px;
-  border: 0; border-radius: 4px; background: #141414; color: #f6f1de; box-shadow: 0 0 0 2px #ffd02e, 0 10px 30px rgba(0, 0, 0, .6);
+  border: 0; border-radius: 12px; background: #282828; color: #f4f4f4; box-shadow: 0 8px 28px rgba(0, 0, 0, .5);
   font: 500 15px/1.35 Archivo, Roboto, system-ui, sans-serif;
 }
 .pop:not([popover]):not(.open) { display: none; }
-.pop button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 4px 10px; border-radius: 3px; text-align: left; }
-.pop button:hover, .pop button:focus-visible { background: #ffd02e; color: #141414; outline: none; }
+.pop button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 4px 10px; border-radius: 8px; text-align: left; }
+.pop button:hover, .pop button:focus-visible { background: #ff7a52; color: #141414; outline: none; }
 .pop svg { width: 18px; height: 18px; }
 .pop.text { padding: 11px 14px; font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .ring.wait { animation-duration: 3s; } }
@@ -272,14 +280,14 @@ svg { display: block; flex: none; width: 19px; height: 19px; }
   }
 
   /**
-   * Where a button goes on a thumbnail, from its box: [left, top].
+   * Where a button goes on a thumbnail, from its box: [left, top]. It fills
+   * the corner, whose rounding it takes (its "at-…" class).
    * Bottom right sits above the duration YouTube writes there.
    */
   function corner(box, size, name) {
-    const gap = 8;
-    const left = name.endsWith('l') ? box.left + gap : box.right - size.width - gap;
-    const lift = name === 'br' ? 26 : 0;
-    const top = name.startsWith('t') ? box.top + gap : box.bottom - size.height - gap - lift;
+    const left = name.endsWith('l') ? box.left : box.right - size.width;
+    const lift = name === 'br' ? 34 : 0;
+    const top = name.startsWith('t') ? box.top : box.bottom - size.height - lift;
     return [left, top];
   }
 

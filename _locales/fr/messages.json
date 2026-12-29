@@ -428,12 +428,6 @@
   "overlayEndHint": {
     "message": "Suppr pour supprimer · Échap pour fermer"
   },
-  "overlaySpeed": {
-    "message": "Vitesse"
-  },
-  "overlayKeys": {
-    "message": "Espace lecture/pause · ←/→ 5 s · F ou double-clic plein écran · C sous-titres · M muet · Suppr supprimer · Échap fermer"
-  },
   "confirmTitle": {
     "message": "Supprimer cette vidéo de MeTube ?"
   },
@@ -475,12 +469,6 @@
   },
   "overlayDownloadAgain": {
     "message": "Télécharger à nouveau"
-  },
-  "overlaySubtitlesFound": {
-    "message": "Sous-titres : $1"
-  },
-  "overlayNoSubtitles": {
-    "message": "Aucun sous-titre trouvé"
   },
   "overlayUnsupported": {
     "message": "Le navigateur ne peut pas lire ce fichier : son format ou son codec n’est pas pris en charge."

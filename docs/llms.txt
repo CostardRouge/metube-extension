@@ -10,7 +10,7 @@ Permissions are kept narrow: every call to MeTube is made by the extension's ser
 
 ## Website
 
-- [MeTube Sender](https://costardrouge.github.io/metube-extension/): the project's website, in English and French, with an animated demo
+- [MeTube Sender](https://costardrouge.github.io/metube-extension/): the project's website, in English and French, with real captures of the extension and a recording of it running
 - [Features](https://costardrouge.github.io/metube-extension/#features): what the extension does
 - [Install](https://costardrouge.github.io/metube-extension/#install): loading the release zip unpacked in Chrome or Arc, the keyboard shortcut, updating
 - [Configure](https://costardrouge.github.io/metube-extension/#configure): the MeTube URL, your formats, then one settings tab per place where the extension acts; basic auth or a Cloudflare Access service token

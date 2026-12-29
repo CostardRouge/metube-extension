@@ -13,7 +13,7 @@ included in `vendor/` (Manifest V3 doesn't allow loading code from the internet)
 ## Features
 
 - **Download button on YouTube's videos**: hover a thumbnail (home, search, channels, suggested
-  videos…) and click the yellow button: the video goes to MeTube in your format. The arrow beside
+  videos…) and click the coral button: the video goes to MeTube in your format. The arrow beside
   it offers the other qualities, audio and subtitles. The button then shows the progress, and
   becomes **Play** once MeTube has the video. The video you're watching has the same button in its
   control bar (or under it, see [Configure](#configure)).
@@ -163,8 +163,9 @@ Click **Play** on a thumbnail of a video MeTube already has, or press the shortc
    - **Not in MeTube**: adds it in your format, then shows the progress.
    - **Failed in MeTube**: shows MeTube's error, with **Try again**.
 
-The player has play/pause, seeking, volume, speed (0.5× to 2×, in the **⋯** menu),
-subtitles, picture-in-picture and fullscreen. Keyboard: **Space** or **K** play/pause, **←/→**
+The picture fills the window; the title, the timeline and the buttons sit on it and leave with the
+mouse. The buttons: 10 seconds back or forward, play/pause, volume, speed (0.5× to 2×), subtitles
+when the video has some, picture-in-picture and fullscreen. Keyboard: **Space** or **K** play/pause, **←/→**
 seek 5 seconds, **F** fullscreen, **C** subtitles on/off, **M** mute, **Del** delete, **Esc** close.
 Double-click the picture to enter or leave fullscreen, like on YouTube.
 
@@ -367,9 +368,10 @@ options/                 settings page: tabs, live previews (preview.js, art.js)
 ui/base.css              shared look, light (popup, settings) and dark (player)
 icons/                   icon.svg source and PNG sizes
 tests/                   unit tests: URL handling, history matching, settings, menus, YouTube page logic, messages, the manifest, the website
-docs/                    the website (GitHub Pages): index.html, site.css, site.js, i18n.js, llms.txt
+docs/                    the website (GitHub Pages): index.html, site.css, site.js, i18n.js, llms.txt, shots/
 scripts/build.sh       packages the extension into dist/metube-sender-<version>.zip
-scripts/icons.mjs      draws the website's icons into docs/ from its SVG sources (sharp, installed on the spot)
+scripts/icons.mjs      draws the PNG icons (icons/ and docs/) from their SVG sources (sharp, installed on the spot)
+scripts/site-shots/    takes the website's captures and demo video from the running extension
 CHANGELOG.md           what each release brings; package.json holds the version (no dependencies)
 .github/release.mjs    checks CHANGELOG.md against the version, makes the tags and releases
 .github/workflows/     CI (tests + build), release, the website's deployment, and the project's register report
@@ -392,7 +394,7 @@ builds is attached to the workflow run for 14 days, so you can try a change befo
 ## Website
 
 `docs/` holds the project's website: one page in English and French, with the install guide, the
-documentation, an animated demo of the extension and a legal notice. Like the extension, it's plain HTML, CSS and
+documentation, real captures of the extension, a recording of it running, and a legal notice. Like the extension, it's plain HTML, CSS and
 JavaScript with no build step. To preview it, serve the folder with any static server (ES modules
 don't load from `file://`):
 
@@ -408,8 +410,17 @@ link it gives lands on a section, a file or a page that exists, so rename a sect
 `docs/manifest.webmanifest`) are drawn from `docs/icon.svg`, `icon-apple.svg` and
 `icon-maskable.svg` by `scripts/icons.mjs` (`npm i --no-save sharp && node scripts/icons.mjs`);
 after changing a source, run it and commit the PNGs — the tests check their sizes. The page's font,
-Instrument Sans, is served from `docs/fonts/` (two variable woff2 files with their SIL Open Font
-License), so a visit loads nothing from a font service. The page counts its visits — never the extension — with the
+Archivo, the extension's own, is served from `docs/fonts/` (one variable woff2 file with its SIL Open Font
+License), so a visit loads nothing from a font service.
+
+The captures (`docs/shots/en`, `docs/shots/fr`, and `docs/og.png`) are taken by `scripts/site-shots/shoot.sh`: it
+runs the extension of this repository in Chromium, in both languages, against a stand-in YouTube page and a
+stand-in MeTube, both local. Run it after a change to what the extension shows, look at the result and commit it
+(it needs Playwright, ffmpeg, openssl and Python with Pillow; none is a dependency). The videos on the captures are
+[Blender's open films](https://video.blender.org), under Creative Commons Attribution, credited in the page's legal
+notice.
+
+The page counts its visits — never the extension — with the
 owner's self-hosted Umami at `insight.steevepommier.com` (`docs/audience.js`, the one home of the site's id): no
 cookie, no event, only on `costardrouge.github.io`, and nothing is loaded for a browser that sends Do Not Track or
 Global Privacy Control or that switched counting off with the button in the legal notice (Umami's own
@@ -447,6 +458,12 @@ missing, without touching what already exists.
 Chrome accepts 1 to 4 numbers separated by dots, so a pre-release such as `1.2.0-beta` can't be
 an extension version. The releases `v1` to `v4` came before this scheme; the changelog lists them
 as 1.0.0 to 4.0.0, the same builds.
+
+## Credits
+
+[MeTube](https://github.com/alexta69/metube), the server that downloads and keeps the videos, is the
+project of [alexta69](https://github.com/alexta69) and its contributors, under the AGPL-3.0 license.
+This extension is a separate tool that adds to it, and is not part of that project.
 
 ## License
 
