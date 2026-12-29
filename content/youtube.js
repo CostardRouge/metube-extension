@@ -212,12 +212,27 @@
     paintTitle();
   }
 
-  function place(link, { id, button }) {
+  /**
+   * The rounded picture inside a thumbnail's link, whose corner the button
+   * fills: the first box around the image that has a rounding of its own.
+   */
+  function pictureOf(link) {
+    for (let el = link.querySelector('img'); el; el = el === link ? null : el.parentElement) {
+      const box = el.getBoundingClientRect();
+      const radius = getComputedStyle(el).borderTopLeftRadius;
+      if (radius.endsWith('px') && Number.parseFloat(radius) > 0 && isThumbnail(box)) return { box, radius };
+    }
     const box = link.getBoundingClientRect();
+    return { box, radius: box.width < 200 ? '8px' : '12px' };
+  }
+
+  function place(link, { id, button }) {
+    const { box, radius } = pictureOf(link);
     const { host } = button;
     const small = box.width < 200;
     host.hidden = false;
-    button.setClass(small ? 'small' : '');
+    host.style.setProperty('--picture', radius);
+    button.setClass(`${small ? 'small ' : ''}at-${config.thumbs.corner}`);
     button.update(view(id, small));
     const [left, top] = corner(box, host.getBoundingClientRect(), config.thumbs.corner);
     host.style.left = `${left + window.scrollX}px`;
@@ -269,7 +284,7 @@
       playerWaitsSince = 0;
       if (player?.host.parentNode === spot) return;
       player?.remove();
-      player = buttonFor(watched, where === 'bar' ? 'player' : '');
+      player = buttonFor(watched, where === 'bar' ? 'player' : 'pill');
       player.host.style.cssText =
         where === 'bar'
           ? 'display:inline-flex;align-items:center;align-self:center;height:100%;margin:0 8px;vertical-align:top'

@@ -13,6 +13,8 @@ one-number versions: the same commits and the same numbers Chrome showed (`4` is
 
 ### Changed
 
+- The download button sits right in the thumbnail's corner and takes its rounding there; its light outline and the
+  yellow edge of its menu are gone. On the video you are watching, it is rounded like YouTube's own buttons.
 - A new website: the extension as it really looks, in captures and a short recording of a video sent, followed and
   played, in the yellow and black of the extension itself.
 

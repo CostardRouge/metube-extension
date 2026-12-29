@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import '../content/page-model.js';
+import '../content/quick-button.js';
 
 const { videoIdOf, watchedId, isThumbnail, phaseOf, titleProgress, withoutMark } = globalThis.MeTubePageModel;
 const ID = 'dQw4w9WgXcQ';
@@ -23,6 +24,16 @@ test('video IDs come from watch and Shorts addresses only', () => {
   }
   assert.equal(watchedId(`https://www.youtube.com/watch?v=${ID}`), ID);
   assert.equal(watchedId(`https://www.youtube.com/shorts/${ID}`), null);
+});
+
+test('the button fills the corner it is set to, above the duration at the bottom right', () => {
+  const { corner } = globalThis.MeTubeQuickButton;
+  const box = { left: 100, top: 50, right: 420, bottom: 230 };
+  const size = { width: 110, height: 36 };
+  assert.deepEqual(corner(box, size, 'tl'), [100, 50]);
+  assert.deepEqual(corner(box, size, 'tr'), [310, 50]);
+  assert.deepEqual(corner(box, size, 'bl'), [100, 194]);
+  assert.deepEqual(corner(box, size, 'br'), [310, 160]);
 });
 
 test('avatars and text links are not thumbnails', () => {

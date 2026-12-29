@@ -377,17 +377,18 @@ kbd {
 }
 
 .spot {
+  --picture: 10px;
   position: absolute;
   z-index: 2;
   display: flex;
 }
 
 .spot[data-corner^='t'] {
-  top: 8px;
+  top: 0;
 }
 
 .spot[data-corner^='b'] {
-  bottom: 8px;
+  bottom: 0;
 }
 
 .spot[data-corner='br'] {
@@ -395,11 +396,11 @@ kbd {
 }
 
 .spot[data-corner$='l'] {
-  left: 8px;
+  left: 0;
 }
 
 .spot[data-corner$='r'] {
-  right: 8px;
+  right: 0;
 }
 
 .corner {
@@ -408,8 +409,23 @@ kbd {
   height: 36px;
   padding: 0;
   border: 2px dashed rgba(255, 255, 255, 0.8);
-  border-radius: var(--radius);
   background: rgba(0, 0, 0, 0.3);
+}
+
+.corner[data-corner='tl'] {
+  border-top-left-radius: var(--picture);
+}
+
+.corner[data-corner='tr'] {
+  border-top-right-radius: var(--picture);
+}
+
+.corner[data-corner='bl'] {
+  border-bottom-left-radius: var(--picture);
+}
+
+.corner[data-corner='br'] {
+  border-radius: var(--picture) 0 0 var(--picture);
 }
 
 .corner:hover {

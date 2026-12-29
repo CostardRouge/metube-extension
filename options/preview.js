@@ -91,7 +91,7 @@ export function createPreviews(change) {
     const { thumbs } = settings;
     const over = [h('span', { className: 'duration' }, video.time)];
     if (thumbs.enabled) {
-      over.push(h('span', { className: 'spot', dataset: { corner: thumbs.corner } }, quick(name)));
+      over.push(h('span', { className: 'spot', dataset: { corner: thumbs.corner } }, quick(name, `at-${thumbs.corner}`)));
       if (corners) {
         const labels = { tl: t('cornerTl'), tr: t('cornerTr'), bl: t('cornerBl'), br: t('cornerBr') };
         for (const corner of CORNERS.filter((key) => key !== thumbs.corner)) {
@@ -164,7 +164,7 @@ export function createPreviews(change) {
           { className: 'under' },
           h('p', { className: 'name' }, watched.name()),
           h('small', { className: 'grow' }, watched.by()),
-          settings.playerButton === 'under' ? quick('watched') : null,
+          settings.playerButton === 'under' ? quick('watched', 'pill') : null,
           h('span', { className: 'pill' }, t('previewLike')),
           h('span', { className: 'pill' }, t('previewShare')),
         ),
