@@ -11,26 +11,25 @@
     <div id="backdrop" class="backdrop"></div>
 
     <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="title">
-      <header class="head">
-        <img src="../icons/icon-128.png" alt="" width="24" height="24" />
-        <h1 id="title" class="title">MeTube</h1>
-        <button type="button" id="delete" class="icon-btn danger" title="Delete from MeTube (Del)" aria-label="Delete from MeTube" data-i18n-title="overlayDeleteTitle" data-i18n-aria-label="deleteFromMeTube" hidden>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" /><path d="M10 11v6" /><path d="M14 11v6" />
-          </svg>
-        </button>
-        <button type="button" id="open-metube-head" class="icon-btn" title="Open MeTube" data-i18n-title="menuOpen">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 4h6v6" /><path d="M20 4l-9 9" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
-          </svg>
-        </button>
-        <button type="button" id="close" class="icon-btn" title="Close (Esc)" data-i18n-title="overlayCloseTitle">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-        </button>
-      </header>
-
       <div class="stage">
+        <div class="head">
+          <button type="button" id="delete" class="icon-btn danger" title="Delete from MeTube (Del)" aria-label="Delete from MeTube" data-i18n-title="overlayDeleteTitle" data-i18n-aria-label="deleteFromMeTube" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" /><path d="M10 11v6" /><path d="M14 11v6" />
+            </svg>
+          </button>
+          <button type="button" id="open-metube-head" class="icon-btn" title="Open MeTube" aria-label="Open MeTube" data-i18n-title="menuOpen" data-i18n-aria-label="menuOpen">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 4h6v6" /><path d="M20 4l-9 9" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+            </svg>
+          </button>
+          <button type="button" id="close" class="icon-btn" title="Close (Esc)" aria-label="Close" data-i18n-title="overlayCloseTitle" data-i18n-aria-label="close">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+
         <section id="status" class="status" aria-live="polite">
+          <h1 id="title" class="title">MeTube</h1>
           <div id="status-spinner" class="spinner big"></div>
           <div id="status-text" class="status-text" data-i18n="overlayLookingUp">Looking up this video in MeTube…</div>
           <div id="progress" class="progress" hidden><div id="progress-bar" class="progress-bar"></div></div>
@@ -65,44 +64,43 @@
           hidden
           keyboardforwardseekoffset="5"
           keyboardbackwardseekoffset="5"
+          autohide="3"
         >
           <!-- biome-ignore lint/a11y/useMediaCaption: overlay.js attaches the subtitle tracks it finds on MeTube (.vtt files) when the video is known -->
           <video slot="media" id="video" playsinline preload="metadata"></video>
           <media-loading-indicator slot="centered-chrome" noautohide></media-loading-indicator>
 
-          <media-settings-menu hidden anchor="auto">
-            <media-settings-menu-item>
-              <span data-i18n="overlaySpeed">Speed</span>
-              <media-playback-rate-menu slot="submenu" hidden rates="0.5 0.75 1 1.25 1.5 1.75 2">
-                <div slot="title" data-i18n="overlaySpeed">Speed</div>
-              </media-playback-rate-menu>
-            </media-settings-menu-item>
-            <media-settings-menu-item>
-              <span data-i18n="subtitles">Subtitles</span>
-              <media-captions-menu slot="submenu" hidden>
-                <div slot="title" data-i18n="subtitles">Subtitles</div>
-              </media-captions-menu>
-            </media-settings-menu-item>
-          </media-settings-menu>
+          <media-playback-rate-menu hidden anchor="auto" rates="0.5 0.75 1 1.25 1.5 1.75 2"></media-playback-rate-menu>
+          <media-captions-menu hidden anchor="auto"></media-captions-menu>
 
-          <media-control-bar>
-            <media-play-button></media-play-button>
-            <media-mute-button></media-mute-button>
-            <media-volume-range></media-volume-range>
-            <media-time-display showduration></media-time-display>
-            <media-time-range></media-time-range>
-            <media-captions-button></media-captions-button>
-            <media-settings-menu-button></media-settings-menu-button>
-            <media-pip-button></media-pip-button>
-            <media-fullscreen-button></media-fullscreen-button>
-          </media-control-bar>
+          <div class="controls">
+            <div id="now" class="now" aria-hidden="true"></div>
+            <div class="timeline">
+              <media-time-display notoggle></media-time-display>
+              <media-time-range></media-time-range>
+              <media-duration-display></media-duration-display>
+            </div>
+            <div class="buttons">
+              <media-seek-backward-button seekoffset="10">
+                <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5v4.5H9" /><path d="M5 9.2a8 8 0 1 1-1 4.3" /><text class="value" x="12.2" y="15.8">10</text></svg>
+              </media-seek-backward-button>
+              <media-play-button></media-play-button>
+              <media-seek-forward-button seekoffset="10">
+                <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 5v4.5H15" /><path d="M19 9.2a8 8 0 1 0 1 4.3" /><text class="value" x="11.8" y="15.8">10</text></svg>
+              </media-seek-forward-button>
+              <div class="volume">
+                <media-mute-button></media-mute-button>
+                <media-volume-range></media-volume-range>
+              </div>
+              <div class="gap"></div>
+              <media-playback-rate-menu-button></media-playback-rate-menu-button>
+              <media-captions-menu-button></media-captions-menu-button>
+              <media-pip-button></media-pip-button>
+              <media-fullscreen-button></media-fullscreen-button>
+            </div>
+          </div>
         </media-controller>
       </div>
-
-      <footer class="foot muted">
-        <span data-i18n="overlayKeys">Space play/pause · ←/→ 5s · F or double-click fullscreen · C subtitles · M mute · Del delete · Esc close</span>
-        <span id="subtitle-info"></span>
-      </footer>
 
       <div id="toast" class="toast" role="status" hidden></div>
 

@@ -44,7 +44,7 @@ for lang in en fr; do
   webp watch crop=1800:1060:760:400
   webp popup scale=760:-1 86
   webp player scale=1800:-2 80
-  webp end crop=1500:760:530:560,scale=1200:-2
+  webp end crop=1500:760:530:470,scale=1200:-2
   for tab in thumbs player menu icon title server; do webp set-$tab scale=1770:-2 80; done
   webp ext crop=2000:960:0:0,scale=1600:-2
   cp "out/$lang-demo.mp4" "$docs/shots/$lang/demo.mp4"

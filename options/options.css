@@ -506,9 +506,9 @@ kbd {
   gap: 8px;
   width: min(250px, 62%);
   padding: 12px;
-  border-radius: var(--radius);
-  background: #ffffff;
-  color: var(--ink);
+  border-radius: 12px;
+  background: #141414;
+  color: #f4f4f4;
   font: 600 14px/1.35 Archivo, system-ui, sans-serif;
 }
 
@@ -519,15 +519,14 @@ kbd {
 }
 
 .ending i {
-  padding: 5px 9px;
-  border: 2px solid var(--ink);
-  border-radius: 3px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: #383838;
   font-style: normal;
 }
 
 .ending i:first-child {
-  background: var(--brand);
-  color: var(--on-brand);
+  background: #d5323c;
 }
 
 /* The system's own menus: light, whatever the page */

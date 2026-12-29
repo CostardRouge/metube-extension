@@ -163,8 +163,9 @@ Click **Play** on a thumbnail of a video MeTube already has, or press the shortc
    - **Not in MeTube**: adds it in your format, then shows the progress.
    - **Failed in MeTube**: shows MeTube's error, with **Try again**.
 
-The player has play/pause, seeking, volume, speed (0.5× to 2×, in the **⋯** menu),
-subtitles, picture-in-picture and fullscreen. Keyboard: **Space** or **K** play/pause, **←/→**
+The picture fills the window; the title, the timeline and the buttons sit on it and leave with the
+mouse. The buttons: 10 seconds back or forward, play/pause, volume, speed (0.5× to 2×), subtitles
+when the video has some, picture-in-picture and fullscreen. Keyboard: **Space** or **K** play/pause, **←/→**
 seek 5 seconds, **F** fullscreen, **C** subtitles on/off, **M** mute, **Del** delete, **Esc** close.
 Double-click the picture to enter or leave fullscreen, like on YouTube.
 

@@ -190,7 +190,7 @@ export const fr = {
   keyDelete: 'supprimer de MeTube',
   keyClose: 'fermer (YouTube reste en pause)',
   keysNote:
-    'Lecture/pause, navigation, volume, vitesse (0,5× à 2× dans le menu <b>⋯</b>), sous-titres, image dans l’image et plein écran sont dans la barre de contrôle. Le lecteur se ferme aussi quand vous passez à une autre vidéo.',
+    'Sur l’image : reculer ou avancer de 10 secondes, lecture/pause, volume, vitesse (0,5× à 2×), sous-titres quand il y en a, image dans l’image et plein écran. Le lecteur se ferme aussi quand vous passez à une autre vidéo.',
   deleteTitle: 'Supprimer une vidéo',
   deleteText1:
     'Le lecteur sert à regarder une vidéo une fois, quand le streaming YouTube est hors de portée. Une fois vue, le fichier peut partir :',

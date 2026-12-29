@@ -17,6 +17,10 @@ one-number versions: the same commits and the same numbers Chrome showed (`4` is
   the yellow, everywhere in the extension.
 - The download button sits right in the thumbnail's corner and takes its rounding there; its light outline and the
   coloured edge of its menu are gone. On the video you are watching, it is rounded like YouTube's own buttons.
+- A new player: the picture takes the whole window, with its title, a timeline across it and large round buttons, which
+  leave it when you stop moving the mouse. Ten seconds back and forward, the speed and the subtitles each have their own
+  button. The line of keyboard shortcuts under the picture is gone; the shortcuts work as before. Its text no longer
+  shows in English for an instant.
 - The player opens without the thin edge and the shadow that glowed around the picture.
 - A new website: the extension as it really looks, in captures and a short recording of a video sent, followed and
   played, in the look of the extension itself.
