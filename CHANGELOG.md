@@ -13,11 +13,13 @@ one-number versions: the same commits and the same numbers Chrome showed (`4` is
 
 ### Changed
 
+- A new icon, an arrow that is also a play button, and a new accent colour: coral on black and light grey, in place of
+  the yellow, everywhere in the extension.
 - The download button sits right in the thumbnail's corner and takes its rounding there; its light outline and the
-  yellow edge of its menu are gone. On the video you are watching, it is rounded like YouTube's own buttons.
+  coloured edge of its menu are gone. On the video you are watching, it is rounded like YouTube's own buttons.
 - The player opens without the thin edge and the shadow that glowed around the picture.
 - A new website: the extension as it really looks, in captures and a short recording of a video sent, followed and
-  played, in the yellow and black of the extension itself.
+  played, in the look of the extension itself.
 
 ## [5.0.0] - 2026-12-28 — Heron
 

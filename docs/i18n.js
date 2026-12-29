@@ -65,7 +65,7 @@ export const fr = {
   featQuickText2: 'Les vidéos que MeTube a déjà affichent <b>Lire</b>, celles en route disent où elles en sont.',
   featPopupText2: 'Pas envie d’une fenêtre ? Un réglage fait télécharger dès le clic sur l’icône.',
   shotWatch:
-    'La page d’une vidéo YouTube : le bouton jaune 1080p dans la barre du lecteur, son menu ouvert, et l’état des autres vidéos à côté',
+    'La page d’une vidéo YouTube : le bouton corail 1080p dans la barre du lecteur, son menu ouvert, et l’état des autres vidéos à côté',
   shotPopup:
     'La fenêtre de l’extension : la vidéo en cours, un téléchargement à 64 %, et les autres vidéos de la page à cocher',
   shotPlayer: 'Le lecteur de l’extension par-dessus YouTube : le film lu depuis MeTube, avec sa barre de contrôle',

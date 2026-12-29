@@ -1,4 +1,4 @@
-/* MeTube Sender website: the extension's own yellow, black and type (ui/base.css), around real captures of it. */
+/* MeTube Sender website: the extension's own coral, black and type (ui/base.css), around real captures of it. */
 
 /* Archivo (SIL Open Font License 1.1, fonts/LICENSE), the extension's font, served from this folder so that a page
    load contacts no font service. One variable file: weights 100 to 900, widths 62 to 125 %. */
@@ -12,13 +12,14 @@
 
 :root {
   color-scheme: light;
-  --yellow: #ffd02e;
+  --brand: #ff7a52;
+  --brand-hover: #ff9877;
   --ink: #141414;
   --bg: #fff;
   --text: var(--ink);
-  --muted: #5c5848;
-  --rule: #dedbd0;
-  --soft: #f5f3ea;
+  --muted: #5a5a5a;
+  --rule: #dcdcda;
+  --soft: #f4f4f3;
   --link: var(--ink);
   --focus: #1f63d6;
   --radius: 6px;
@@ -164,7 +165,7 @@ figure {
   z-index: 30;
   padding: 10px 14px;
   background: var(--ink);
-  color: var(--yellow);
+  color: #fff;
 }
 
 .skip:focus {
@@ -182,7 +183,7 @@ figure {
   gap: 28px;
   min-height: 64px;
   padding: 0 var(--side);
-  background: var(--yellow);
+  background: var(--soft);
 }
 
 .brand {
@@ -254,10 +255,10 @@ html[lang='fr'] .lang [data-lang='en'] {
 
 /* ------------------------------------------------------------------ hero */
 
-/* The yellow stops halfway down the recording. */
+/* The grey stops halfway down the recording. */
 .hero {
   padding: clamp(28px, 4.5vw, 60px) var(--side) 0;
-  background: linear-gradient(var(--yellow) calc(100% - min(24vw, 300px)), var(--bg) 0);
+  background: linear-gradient(var(--soft) calc(100% - min(24vw, 300px)), var(--bg) 0);
 }
 
 .hero-text {
@@ -310,16 +311,17 @@ html[lang='fr'] .lang [data-lang='en'] {
 
 .btn:hover {
   background: var(--ink);
-  color: var(--yellow);
+  color: #fff;
 }
 
 .btn.primary {
-  background: var(--ink);
-  color: var(--yellow);
+  background: var(--brand);
+  color: var(--ink);
 }
 
 .btn.primary:hover {
-  background: #38331f;
+  background: var(--brand-hover);
+  color: var(--ink);
 }
 
 .btn.small {
@@ -504,7 +506,7 @@ html[lang='fr'] .pop {
 
 .mini-url em {
   padding: 3px 7px;
-  background: var(--yellow);
+  background: var(--brand);
   font-style: normal;
   overflow-wrap: anywhere;
 }
@@ -539,11 +541,11 @@ html[lang='fr'] .pop {
 /* ---------------------------------------------------------------- player */
 
 .dark {
-  --text: #f6f1de;
-  --muted: #b9b196;
-  --link: var(--yellow);
-  --rule: #3a3627;
-  --soft: #2b2820;
+  --text: #f4f4f4;
+  --muted: #aaa;
+  --link: var(--brand);
+  --rule: #333;
+  --soft: #262626;
   background: #0b0b0b;
   color: var(--text);
 }
@@ -765,13 +767,13 @@ html[lang='fr'] .menu-stage {
 
 .pick button:hover,
 .tab:hover {
-  background: #eae6d6;
+  background: #e4e4e2;
 }
 
 .pick [aria-pressed='true'],
 .tab[aria-selected='true'] {
   background: var(--ink);
-  color: var(--yellow);
+  color: #fff;
 }
 
 .pick button:focus-visible {
@@ -843,7 +845,7 @@ html[lang='fr'] .menu-stage {
   width: 32px;
   height: 32px;
   border-radius: 4px;
-  background: var(--yellow);
+  background: var(--brand);
   font-weight: 720;
   line-height: 32px;
   text-align: center;
@@ -862,7 +864,7 @@ html[lang='fr'] .menu-stage {
   padding: 16px 52px 16px 18px;
   border-radius: var(--radius);
   background: var(--ink);
-  color: #f6f1de;
+  color: #f4f4f4;
   font-size: 14px;
   line-height: 1.6;
   overflow-x: auto;
@@ -885,7 +887,7 @@ html[lang='fr'] .menu-stage {
   position: absolute;
   width: 13px;
   height: 15px;
-  border: 1.8px solid var(--yellow);
+  border: 1.8px solid var(--brand);
   border-radius: 3px;
   background: var(--ink);
 }
@@ -915,7 +917,7 @@ html[lang='fr'] .menu-stage {
 }
 
 .tree span {
-  color: #b9b196;
+  color: #aaa;
 }
 
 .faq details {
@@ -952,7 +954,7 @@ html[lang='fr'] .menu-stage {
 
 .foot {
   padding: 36px var(--side);
-  background: var(--yellow);
+  background: var(--soft);
 }
 
 .foot .muted {

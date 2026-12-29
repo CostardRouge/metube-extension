@@ -32,15 +32,15 @@ button { font: inherit; color: inherit; margin: 0; border: 0; padding: 0; backgr
 button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 .go, .car {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: var(--h);
-  background: #ffd02e; white-space: nowrap;
+  background: #ff7a52; white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .go { padding: 0 10px 0 11px; border-radius: var(--tl) 0 0 var(--bl); }
 .go:only-of-type { padding-right: 14px; border-radius: var(--tl) var(--tr) var(--br) var(--bl); }
 .car { width: 30px; border-radius: 0 var(--tr) var(--br) 0; border-left: 1px solid rgba(20, 20, 20, .35); }
-.go:hover, .car:hover { background: #ffdf6e; }
-.go[aria-disabled=true] { cursor: default; background: #ffd02e; }
-.go.bad { background: #141414; color: #ffd02e; }
+.go:hover, .car:hover { background: #ff9877; }
+.go[aria-disabled=true] { cursor: default; background: #ff7a52; }
+.go.bad { background: #141414; color: #ffffff; }
 svg { display: block; flex: none; width: 19px; height: 19px; }
 .car svg { width: 12px; height: 12px; }
 .ring circle { fill: none; stroke: currentColor; stroke-width: 3; }
@@ -48,12 +48,12 @@ svg { display: block; flex: none; width: 19px; height: 19px; }
 @keyframes turn { to { transform: rotate(360deg); } }
 .pop {
   position: fixed; inset: auto; margin: 0; z-index: 9; min-width: 210px; max-width: 320px; padding: 6px;
-  border: 0; border-radius: 12px; background: #282828; color: #f6f1de; box-shadow: 0 8px 28px rgba(0, 0, 0, .5);
+  border: 0; border-radius: 12px; background: #282828; color: #f4f4f4; box-shadow: 0 8px 28px rgba(0, 0, 0, .5);
   font: 500 15px/1.35 Archivo, Roboto, system-ui, sans-serif;
 }
 .pop:not([popover]):not(.open) { display: none; }
 .pop button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 4px 10px; border-radius: 8px; text-align: left; }
-.pop button:hover, .pop button:focus-visible { background: #ffd02e; color: #141414; outline: none; }
+.pop button:hover, .pop button:focus-visible { background: #ff7a52; color: #141414; outline: none; }
 .pop svg { width: 18px; height: 18px; }
 .pop.text { padding: 11px 14px; font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .ring.wait { animation-duration: 3s; } }

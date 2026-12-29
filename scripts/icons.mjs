@@ -1,4 +1,5 @@
-// Draws the website's PNG icons into docs/ from its three SVG sources (COMMON-PROJECT-SPEC C11):
+// Draws the PNG icons: the extension's into icons/ from its icon.svg, and the website's into docs/ from its three
+// SVG sources (COMMON-PROJECT-SPEC C11):
 // icon.svg (the rounded mark, transparent around it), icon-apple.svg (full bleed, for iOS) and
 // icon-maskable.svg (full bleed, the mark inside the safe zone, for Android launchers).
 // Run by hand after changing a source, and commit the PNGs: GitHub Pages cannot rasterise on
@@ -29,10 +30,16 @@ for (const [from, to, size] of jobs) {
     .png()
     .toFile(resolve(docs, to));
 }
+for (const size of [16, 32, 48, 128]) {
+  await sharp(await src('../icons/icon.svg'), { density: 384 })
+    .resize(size, size)
+    .png()
+    .toFile(resolve(docs, `../icons/icon-${size}.png`));
+}
 await sharp(await src('icon-apple.svg'), { density: 384 })
   .resize(180, 180)
-  .flatten({ background: '#d9252e' })
+  .flatten({ background: '#ff7a52' })
   .removeAlpha()
   .png()
   .toFile(resolve(docs, 'apple-touch-icon.png'));
-console.log('icons written to', docs);
+console.log('icons written to icons/ and', docs);

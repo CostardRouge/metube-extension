@@ -13,7 +13,7 @@ included in `vendor/` (Manifest V3 doesn't allow loading code from the internet)
 ## Features
 
 - **Download button on YouTube's videos**: hover a thumbnail (home, search, channels, suggested
-  videos…) and click the yellow button: the video goes to MeTube in your format. The arrow beside
+  videos…) and click the coral button: the video goes to MeTube in your format. The arrow beside
   it offers the other qualities, audio and subtitles. The button then shows the progress, and
   becomes **Play** once MeTube has the video. The video you're watching has the same button in its
   control bar (or under it, see [Configure](#configure)).
@@ -369,7 +369,7 @@ icons/                   icon.svg source and PNG sizes
 tests/                   unit tests: URL handling, history matching, settings, menus, YouTube page logic, messages, the manifest, the website
 docs/                    the website (GitHub Pages): index.html, site.css, site.js, i18n.js, llms.txt, shots/
 scripts/build.sh       packages the extension into dist/metube-sender-<version>.zip
-scripts/icons.mjs      draws the website's icons into docs/ from its SVG sources (sharp, installed on the spot)
+scripts/icons.mjs      draws the PNG icons (icons/ and docs/) from their SVG sources (sharp, installed on the spot)
 scripts/site-shots/    takes the website's captures and demo video from the running extension
 CHANGELOG.md           what each release brings; package.json holds the version (no dependencies)
 .github/release.mjs    checks CHANGELOG.md against the version, makes the tags and releases

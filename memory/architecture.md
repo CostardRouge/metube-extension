@@ -6,7 +6,7 @@ How the extension is put together, and why. The file map is the README's "Develo
 
 - `background.js` only registers listeners and routes messages; the work is in `sw/` (`menus`, `send`, `status`, `pages`, `broadcast`, `popup`, `icon`, `feedback`, `overlay`, `auth-rule`, `settings`), split out in #4 so each concern can grow without one 1,000-line worker.
 - `lib/` holds what both the service worker and the pages use. `menu.js`, `formats.js`, `history.js`, `youtube.js` are pure (no `chrome.*`) and unit-tested; `metube.js` is the only HTTP client; `i18n.js` wraps `chrome.i18n`; `config.js` holds the settings and `normalizeSettings`, `formats.js` the format catalogue.
-- Pages: `popup/`, `options/` (`preview.js` and `art.js` draw the previews), `overlay/` (the player, shown in an iframe), `content/overlay-host.js` (injected on demand into YouTube), `content/youtube.js` with `quick-button.js` and `page-model.js` (always on `www`/`m.youtube.com`). Shared look in `ui/base.css`: light for the popup and settings, `data-theme="dark"` for the player.
+- Pages: `popup/`, `options/` (`preview.js` and `art.js` draw the previews), `overlay/` (the player, shown in an iframe), `content/overlay-host.js` (injected on demand into YouTube), `content/youtube.js` with `quick-button.js` and `page-model.js` (always on `www`/`m.youtube.com`). Shared look in `ui/base.css`: light for the popup and settings, `data-theme="dark"` for the player; the accent is `--brand` there. Four places cannot read it and hold their own copy: `content/quick-button.js` (on YouTube), `docs/site.css`, the SVG icons and `scripts/icons.mjs`.
 
 ## Decisions
 

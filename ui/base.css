@@ -1,5 +1,4 @@
-/* Shared tokens and controls: the "Cassette" look, yellow and black, square and
-   bold. Light for the popup and the settings page; data-theme="dark" for the
+/* Shared tokens and controls: coral, black and a neutral page, square and bold. Light for the popup and the settings page; data-theme="dark" for the
    player, which sits over a video. */
 
 @font-face {
@@ -12,20 +11,21 @@
 
 :root {
   color-scheme: light;
-  --yellow: #ffd02e;
+  --brand: #ff7a52;
+  --on-brand: #141414;
   --ink: #141414;
 
-  --bg: var(--yellow);
+  --bg: #f4f4f3;
   --surface: #ffffff;
-  --surface-2: #fff0b3;
+  --surface-2: #ffe6de;
   --text: var(--ink);
-  --muted: #574c2c;
+  --muted: #5a5a5a;
   --line: var(--ink);
-  --accent: var(--ink);
-  --accent-hover: #38331f;
-  --accent-text: var(--yellow);
+  --accent: var(--brand);
+  --accent-hover: #ff9877;
+  --accent-text: var(--on-brand);
   --head: var(--ink);
-  --head-text: var(--yellow);
+  --head-text: #ffffff;
   --ok: #11622f;
   --error: #b3121d;
   --warn: #7a4300;
@@ -47,13 +47,10 @@
   color-scheme: dark;
   --bg: #0b0b0b;
   --surface: #141414;
-  --surface-2: #2b2820;
-  --text: #f6f1de;
-  --muted: #b9b196;
-  --line: #4a4431;
-  --accent: var(--yellow);
-  --accent-hover: #ffdf6e;
-  --accent-text: var(--ink);
+  --surface-2: #262626;
+  --text: #f4f4f4;
+  --muted: #aaaaaa;
+  --line: #444444;
   --ok: #7ddc97;
   --error: #ff8a84;
   --warn: #ffb454;
@@ -124,7 +121,7 @@ button {
 }
 
 .btn.primary {
-  border-color: var(--accent);
+  border-color: var(--line);
   background: var(--accent);
   color: var(--accent-text);
 }
@@ -169,7 +166,7 @@ button {
 }
 
 .icon-btn:hover {
-  background: rgba(255, 208, 46, 0.2);
+  background: rgba(128, 128, 128, 0.28);
 }
 
 .icon-btn svg {
