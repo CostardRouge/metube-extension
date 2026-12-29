@@ -23,7 +23,8 @@ one-number versions: the same commits and the same numbers Chrome showed (`4` is
   shows in English for an instant.
 - The player opens without the thin edge and the shadow that glowed around the picture.
 - A new website: the extension as it really looks, in captures and a short recording of a video sent, followed and
-  played, in the look of the extension itself.
+  played, in the look of the extension itself. It credits MeTube and its author, alexta69, where it shows how to set
+  the server up, in its legal notice and at its foot.
 
 ## [5.0.0] - 2026-12-28 — Heron
 

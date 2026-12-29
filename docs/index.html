@@ -287,7 +287,7 @@
 
         <article class="card wide">
           <h3 data-i18n="composeTitle">Example docker-compose.yml</h3>
-          <p data-i18n="composeText">A MeTube service with everything the extension can use. Put it behind your HTTPS reverse proxy.</p>
+          <p data-i18n="composeText">This service is <a href="https://github.com/alexta69/metube">MeTube</a>, the project of <a href="https://github.com/alexta69">alexta69</a>. The file starts from <a href="https://github.com/alexta69/metube#quick-start">the one in its documentation</a> and adds what the extension can use. Put it behind your HTTPS reverse proxy.</p>
           <pre class="code"><button class="copy" type="button" data-i18n-aria-label="copy" aria-label="Copy"></button><code>services:
   metube:
     image: ghcr.io/alexta69/metube
@@ -409,6 +409,7 @@ docs/                    <span data-i18n="treeDocs">this website (GitHub Pages)<
           <li><span class="perm-host" data-i18n="legalMeasureName">Audience measurement</span><span data-i18n="legalMeasure">Visits to this page are counted with <a href="https://umami.is">Umami</a>, self-hosted by the publisher at <code>insight.steevepommier.com</code>: no third party receives the data, and none of it serves advertising. For each visit: the page viewed (its address, without query string or fragment), the site you came from, your browser, your operating system, the type of device, your screen size, your language, and your country, derived from your IP address, which is not stored. No cookie, so no consent banner; no event, nothing that names you or follows you from one site to another. Visits only count on <code>costardrouge.github.io</code>. The extension itself measures nothing.</span></li>
           <li><span class="perm-host" data-i18n="legalDeclineName">Saying no</span><span data-i18n="legalDecline">The counter is not even loaded, and nothing is sent, when your browser sends <i>Do Not Track</i> or <i>Global Privacy Control</i>, or when you switch it off below; that choice is kept in this browser under the key <code>umami.disabled</code>.</span></li>
           <li><span class="perm-host" data-i18n="legalDeviceName">On your device</span><span data-i18n="legalDevice">The page also asks GitHub's API for the latest release's number, and keeps the language you pick in your browser's local storage, under the key <code>lang</code>, on your device only.</span></li>
+          <li><span class="perm-host" data-i18n="legalMetubeName">MeTube</span><span data-i18n="legalMetube"><a href="https://github.com/alexta69/metube">MeTube</a>, the server that downloads and keeps the videos, was created by <a href="https://github.com/alexta69">alexta69</a> and is developed with its contributors, under the <a href="https://github.com/alexta69/metube/blob/master/LICENSE">AGPL-3.0 license</a>. Without it, this extension would have nothing to do: it is a separate tool that adds to MeTube, and is not part of that project.</span></li>
           <li><span class="perm-host" data-i18n="legalLicenceName">Licence</span><span data-i18n="legalLicence">The extension and this page are free software under the <a href="https://github.com/CostardRouge/metube-extension/blob/main/LICENSE">MIT license</a>; the font, Archivo, under the <a href="https://github.com/CostardRouge/metube-extension/blob/main/docs/fonts/LICENSE">SIL Open Font License</a>.</span></li>
           <li><span class="perm-host" data-i18n="legalFilmsName">Films in the captures</span><span data-i18n="legalFilms">Big Buck Bunny, Caminandes 3: Llamigos, Cosmos Laundromat, Glass Half, Spring and Tears of Steel, © Blender Foundation and Blender Studio, published on <a href="https://video.blender.org">video.blender.org</a> under a Creative Commons Attribution licence; shown as stills and short extracts, cropped.</span></li>
         </ul>
@@ -430,7 +431,7 @@ docs/                    <span data-i18n="treeDocs">this website (GitHub Pages)<
           <a href="https://github.com/CostardRouge/metube-extension">GitHub</a>
           <a href="https://github.com/CostardRouge/metube-extension/releases" data-i18n="footReleases">Releases</a>
           <a href="https://github.com/CostardRouge/metube-extension/issues" data-i18n="footIssues">Issues</a>
-          <a href="https://github.com/alexta69/metube">MeTube</a>
+          <a href="https://github.com/alexta69/metube" data-i18n="footMetube">MeTube, by alexta69</a>
           <a href="https://github.com/muxinc/media-chrome">Media Chrome</a>
           <a href="#legal" data-i18n="footLegal">Legal notice</a>
         </nav>

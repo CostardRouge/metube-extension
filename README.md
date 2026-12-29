@@ -459,6 +459,12 @@ Chrome accepts 1 to 4 numbers separated by dots, so a pre-release such as `1.2.0
 an extension version. The releases `v1` to `v4` came before this scheme; the changelog lists them
 as 1.0.0 to 4.0.0, the same builds.
 
+## Credits
+
+[MeTube](https://github.com/alexta69/metube), the server that downloads and keeps the videos, is the
+project of [alexta69](https://github.com/alexta69) and its contributors, under the AGPL-3.0 license.
+This extension is a separate tool that adds to it, and is not part of that project.
+
 ## License
 
 [MIT](LICENSE). Media Chrome, in `vendor/media-chrome/`, keeps its own MIT license; the Archivo

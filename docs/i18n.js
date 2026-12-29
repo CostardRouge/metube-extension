@@ -227,7 +227,8 @@ export const fr = {
   srvFormatsText:
     'Le navigateur doit savoir lire le fichier. MP4 (H.264/AAC) et WebM passent partout. Si vous obtenez <i>impossible de lire ce fichier</i>, mettez le format vidéo sur <b>MP4</b> dans les réglages.',
   composeTitle: 'Exemple de docker-compose.yml',
-  composeText: 'Un service MeTube avec tout ce que l’extension sait utiliser. Placez-le derrière votre reverse proxy HTTPS.',
+  composeText:
+    'Ce service, c’est <a href="https://github.com/alexta69/metube">MeTube</a>, le projet d’<a href="https://github.com/alexta69">alexta69</a>. Le fichier part de <a href="https://github.com/alexta69/metube#quick-start">celui de sa documentation</a> et y ajoute ce que l’extension sait utiliser. Placez-le derrière votre reverse proxy HTTPS.',
   linksTitle: 'Comment MeTube traite certains liens',
   linksT:
     '<b>Horodatages <code>t=</code></b> : les versions actuelles de MeTube transforment un paramètre <code>t</code> en début d’extrait, donc <code>watch?v=…&amp;t=90</code> télécharge à partir de 1:30. Pour la vidéo entière, envoyez un lien sans <code>t</code>.',
@@ -338,6 +339,9 @@ export const fr = {
   legalDeviceName: 'Sur votre appareil',
   legalDevice:
     'La page demande aussi à l’API de GitHub le numéro de la dernière version, et garde la langue que vous choisissez dans le stockage local de votre navigateur, sous la clé <code>lang</code>, sur votre appareil seulement.',
+  legalMetubeName: 'MeTube',
+  legalMetube:
+    '<a href="https://github.com/alexta69/metube">MeTube</a>, le serveur qui télécharge et garde les vidéos, a été créé par <a href="https://github.com/alexta69">alexta69</a> et se développe avec ses contributeurs, sous <a href="https://github.com/alexta69/metube/blob/master/LICENSE">licence AGPL-3.0</a>. Sans lui, cette extension n’aurait rien à faire : c’est un outil à part, qui s’ajoute à MeTube et ne fait pas partie de ce projet.',
   legalLicenceName: 'Licence',
   legalLicence:
     'L’extension et cette page sont des logiciels libres sous <a href="https://github.com/CostardRouge/metube-extension/blob/main/LICENSE">licence MIT</a> ; la police, Archivo, sous <a href="https://github.com/CostardRouge/metube-extension/blob/main/docs/fonts/LICENSE">SIL Open Font License</a>.',
@@ -350,6 +354,7 @@ export const fr = {
   footTagline: 'pour Chrome et Arc, par CostardRouge.',
   footReleases: 'Versions',
   footIssues: 'Tickets',
+  footMetube: 'MeTube, par alexta69',
   footLegal: 'Mentions légales',
 
   // Audience switch (legal notice), built by site.js
