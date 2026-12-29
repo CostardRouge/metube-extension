@@ -19,7 +19,7 @@ How the extension reaches a MeTube behind Cloudflare Access, how the owner's set
 
 ## Diagnosing a failure behind Access
 
-1. **Is the right code running?** The foot of the settings page must show the version just installed. After unzipping an update, the extension must be **reloaded** (↻ in `chrome://extensions` / `arc://extensions`): until then the settings page comes from disk (new fields show) but the manifest and the service worker stay the old ones in memory, so the version reads old ("4" on 2026-11-20) and the old worker sends no token — it looks exactly like a wrong token. This is what happened on 2026-11-20.
+1. **Is the right code running?** The foot of the settings page must show the version just installed. After unzipping an update, the extension must be **reloaded** (↻ in `chrome://extensions`): until then the settings page comes from disk (new fields show) but the manifest and the service worker stay the old ones in memory, so the version reads old ("4" on 2026-11-20) and the old worker sends no token — it looks exactly like a wrong token. This is what happened on 2026-11-20.
 2. **"redirected the request"**: the token is not accepted. Check both fields are filled, the token is not expired, and the policy on MeTube's application is *Service Auth* with that token.
 3. **"Can't reach … (Failed to fetch)"** on 4.3.0 or later is a real network error, not Access (Access's redirect no longer looks like that).
 4. **From a shell** (owner's machine, values in a mode-600 header file, never in argv): `curl -s -o /dev/null -w '%{http_code}\n' -H @<file> https://<metube>/version` → `200`; without `-H` → `302`.

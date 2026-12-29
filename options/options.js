@@ -281,7 +281,6 @@ async function init() {
   openTab(location.hash.slice(1) || (settings.baseUrl ? 'thumbs' : 'server'));
   if (!settings.baseUrl) $('baseUrl').focus();
 
-  // Arc redirects chrome://extensions/shortcuts to its own page.
   $('change-shortcut').addEventListener('click', () => chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }));
   // Pick up a shortcut changed in the other tab.
   window.addEventListener('focus', renderShortcut);

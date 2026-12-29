@@ -23,7 +23,7 @@ export function setBadge(text, color, clearAfterMs) {
 }
 
 export function notify(title, message) {
-  // Arc (and some OS setups) silently drop notifications: the badge and the
+  // Some OS setups silently drop notifications: the badge and the
   // popup remain the primary feedback, so failures here are ignored.
   try {
     chrome.notifications?.create(

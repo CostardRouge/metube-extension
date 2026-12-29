@@ -1,7 +1,7 @@
 {
   "name": "MeTube Sender",
   "short_name": "MeTube Sender",
-  "description": "A Chrome and Arc extension that sends YouTube videos, shorts and playlists to your self-hosted MeTube, and plays its downloads in an overlay on YouTube.",
+  "description": "A Chrome extension that sends YouTube videos, shorts and playlists to your self-hosted MeTube, and plays its downloads in an overlay on YouTube.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

@@ -35,7 +35,7 @@ export const fr = {
   // Meta, header
   metaTitle: 'MeTube Sender – YouTube vers votre MeTube, en un clic',
   metaDescription:
-    'Une extension Chrome et Arc qui ajoute un bouton de téléchargement aux vidéos YouTube, les envoie vers votre MeTube auto-hébergé, et lit ses téléchargements dans un lecteur superposé sur YouTube.',
+    'Une extension Chrome qui ajoute un bouton de téléchargement aux vidéos YouTube, les envoie vers votre MeTube auto-hébergé, et lit ses téléchargements dans un lecteur superposé sur YouTube.',
   skip: 'Aller au contenu',
   langSwitch: 'Changer de langue',
   navFeatures: 'Fonctions',
@@ -53,7 +53,7 @@ export const fr = {
   heroDownload: 'Télécharger la dernière version',
   heroDownloadVersion: 'Télécharger la v$1 (zip)',
   heroInstall: 'Guide d’installation',
-  heroNote: 'Pour Chrome et Arc. Libre et open source.',
+  heroNote: 'Pour Chrome. Libre et open source.',
   heroNoteVersion: 'Libre et open source. Dernière version publiée le $1, avec sa somme SHA-256.',
 
   // Captures and demo
@@ -108,17 +108,15 @@ export const fr = {
   installTitle: 'Trois clics dans votre navigateur. Sans boutique.',
   installLead:
     'Téléchargez le dernier <code>metube-sender-&lt;version&gt;.zip</code> et décompressez-le dans un dossier que vous garderez. Pour utiliser le code non publié, clonez plutôt le dépôt.',
-  installStep1: 'Ouvrez <code class="browser-url">chrome://extensions</code>.',
+  installStep1: 'Ouvrez <code>chrome://extensions</code>.',
   installStep2: 'Activez le <b>Mode développeur</b> (interrupteur en haut à droite).',
   installStep3: 'Cliquez sur <b>Charger l’extension non empaquetée</b> et choisissez le dossier qui contient <code>manifest.json</code>.',
   installStep4:
     'La page des réglages s’ouvre. Saisissez l’adresse de votre MeTube, cliquez sur <b>Connecter</b>, puis <b>Autoriser</b>.',
-  installStep5Chrome: 'Facultatif : cliquez sur l’icône puzzle et épinglez <b>MeTube Sender</b>, pour que son badge reste visible.',
-  installStep5Arc:
-    'Épinglez l’extension (menu des extensions dans la barre latérale / barre d’adresse) pour atteindre la fenêtre et voir le badge. Arc affiche rarement les notifications des extensions : le badge et la fenêtre montrent chaque résultat quand même.',
+  installStep5: 'Facultatif : cliquez sur l’icône puzzle et épinglez <b>MeTube Sender</b>, pour que son badge reste visible.',
   shortcutTitle: 'Raccourci clavier',
   shortcutText:
-    'Le raccourci du lecteur est <kbd>Alt</kbd>+<kbd>Maj</kbd>+<kbd>M</kbd> (<kbd>Option</kbd>+<kbd>Maj</kbd>+<kbd>M</kbd> sur Mac). Pour le changer, ou si une autre extension l’utilise déjà, ouvrez <code class="browser-url">chrome://extensions</code><code>/shortcuts</code> et modifiez <b>Lire la vidéo YouTube en cours depuis MeTube</b>. Les réglages affichent le raccourci actuel dans l’onglet <b>Lecteur</b>, avec un bouton <b>Modifier</b>.',
+    'Le raccourci du lecteur est <kbd>Alt</kbd>+<kbd>Maj</kbd>+<kbd>M</kbd> (<kbd>Option</kbd>+<kbd>Maj</kbd>+<kbd>M</kbd> sur Mac). Pour le changer, ou si une autre extension l’utilise déjà, ouvrez <code>chrome://extensions/shortcuts</code> et modifiez <b>Lire la vidéo YouTube en cours depuis MeTube</b>. Les réglages affichent le raccourci actuel dans l’onglet <b>Lecteur</b>, avec un bouton <b>Modifier</b>.',
   updateTitle: 'Mise à jour',
   updateText:
     'Décompressez la nouvelle version dans le <b>même</b> dossier, en remplaçant ses fichiers (ou tirez le nouveau code), puis cliquez sur l’icône de rechargement sur la carte de l’extension. La charger depuis un autre dossier installe une seconde extension, sans vos réglages.',
@@ -260,7 +258,7 @@ export const fr = {
     'Ouvrez les réglages, onglet <b>Connexion</b>, et cliquez sur <b>Connecter</b>, puis <b>Autoriser</b>. Si aucune demande n’apparaît, allez sur la page <b>Détails</b> de l’extension → <b>Accès au site</b> et ajoutez votre site MeTube.',
   ts7q: 'Impossible d’analyser cette page',
   ts7a:
-    'Les pages du navigateur (<code>chrome://</code>, <code>arc://</code>, le Web Store) ne peuvent pas être lues par les extensions. Sur une page web normale, <b>Télécharger</b> envoie toujours la page elle-même.',
+    'Les pages du navigateur (<code>chrome://</code>, le Web Store) ne peuvent pas être lues par les extensions. Sur une page web normale, <b>Télécharger</b> envoie toujours la page elle-même.',
   ts8q: 'MeTube n’a pas pu télécharger cette vidéo',
   ts8a: 'L’erreur de MeTube est affichée dessous (privée, limite d’âge, supprimée…). <b>Réessayer</b> rajoute la vidéo.',
   ts9q: 'le fichier n’est plus sur le serveur',
@@ -351,7 +349,7 @@ export const fr = {
     'Big Buck Bunny, Caminandes 3: Llamigos, Cosmos Laundromat, Glass Half, Spring et Tears of Steel, © Blender Foundation et Blender Studio, publiés sur <a href="https://video.blender.org">video.blender.org</a> sous licence Creative Commons Attribution ; montrés en images fixes et courts extraits, recadrés.',
 
   // Footer
-  footTagline: 'pour Chrome et Arc, par CostardRouge.',
+  footTagline: 'pour Chrome, par CostardRouge.',
   footReleases: 'Versions',
   footIssues: 'Tickets',
   footMetube: 'MeTube, par alexta69',

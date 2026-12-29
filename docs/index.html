@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title data-i18n="metaTitle">MeTube Sender – YouTube to your MeTube, in one click</title>
-    <meta name="description" data-i18n-content="metaDescription" content="A Chrome and Arc extension that puts a download button on YouTube videos, sends them to your self-hosted MeTube, and plays its downloads in an overlay on YouTube." />
+    <meta name="description" data-i18n-content="metaDescription" content="A Chrome extension that puts a download button on YouTube videos, sends them to your self-hosted MeTube, and plays its downloads in an overlay on YouTube." />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
     <meta property="og:title" data-i18n-content="metaTitle" content="MeTube Sender – YouTube to your MeTube, in one click" />
-    <meta property="og:description" data-i18n-content="metaDescription" content="A Chrome and Arc extension that puts a download button on YouTube videos, sends them to your self-hosted MeTube, and plays its downloads in an overlay on YouTube." />
+    <meta property="og:description" data-i18n-content="metaDescription" content="A Chrome extension that puts a download button on YouTube videos, sends them to your self-hosted MeTube, and plays its downloads in an overlay on YouTube." />
     <meta property="og:image" content="og.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
@@ -64,7 +64,7 @@
               </a>
               <a class="btn" href="#install" data-i18n="heroInstall">Install guide</a>
             </div>
-            <p class="small" id="release-note" data-i18n="heroNote">For Chrome and Arc. Free and open source.</p>
+            <p class="small" id="release-note" data-i18n="heroNote">For Chrome. Free and open source.</p>
           </div>
         </div>
         <figure class="demo">
@@ -222,19 +222,13 @@
         </header>
 
         <div class="install">
-          <div class="tabs" role="tablist" aria-label="Browser">
-            <button class="tab" role="tab" type="button" data-tab="chrome" aria-selected="true">Chrome</button>
-            <button class="tab" role="tab" type="button" data-tab="arc" aria-selected="false">Arc</button>
-          </div>
-
           <div class="install-grid">
-            <ol class="steps" data-browser="chrome">
-              <li><span data-i18n="installStep1">Open <code class="browser-url">chrome://extensions</code>.</span></li>
+            <ol class="steps">
+              <li><span data-i18n="installStep1">Open <code>chrome://extensions</code>.</span></li>
               <li><span data-i18n="installStep2">Turn on <b>Developer mode</b> (top-right toggle).</span></li>
               <li><span data-i18n="installStep3">Click <b>Load unpacked</b> and select the folder that contains <code>manifest.json</code>.</span></li>
               <li><span data-i18n="installStep4">The settings page opens. Enter your MeTube address, click <b>Connect</b>, then <b>Allow</b>.</span></li>
-              <li data-browser="chrome"><span data-i18n="installStep5Chrome">Optional: click the puzzle icon and pin <b>MeTube Sender</b>, so its badge is always visible.</span></li>
-              <li data-browser="arc"><span data-i18n="installStep5Arc">Pin the extension (extensions menu in the sidebar / URL bar) to reach the popup and see the badge. Arc rarely shows extension notifications: the badge and the popup show every result anyway.</span></li>
+              <li><span data-i18n="installStep5">Optional: click the puzzle icon and pin <b>MeTube Sender</b>, so its badge is always visible.</span></li>
             </ol>
 
             <img class="shot" data-shot="ext" src="shots/en/ext.webp" width="1600" height="768" loading="lazy" decoding="async" alt="Chrome's extensions page, in developer mode, with MeTube Sender loaded" data-i18n-alt="shotExt" />
@@ -243,7 +237,7 @@
           <div class="grid two">
             <article class="card small">
               <h3 data-i18n="shortcutTitle">Keyboard shortcut</h3>
-              <p data-i18n="shortcutText">The player's shortcut is <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> (<kbd>Option</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> on a Mac). To change it, or if another extension already took it, open <code class="browser-url">chrome://extensions</code><code>/shortcuts</code> and edit <b>Play the current YouTube video from MeTube</b>. The settings show the current shortcut in the <b>Player</b> tab, with a <b>Change</b> button.</p>
+              <p data-i18n="shortcutText">The player's shortcut is <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> (<kbd>Option</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> on a Mac). To change it, or if another extension already took it, open <code>chrome://extensions/shortcuts</code> and edit <b>Play the current YouTube video from MeTube</b>. The settings show the current shortcut in the <b>Player</b> tab, with a <b>Change</b> button.</p>
             </article>
             <article class="card small">
               <h3 data-i18n="updateTitle">Updating</h3>
@@ -330,7 +324,7 @@
           <details><summary><i data-i18n="ts5q">did not answer with JSON</i></summary><p data-i18n="ts5a">Something other than MeTube answered, such as a login page from Authelia or Authentik, or a proxy error page. Basic auth and a Cloudflare Access service token are the only login methods this extension supports.</p></details>
           <details><summary><i data-i18n="tsRedirQ">redirected the request</i></summary><p data-i18n="tsRedirA">A sign-in page is in front of MeTube. Behind Cloudflare Access, set a service token in the settings (<b>Connection</b> → <b>Cloudflare Access</b>); otherwise check the URL starts with <code>https://</code>.</p></details>
           <details><summary><i data-i18n="ts6q">not allowed to access …</i></summary><p data-i18n="ts6a">Open the settings, tab <b>Connection</b>, and click <b>Connect</b>, then <b>Allow</b>. If no prompt appears, go to the extension's <b>Details</b> page → <b>Site access</b> and add your MeTube site.</p></details>
-          <details><summary><span data-i18n="tsPopup">Popup:</span> <i data-i18n="ts7q">Can't scan this page</i></summary><p data-i18n="ts7a">Browser pages (<code>chrome://</code>, <code>arc://</code>, the Web Store) can't be read by extensions. On a normal web page, <b>Download</b> still sends the page itself.</p></details>
+          <details><summary><span data-i18n="tsPopup">Popup:</span> <i data-i18n="ts7q">Can't scan this page</i></summary><p data-i18n="ts7a">Browser pages (<code>chrome://</code>, the Web Store) can't be read by extensions. On a normal web page, <b>Download</b> still sends the page itself.</p></details>
           <details><summary><span data-i18n="tsPlayer">Player:</span> <i data-i18n="ts8q">MeTube couldn't download this video</i></summary><p data-i18n="ts8a">MeTube's own error is shown below it (private, age-restricted, removed…). <b>Try again</b> re-adds the video.</p></details>
           <details><summary><span data-i18n="tsPlayer">Player:</span> <i data-i18n="ts9q">the file isn't on the server anymore</i></summary><p data-i18n="ts9a">The download was deleted from disk but is still in MeTube's history. <b>Download again</b> re-adds it.</p></details>
           <details><summary><span data-i18n="tsPlayer">Player:</span> <i data-i18n="ts10q">won't load http:// video</i></summary><p data-i18n="ts10a">Serve MeTube over HTTPS (see <a href="#server">Server setup</a>).</p></details>
@@ -425,7 +419,7 @@ docs/                    <span data-i18n="treeDocs">this website (GitHub Pages)<
         <div class="foot-brand">
           <img src="icon.svg" alt="" width="22" height="22" />
           <span>MeTube Sender</span>
-          <span class="muted" data-i18n="footTagline">for Chrome and Arc, by CostardRouge.</span>
+          <span class="muted" data-i18n="footTagline">for Chrome, by CostardRouge.</span>
         </div>
         <nav class="foot-links" aria-label="Links">
           <a href="https://github.com/CostardRouge/metube-extension">GitHub</a>

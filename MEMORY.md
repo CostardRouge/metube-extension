@@ -17,8 +17,8 @@ The memory was opened on 2026-10-17, three weeks into the project, and seeded fr
 
 ## Working with Steeve Pommier
 
-- 2026-10-17 — **Answers in French, short, results first.** He does not want the implementation detailed before he has something to try. **How to apply**: end a task with what to load and click in Chrome or Arc; keep the how in the commit bodies and the pull request.
-- 2026-10-17 — **He does not write code and tests by hand**, in Chrome and Arc, against his own MeTube behind Traefik basic auth. What costs is his time (reloading the extension, trying it on real videos, decisions), not code volume.
+- 2026-10-17 — **Answers in French, short, results first.** He does not want the implementation detailed before he has something to try. **How to apply**: end a task with what to load and click in Chrome; keep the how in the commit bodies and the pull request.
+- 2026-10-17 — **He does not write code and tests by hand**, in Chrome, against his own MeTube behind Traefik basic auth. What costs is his time (reloading the extension, trying it on real videos, decisions), not code volume.
 - 2026-12-28 — **He judges a design by the product shown in use, not by an idea illustrated.** A metaphor carried through a whole page is too much for him; a few visual elements may stay. **How to apply**: mockups start from real screens.
 - 2026-10-17 — **He picks among mockups.** The right-click menu (variant C, plus the icon menu E) and deleting from the player were chosen from options shown to him first (#5); on 2026-12-28 the settings page and the look were chosen the same way, from a clickable mockup. **How to apply**: for a visible change with more than one sensible shape, show two or three options before building one.
 
@@ -45,6 +45,7 @@ The memory was opened on 2026-10-17, three weeks into the project, and seeded fr
 - 2026-12-29 — **Coral `#ff7a52` on black and neutral grey, and the « Lecture » icon** (a play triangle turned down onto a line: play and download at once), the pair 1D of a proposal of four colours and several icons drawn on the real extension (owner: « c'est très beau »). It replaces the yellow, which he found « très bizarre » once spread over whole pages, and the red icon: the accent now goes to buttons, progress and marks, never to a page's background — `architecture.md`.
 - 2026-12-29 — **The player follows `metube-tv`**: picture over the whole window, title and timeline on it, large round buttons, few words (his ask) — `architecture.md`.
 - 2026-12-28 — **The website shows the real extension, not a concept** (owner: three art directions, a price tag, a contact sheet, a test card, all refused as « trop conceptuel », « too much »; « montrer à quoi ça ressemble véritablement […] des vrais écrans »): sober page in the extension's colours and Archivo, captures and a recording made by `scripts/site-shots/shoot.sh`, no drawn imitation of the interface but the right-click menu — `release.md`.
+- 2026-12-29 — **Chrome only: Arc is no longer mentioned nor tested** (owner: Arc has been discontinued). The website, the README and the extension's comments dropped it; older changelog sections keep it as history — `CLAUDE.md`.
 - The website is plain files in `docs/`, deployed by `pages.yml`, which turns Pages on itself — `release.md`.
 - Workflows on Node 24 actions and `ubuntu-24.04`, named rather than `ubuntu-latest` (Ubuntu 26 from 2026-10-19) — `release.md`.
 - MIT license (owner, 2026-10-17), like `tamalou`: the repository is public, and without a license nobody could reuse the code. `LICENSE` ships in the release zip (`FILES` in `scripts/build.sh`), since MIT asks for the notice in every copy — `release.md`.
