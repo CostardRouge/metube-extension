@@ -2,7 +2,7 @@
 
 A Chrome extension (Manifest V3) that sends YouTube videos, shorts and playlists to your self-hosted
 [MeTube](https://github.com/alexta69/metube) instance, and plays MeTube's downloads in an overlay
-on top of YouTube. It works in Chrome and in Arc.
+on top of YouTube. It works in Chrome.
 
 It's plain JavaScript, HTML and CSS with no build step: load the folder as-is. Its one library,
 [Media Chrome](https://github.com/muxinc/media-chrome) for the player, and its font, Archivo, are
@@ -46,8 +46,6 @@ First, download `metube-sender-<version>.zip` from the latest
 [release](https://github.com/CostardRouge/metube-extension/releases/latest) and unzip it into a
 folder you'll keep. To run the unreleased code instead, clone this repository.
 
-### Chrome
-
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode** (top-right toggle).
 3. Click **Load unpacked** and select the folder that contains `manifest.json`.
@@ -55,36 +53,19 @@ folder you'll keep. To run the unreleased code instead, clone this repository.
 5. Optional: click the puzzle icon in the toolbar and pin **MeTube Sender** so its badge is always
    visible.
 
-### Arc
-
-1. Open `arc://extensions`.
-2. Turn on **Developer mode**.
-3. Click **Load unpacked** and select the folder that contains `manifest.json`.
-4. The settings page opens. To reopen it later, use **Settings** in the extension's popup, or go to
-   `arc://extensions` → **MeTube Sender** → **Details** → **Extension options**.
-5. Pin the extension (extensions menu in the sidebar / URL bar) to reach the popup and see the
-   badge.
-
-Arc usually doesn't show extension notifications. The extension still works: the badge and the
-popup show every result.
-
 ### Keyboard shortcut
 
 The player's shortcut is **Alt+Shift+M** (**Option+Shift+M** on a Mac). To change it, or to set it
-if another extension already uses that key:
-
-- Chrome: open `chrome://extensions/shortcuts` and edit **Play the current YouTube video from
-  MeTube**.
-- Arc: open `arc://extensions/shortcuts` and do the same.
+if another extension already uses that key, open `chrome://extensions/shortcuts` and edit **Play
+the current YouTube video from MeTube**.
 
 The **Player** tab of the settings shows the current shortcut, and its **Change** button opens that page.
 
 ### Updating
 
 Unzip the new release into the same folder, replacing its files (or pull the new code), then
-click the reload icon on the extension's card in `chrome://extensions` or `arc://extensions`.
-Don't load it from a different folder: the browser would install it as a second extension,
-without your settings.
+click the reload icon on the extension's card in `chrome://extensions`. Don't load it from a
+different folder: the browser would install it as a second extension, without your settings.
 
 ## Configure
 
@@ -286,7 +267,7 @@ use them to add or delete downloads in your MeTube. Every other request, includi
 | *redirected the request* | A sign-in page is in front of MeTube. Behind Cloudflare Access, set a service token (see [MeTube behind Cloudflare Access](#metube-behind-cloudflare-access)); otherwise check the URL starts with `https://`. |
 | *did not answer with JSON* | Something other than MeTube answered, such as a login page from Authelia or Authentik, or a proxy error page. Basic auth and a Cloudflare Access service token are the only login methods this extension supports. |
 | *not allowed to access …* | Open the settings, tab **Connection**, and click **Connect**, then **Allow**. If no prompt appears, go to the extension's **Details** page → **Site access** and add your MeTube site. |
-| Popup: *This page can't be scanned* | Browser pages (`chrome://`, `arc://`, the Web Store) can't be read by extensions. On a normal web page, **Download** still sends the page itself. |
+| Popup: *This page can't be scanned* | Browser pages (`chrome://`, the Web Store) can't be read by extensions. On a normal web page, **Download** still sends the page itself. |
 | Player: *MeTube couldn't download this video* | MeTube's own error is shown below it (private, age-restricted, removed…). **Try again** re-adds the video. |
 | Player: *the file isn't on the server anymore* | The download was deleted from disk but is still in MeTube's history. **Download again** re-adds it. |
 | Player: *won't load http:// video* | Serve MeTube over HTTPS (see [MeTube server setup](#metube-server-setup-for-the-player)). |
@@ -324,7 +305,7 @@ in that language (`French`, `Français`). A browser in any other language gets E
 
 - **Chrome on Windows**: Settings › Languages, **Display Google Chrome in this language**, then
   relaunch Chrome.
-- **Chrome on macOS, and Arc**: they use the system language. To change it for one app only:
+- **Chrome on macOS**: it uses the system language. To change it for Chrome only:
   System Settings › General › Language & Region › Applications.
 - **Chrome on Linux**: the system locale (`LANGUAGE`/`LANG`).
 

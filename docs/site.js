@@ -127,18 +127,6 @@ $('#audience-toggle').addEventListener('click', () => {
   renderAudience();
 });
 
-/* --------------------------------------------------------- install tabs */
-
-const install = $('.install');
-install.dataset.browser = 'chrome';
-for (const tab of $$('.tab')) {
-  tab.addEventListener('click', () => {
-    for (const other of $$('.tab')) other.setAttribute('aria-selected', String(other === tab));
-    install.dataset.browser = tab.dataset.tab;
-    for (const url of $$('.browser-url')) url.textContent = `${tab.dataset.tab}://extensions`;
-  });
-}
-
 /* ----------------------------------------------------------- copy buttons */
 
 for (const btn of $$('.copy')) {
