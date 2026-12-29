@@ -11,6 +11,8 @@ one-number versions: the same commits and the same numbers Chrome showed (`4` is
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-12-29 — Ibis
+
 ### Changed
 
 - A new icon, an arrow that is also a play button, and a new accent colour: coral on black and light grey, in place of
