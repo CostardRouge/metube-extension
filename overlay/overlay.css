@@ -47,10 +47,8 @@ body {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  border: var(--border) solid var(--line);
   border-radius: var(--radius);
   background: #000;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
 .status {
@@ -138,6 +136,11 @@ media-controller {
   --media-range-track-background: rgba(255, 255, 255, 0.22);
   --media-menu-background: rgba(20, 20, 20, 0.97);
   --media-settings-menu-background: rgba(20, 20, 20, 0.97);
+}
+
+/* It holds the focus the whole time: a ring around the picture would say nothing. */
+media-controller:focus-visible {
+  outline: none;
 }
 
 media-controller video {
@@ -278,10 +281,9 @@ media-time-range {
 .confirm {
   width: min(460px, 90vw);
   padding: 22px;
-  border: var(--border) solid var(--yellow);
+  border: 0;
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   color: var(--text);
 }
 
