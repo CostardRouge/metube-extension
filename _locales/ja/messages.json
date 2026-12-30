@@ -1,0 +1,814 @@
+{
+  "extName": {
+    "message": "MeTube Sender"
+  },
+  "extDescription": {
+    "message": "YouTube 動画をセルフホストの MeTube に送信し、ダウンロードした動画を YouTube に重ねて表示するプレーヤーで再生します。"
+  },
+  "actionTitle": {
+    "message": "MeTube に送信"
+  },
+  "commandToggleOverlay": {
+    "message": "表示中の YouTube 動画を MeTube から再生（オーバーレイ）"
+  },
+  "language": {
+    "message": "ja",
+    "description": "Language of these messages (BCP 47): numbers, sizes and language names are formatted in it."
+  },
+  "video": {
+    "message": "動画"
+  },
+  "audio": {
+    "message": "音声"
+  },
+  "subtitles": {
+    "message": "字幕"
+  },
+  "retry": {
+    "message": "再試行"
+  },
+  "tryAgain": {
+    "message": "再試行"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "delete": {
+    "message": "削除"
+  },
+  "dismiss": {
+    "message": "閉じる"
+  },
+  "openSettings": {
+    "message": "設定を開く"
+  },
+  "withReason": {
+    "message": "$1：$2",
+    "description": "$1: what happened, $2: the error message."
+  },
+  "countFailed": {
+    "message": "$2 件中 $1 件が失敗"
+  },
+  "youtubeVideo": {
+    "message": "YouTube 動画 $1",
+    "description": "$1: the video ID."
+  },
+  "playerName": {
+    "message": "MeTube プレーヤー"
+  },
+  "deleteFromMeTube": {
+    "message": "MeTube から削除"
+  },
+  "errNoAnswer": {
+    "message": "拡張機能のバックグラウンド処理から応答がありませんでした。"
+  },
+  "formatAnyLong": {
+    "message": "すべての形式"
+  },
+  "qualityBestLong": {
+    "message": "最高画質"
+  },
+  "quality4k": {
+    "message": "$1p (4K)"
+  },
+  "kbps": {
+    "message": "$1 kbps"
+  },
+  "audioBest": {
+    "message": "最高音質"
+  },
+  "audioLossless": {
+    "message": "ロスレス"
+  },
+  "audioUncompressed": {
+    "message": "非圧縮"
+  },
+  "errUrlMissing": {
+    "message": "MeTube の URL を入力してください。"
+  },
+  "errUrlInvalid": {
+    "message": "「$1」は有効な URL ではありません。"
+  },
+  "errUrlScheme": {
+    "message": "MeTube の URL は http:// または https:// で始まる必要があります。"
+  },
+  "errUrlCredentials": {
+    "message": "認証情報は URL に含めず、ユーザー名とパスワードの欄に入力してください。"
+  },
+  "menuRoot": {
+    "message": "MeTube"
+  },
+  "menuSelectionHeader": {
+    "message": "選択範囲内のすべての YouTube リンク"
+  },
+  "menuSettings": {
+    "message": "MeTube の設定…"
+  },
+  "menuOpen": {
+    "message": "MeTube を開く"
+  },
+  "openRepo": {
+    "message": "GitHub の MeTube Sender"
+  },
+  "optLanguage": {
+    "message": "言語"
+  },
+  "optLanguageAuto": {
+    "message": "自動（$1）",
+    "description": "$1: the browser’s language, in its own name."
+  },
+  "optionsTitle": {
+    "message": "MeTube Sender – 設定"
+  },
+  "optBaseUrl": {
+    "message": "MeTube のアドレス"
+  },
+  "optUsername": {
+    "message": "ユーザー名"
+  },
+  "optPassword": {
+    "message": "パスワード"
+  },
+  "optAccessClientId": {
+    "message": "Client ID"
+  },
+  "optAccessClientSecret": {
+    "message": "Client secret"
+  },
+  "optAccessHint": {
+    "message": "お使いの Access アカウントの<em>サービストークン</em>。MeTube のアプリケーションの <em>Service Auth</em> ポリシーで許可しておきます。"
+  },
+  "optFolder": {
+    "message": "フォルダ"
+  },
+  "optFolderHint": {
+    "message": "MeTube のダウンロード先にあるサブフォルダ。すべてのダウンロードに使われます。サーバー側に CUSTOM_DIRS の設定が必要です（まだないフォルダには CREATE_CUSTOM_DIRS も必要）。"
+  },
+  "optMenu": {
+    "message": "右クリックメニューに MeTube を表示"
+  },
+  "optSubtitleLangsHint": {
+    "message": "言語コードをカンマ区切りで入力します（例：fr, en, pt-BR）。プレーヤーもこの字幕を表示します。"
+  },
+  "optShortcut": {
+    "message": "MeTube から再生"
+  },
+  "optChangeShortcut": {
+    "message": "変更"
+  },
+  "optShortcutNotSet": {
+    "message": "未設定"
+  },
+  "optShortcutHint": {
+    "message": "このショートカットでプレーヤーを開閉します"
+  },
+  "optEndScreen": {
+    "message": "再生終了時に削除を提案"
+  },
+  "optEndScreenHint": {
+    "message": "動画を見終わったときに表示します。サーバーからファイルが削除されるのは、MeTube を <code>DELETE_FILE_ON_TRASHCAN=ask</code> で実行している場合だけです。"
+  },
+  "optVersion": {
+    "message": "バージョン $1"
+  },
+  "optReleases": {
+    "message": "GitHub ですべてのバージョンを見る"
+  },
+  "optBadLangs": {
+    "message": "言語コードではありません：$1。fr、en、pt-BR のようなコードを使ってください。"
+  },
+  "optDenied": {
+    "message": "$1 へのアクセスが拒否されたため、MeTube に接続できません。もう一度［接続］をクリックして許可してください。"
+  },
+  "optConnecting": {
+    "message": "$1 に接続中…"
+  },
+  "optSaved": {
+    "message": "保存しました。"
+  },
+  "optSaveFailed": {
+    "message": "保存できませんでした：$1"
+  },
+  "optNotGranted": {
+    "message": "$1 へのアクセスがまだ許可されていません。［接続］をクリックして許可してください。"
+  },
+  "popupSettings": {
+    "message": "設定"
+  },
+  "popupNotConfigured": {
+    "message": "MeTube がまだ設定されていません。"
+  },
+  "popupPlay": {
+    "message": "再生"
+  },
+  "popupPlayTitle": {
+    "message": "この動画を MeTube から、ページに重ねて再生"
+  },
+  "popupScanning": {
+    "message": "ページを読み取り中…"
+  },
+  "popupAll": {
+    "message": "すべて"
+  },
+  "popupNone": {
+    "message": "解除"
+  },
+  "popupAudioOnly": {
+    "message": "音声のみ（$1）"
+  },
+  "popupSendSelected": {
+    "message": "選択した項目を送信"
+  },
+  "popupSendCount_one": {
+    "message": "$1 件を送信"
+  },
+  "popupSendCount_other": {
+    "message": "$1 件を送信"
+  },
+  "popupLinkCount_one": {
+    "message": "YouTube リンク $1 件"
+  },
+  "popupLinkCount_other": {
+    "message": "YouTube リンク $1 件"
+  },
+  "popupSelectedCount_one": {
+    "message": "$1 件選択中"
+  },
+  "popupSelectedCount_other": {
+    "message": "$1 件選択中"
+  },
+  "popupUntitled": {
+    "message": "無題"
+  },
+  "popupCantSend": {
+    "message": "このページは MeTube に送信できません"
+  },
+  "tagPlaylist": {
+    "message": "再生リスト"
+  },
+  "tagPlaylistTitle": {
+    "message": "再生リスト全体"
+  },
+  "tagShort": {
+    "message": "ショート"
+  },
+  "tagShortTitle": {
+    "message": "YouTube ショート"
+  },
+  "tagInPlaylist": {
+    "message": "再生リスト内"
+  },
+  "tagInPlaylistTitle": {
+    "message": "再生リスト ID も含む動画リンク"
+  },
+  "popupCantScan": {
+    "message": "このページは読み取れません。"
+  },
+  "popupNoYouTubeLinks": {
+    "message": "このページに他の YouTube 動画はありません"
+  },
+  "popupScanFailed": {
+    "message": "このページは読み取れません：$1"
+  },
+  "popupSending": {
+    "message": "送信中…"
+  },
+  "popupSent": {
+    "message": "送信済み"
+  },
+  "popupSentCount_one": {
+    "message": "リンク $1 件を MeTube に送信しました。"
+  },
+  "popupSentCount_other": {
+    "message": "リンク $1 件を MeTube に送信しました。"
+  },
+  "popupNotSent": {
+    "message": "送信失敗"
+  },
+  "popupLastFailed": {
+    "message": "前回の送信に失敗"
+  },
+  "popupLastCountFailed": {
+    "message": "前回の送信：$2 件中 $1 件が失敗"
+  },
+  "errNoLinksInSelection": {
+    "message": "選択範囲に YouTube リンクが見つかりません。"
+  },
+  "errNotDownloadable": {
+    "message": "MeTube でダウンロードできる http(s) の URL ではありません。"
+  },
+  "errNothingToSend": {
+    "message": "送信するものがありません。"
+  },
+  "errNoAccess": {
+    "message": "拡張機能に $1 へのアクセスが許可されていません。"
+  },
+  "errNoAccessSave": {
+    "message": "拡張機能に $1 へのアクセスが許可されていません。拡張機能の設定を開き、［接続］をクリックして許可してください。"
+  },
+  "errNotConfigured": {
+    "message": "MeTube がまだ設定されていません。拡張機能の設定でアドレスを入力してください。"
+  },
+  "notifySent": {
+    "message": "MeTube に送信しました"
+  },
+  "notifyQueued_one": {
+    "message": "$1 件をダウンロードのキューに追加しました。"
+  },
+  "notifyQueued_other": {
+    "message": "$1 件をダウンロードのキューに追加しました。"
+  },
+  "notifyFailed": {
+    "message": "MeTube：$2 件中 $1 件が失敗"
+  },
+  "notifyNotSent": {
+    "message": "MeTube：送信失敗"
+  },
+  "errOpenVideo": {
+    "message": "MeTube から再生するには、YouTube の動画ページ（youtube.com/watch?v=…）を開いてください。"
+  },
+  "errInvalidVideoId": {
+    "message": "動画 ID が無効です。"
+  },
+  "errOutsideMeTube": {
+    "message": "MeTube 以外の URL は読み込めません。"
+  },
+  "errNotFinished": {
+    "message": "この動画は MeTube の完了済みダウンロードの一覧にもうありません。"
+  },
+  "errTimeout": {
+    "message": "$1 から $2 秒以内に応答がありませんでした。"
+  },
+  "errNetwork": {
+    "message": "$1 に接続できません（$2）。URL が正しいか、MeTube が動作しているかを確認してください。"
+  },
+  "errAuth": {
+    "message": "認証に失敗しました（401）。ユーザー名とパスワードを確認してください。"
+  },
+  "errRedirected": {
+    "message": "$1 がリクエストをリダイレクトしました。多くの場合、転送先は拡張機能では入力できないログインページ（Cloudflare Access、Authelia など）です。Cloudflare Access を使っている場合は、設定でサービストークンを入力してください。それ以外の場合は、URL（https://）を確認してください。"
+  },
+  "errForbidden": {
+    "message": "$1 にアクセスを拒否されました（403）。"
+  },
+  "errNotFound": {
+    "message": "見つかりません（404）：$1。パスのプレフィックスも含めて、ベース URL を確認してください。"
+  },
+  "errBadRequest": {
+    "message": "MeTube がリクエストを拒否しました（400）：$1"
+  },
+  "errHttp": {
+    "message": "$1 から HTTP $2 が返されました。",
+    "description": "$1: host, $2: status code and text."
+  },
+  "errNotJson": {
+    "message": "$1 からの応答が JSON ではありませんでした。ベース URL が正しいか、手前にログインページがないかを確認してください。"
+  },
+  "errFileMissing": {
+    "message": "MeTube ではダウンロード済みになっていますが、ファイルがサーバーにありません（404）。"
+  },
+  "errMeTube": {
+    "message": "MeTube でエラーが発生しました。"
+  },
+  "errUnexpectedAdd": {
+    "message": "MeTube の /add から予期しない応答がありました。"
+  },
+  "errDeleteFailed": {
+    "message": "MeTube でダウンロードを削除できませんでした。"
+  },
+  "sizeUnits": {
+    "message": "B KB MB GB TB",
+    "description": "Byte units, space-separated, in steps of 1000."
+  },
+  "speedUnits": {
+    "message": "B/s KB/s MB/s GB/s",
+    "description": "Speed units, space-separated."
+  },
+  "numberWithUnit": {
+    "message": "$1 $2",
+    "description": "$1: number, $2: unit."
+  },
+  "progressDownloading": {
+    "message": "ダウンロード中"
+  },
+  "progressDownloadingPercent": {
+    "message": "ダウンロード中 $1",
+    "description": "$1: a percentage, e.g. \"42%\"."
+  },
+  "progressLeft": {
+    "message": "残り $1",
+    "description": "$1: remaining time, e.g. \"1:20\"."
+  },
+  "progressProcessing": {
+    "message": "処理中（結合、変換）…"
+  },
+  "progressPreparing": {
+    "message": "準備中…"
+  },
+  "progressQueued": {
+    "message": "MeTube のキューで待機中"
+  },
+  "progressScheduled": {
+    "message": "予約済み：プレミア公開またはライブ配信の開始待ち"
+  },
+  "progressPending": {
+    "message": "MeTube での開始操作待ち"
+  },
+  "progressStarting": {
+    "message": "開始中…"
+  },
+  "overlayDeleteTitle": {
+    "message": "MeTube から削除（Del）"
+  },
+  "overlayCloseTitle": {
+    "message": "閉じる（Esc）"
+  },
+  "overlayLookingUp": {
+    "message": "MeTube でこの動画を検索中…"
+  },
+  "overlayEndTitle": {
+    "message": "再生が終了しました"
+  },
+  "overlayWatchAgain": {
+    "message": "もう一度見る"
+  },
+  "overlayKeep": {
+    "message": "残して閉じる"
+  },
+  "overlayEndHint": {
+    "message": "Del で削除 · Esc で閉じる"
+  },
+  "confirmTitle": {
+    "message": "この動画を MeTube から削除しますか？"
+  },
+  "confirmText": {
+    "message": "ファイルがサーバーから削除され、動画は MeTube のリストからも消えます。この操作は元に戻せません。もう一度見るには、ダウンロードし直す必要があります。"
+  },
+  "errNotResponding": {
+    "message": "拡張機能が応答していません（$1）。ページを再読み込みしてください。"
+  },
+  "errNoAnswerReload": {
+    "message": "拡張機能から応答がありませんでした。ページを再読み込みしてください。"
+  },
+  "overlayPendingDetail": {
+    "message": "自動開始なしで追加されています。MeTube で［Start］を押してください。"
+  },
+  "overlayNoReason": {
+    "message": "理由は示されていません。"
+  },
+  "overlayDownloadFailed": {
+    "message": "MeTube でこの動画をダウンロードできませんでした。"
+  },
+  "overlayNotQueued": {
+    "message": "MeTube は動画を受け付けましたが、キューに表示されません。"
+  },
+  "overlayWaitingQueue": {
+    "message": "MeTube のキューに追加されるのを待っています…"
+  },
+  "overlaySending": {
+    "message": "まだ MeTube にないため、送信しています…"
+  },
+  "overlayMixedContent": {
+    "message": "YouTube のような HTTPS のページでは、ブラウザは http:// の動画を読み込みません。"
+  },
+  "overlayMixedContentDetail": {
+    "message": "プレーヤーを使うには、MeTube を HTTPS で公開してください（Traefik に証明書を設定するなど）。"
+  },
+  "overlayOpening": {
+    "message": "ファイルを開いています…"
+  },
+  "overlayDownloadAgain": {
+    "message": "再ダウンロード"
+  },
+  "overlayUnsupported": {
+    "message": "このファイルはブラウザで再生できません。形式またはコーデックがサポートされていません。"
+  },
+  "overlayNetworkError": {
+    "message": "動画の読み込みが止まりました（ネットワークエラー）。"
+  },
+  "overlayChooseMp4": {
+    "message": "動画の形式を MP4 にすると、この問題を避けられます。"
+  },
+  "fileSubtitles": {
+    "message": "字幕 $1",
+    "description": "$1: language codes, e.g. \"fr, en\"."
+  },
+  "overlayDeleting": {
+    "message": "MeTube から削除中…"
+  },
+  "overlayFileKept": {
+    "message": "MeTube のリストから削除しましたが、ファイルはサーバーに残っています。"
+  },
+  "overlayFileKeptDetail": {
+    "message": "MeTube がファイルを削除するのは、DELETE_FILE_ON_TRASHCAN=ask（または true）で実行している場合だけです。README をご覧ください。"
+  },
+  "overlayDeleted": {
+    "message": "MeTube から削除しました"
+  },
+  "overlayErased": {
+    "message": "サーバーからファイルを削除しました。"
+  },
+  "overlayErasedFreed": {
+    "message": "サーバーからファイルを削除しました · $1 を解放"
+  },
+  "overlayRemoved": {
+    "message": "MeTube のリストから削除しました。"
+  },
+  "overlayEndSize": {
+    "message": "サーバーの容量を $1 使っています。今すぐ削除しますか？"
+  },
+  "overlayEndAsk": {
+    "message": "今すぐ MeTube から削除しますか？"
+  },
+  "overlayNoVideoId": {
+    "message": "ページのアドレスに YouTube の動画 ID がありません。"
+  },
+  "overlayNoYouTubePlayer": {
+    "message": "このページに YouTube のプレーヤーが見つからないため、最初から再生します。"
+  },
+  "qualityMax": {
+    "message": "最高"
+  },
+  "titleVideo": {
+    "message": "動画 · $1"
+  },
+  "titleAudio": {
+    "message": "音声 · $1"
+  },
+  "titleSubtitles": {
+    "message": "字幕 · $1"
+  },
+  "menuMore": {
+    "message": "他の画質と形式"
+  },
+  "playHere": {
+    "message": "ここで再生"
+  },
+  "toolbarPopup": {
+    "message": "ポップアップを開く"
+  },
+  "errNoLanguages": {
+    "message": "字幕の言語が設定されていません。設定で追加してください。"
+  },
+  "quickDownload": {
+    "message": "MeTube にダウンロード · $1"
+  },
+  "quickPlay": {
+    "message": "MeTube に保存済み：ここで再生"
+  },
+  "quickMore": {
+    "message": "他の形式でダウンロード"
+  },
+  "optFormats": {
+    "message": "ダウンロード形式（共通）"
+  },
+  "optVideoQuality": {
+    "message": "動画の画質"
+  },
+  "optVideoFormat": {
+    "message": "動画の形式"
+  },
+  "optFolderNone": {
+    "message": "なし"
+  },
+  "optPlaces": {
+    "message": "拡張機能が動作する場所"
+  },
+  "tabThumbs": {
+    "message": "サムネイル"
+  },
+  "tabPlayer": {
+    "message": "プレーヤー"
+  },
+  "tabMenu": {
+    "message": "右クリック"
+  },
+  "tabIcon": {
+    "message": "アイコン"
+  },
+  "tabTitle": {
+    "message": "ブラウザタブ"
+  },
+  "tabServer": {
+    "message": "接続先"
+  },
+  "optThumbs": {
+    "message": "サムネイルにボタンを表示"
+  },
+  "optThumbsHint": {
+    "message": "ホーム、検索、チャンネル、関連動画"
+  },
+  "optCorner": {
+    "message": "位置"
+  },
+  "optCornerHint": {
+    "message": "プレビューの角をクリックしても選べます"
+  },
+  "cornerTl": {
+    "message": "左上"
+  },
+  "cornerTr": {
+    "message": "右上"
+  },
+  "cornerBl": {
+    "message": "左下"
+  },
+  "cornerBr": {
+    "message": "右下"
+  },
+  "optWhen": {
+    "message": "表示するタイミング"
+  },
+  "optWhenHint": {
+    "message": "ダウンロード中や MeTube に保存済みの動画には常に表示されます"
+  },
+  "whenHover": {
+    "message": "ホバー時"
+  },
+  "whenAlways": {
+    "message": "常に"
+  },
+  "optPlayerButton": {
+    "message": "ダウンロードボタン"
+  },
+  "playerBar": {
+    "message": "コントロールバー"
+  },
+  "playerUnder": {
+    "message": "動画の下"
+  },
+  "playerNone": {
+    "message": "なし"
+  },
+  "optMenuHint": {
+    "message": "ページ、リンク、選択したテキスト、動画の上で"
+  },
+  "optMenuEntries": {
+    "message": "表示する項目"
+  },
+  "optIconClick": {
+    "message": "アイコンをクリックしたとき"
+  },
+  "iconPopup": {
+    "message": "ポップアップを開く"
+  },
+  "iconDownload": {
+    "message": "すぐにダウンロード"
+  },
+  "iconPopupHint": {
+    "message": "ポップアップには、表示中の動画、MeTube で処理中の動画、ページ内の他の動画が表示されます。"
+  },
+  "iconDownloadHint": {
+    "message": "表示中のタブの動画を、ポップアップを開かずに、設定した形式で送信します。ポップアップはアイコンの右クリックから開けます。"
+  },
+  "optTabTitle": {
+    "message": "タブのタイトルに進行状況を表示"
+  },
+  "optTabTitleHint": {
+    "message": "別のタブを見ながらダウンロードの状況を確認できます。終わると元のタイトルに戻ります。"
+  },
+  "optProtection": {
+    "message": "認証"
+  },
+  "protectionNone": {
+    "message": "なし"
+  },
+  "optConnect": {
+    "message": "接続"
+  },
+  "optConnectHint": {
+    "message": "このアドレスにアクセスする許可をブラウザが求めます。認証情報はこのブラウザに保存され、送信先はお使いのサーバーだけです。"
+  },
+  "optHttp": {
+    "message": "http:// では、プレーヤーが YouTube 上で動画を読み込めません。https:// が必要です。"
+  },
+  "optHttpCredentials": {
+    "message": "http:// では、認証情報が暗号化されずに送信されます。また、プレーヤーが YouTube 上で動画を読み込めません。https:// が必要です。"
+  },
+  "chipOk": {
+    "message": "接続済み · $1"
+  },
+  "chipOff": {
+    "message": "接続エラー · $1"
+  },
+  "chipDenied": {
+    "message": "アクセス未許可"
+  },
+  "chipNone": {
+    "message": "未接続"
+  },
+  "optAnswers": {
+    "message": "MeTube が応答しています。"
+  },
+  "optConnectedTo": {
+    "message": "$1 に接続済み"
+  },
+  "optNoAnswer": {
+    "message": "接続できません。"
+  },
+  "optDeniedTitle": {
+    "message": "ブラウザでアクセスが許可されていません。"
+  },
+  "optNotConnected": {
+    "message": "まだ接続していません。"
+  },
+  "optNotConnectedHint": {
+    "message": "MeTube のアドレスを入力し、［接続］をクリックしてください。"
+  },
+  "demoWatched": {
+    "message": "アイスランドを12日間歩いて横断してみた"
+  },
+  "demoWatchedBy": {
+    "message": "道のない旅 · 48万 回視聴"
+  },
+  "demoFirst": {
+    "message": "土星の環が消えつつある理由"
+  },
+  "demoFirstBy": {
+    "message": "夜空の時間 · 120万 回視聴"
+  },
+  "demoSecond": {
+    "message": "シンセ1台だけで1曲作る"
+  },
+  "demoSecondBy": {
+    "message": "つまみとケーブル · 9.6万 回視聴"
+  },
+  "demoThird": {
+    "message": "9分で作るパラパラチャーハン"
+  },
+  "demoThirdBy": {
+    "message": "小さな台所 · 31万 回視聴"
+  },
+  "demoFourth": {
+    "message": "木のボートを作る：最初から完成まで"
+  },
+  "demoFourthBy": {
+    "message": "海辺の造船所 · 74万 回視聴"
+  },
+  "captionThumbs": {
+    "message": "ボタンを試してみてください。ここから実際に送信されることはありません。"
+  },
+  "captionMenu": {
+    "message": "ブラウザに表示されるメニューです。リンクや選択したテキストの上では、そのリンクや、テキスト内のすべての YouTube リンクを送信します。"
+  },
+  "previewEnding": {
+    "message": "再生が終了しました。MeTube から削除しますか？"
+  },
+  "previewKeep": {
+    "message": "残す"
+  },
+  "previewLike": {
+    "message": "高評価"
+  },
+  "previewShare": {
+    "message": "共有"
+  },
+  "previewBack": {
+    "message": "戻る"
+  },
+  "previewReload": {
+    "message": "再読み込み"
+  },
+  "previewInspect": {
+    "message": "検証"
+  },
+  "previewMail": {
+    "message": "受信トレイ"
+  },
+  "previewDuring": {
+    "message": "ダウンロード中"
+  },
+  "previewAfter": {
+    "message": "MeTube に保存された後"
+  },
+  "popupDownload": {
+    "message": "ダウンロード · $1"
+  },
+  "popupQueue": {
+    "message": "進行中"
+  },
+  "popupQueueMore_one": {
+    "message": "他 $1 件"
+  },
+  "popupQueueMore_other": {
+    "message": "他 $1 件"
+  },
+  "popupInMeTube": {
+    "message": "✓ MeTube に保存済み"
+  },
+  "popupChoose": {
+    "message": "選択"
+  },
+  "popupHide": {
+    "message": "閉じる"
+  },
+  "popupOtherCount_one": {
+    "message": "このページの他の動画 $1 件"
+  },
+  "popupOtherCount_other": {
+    "message": "このページの他の動画 $1 件"
+  }
+}

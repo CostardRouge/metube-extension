@@ -4,7 +4,8 @@
 #   scripts/site-shots/shoot.sh [work folder]
 #
 # Run by hand after a change to what the extension shows, look at the result, commit the files. Needs Node with
-# Playwright and its Chromium (NODE_PATH may point to a global install), ffmpeg, openssl, and Python with Pillow.
+# Playwright and its Chromium (NODE_PATH may point to a global install), ffmpeg, openssl, Python with Pillow, and
+# a Chinese and a Japanese font (fonts-noto-cjk).
 # The browser runs the real extension; the YouTube page and the MeTube it talks to are stand-ins (servers.mjs).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
@@ -24,21 +25,29 @@ if [ ! -f spring.webm ]; then
   mv tmp.webm spring.webm
 fi
 
-port=9400
-pids=()
-for lang in en fr; do
-  node "$here/shoot.mjs" $lang $port & pids+=($!)
-  node "$here/film.mjs" $lang $((port + 10)) & pids+=($!)
-  port=$((port + 20))
-done
-for pid in "${pids[@]}"; do wait "$pid"; done
+# Every language of the site (docs/i18n.js), or the ones asked for: LANGS="ja zh-CN" scripts/site-shots/shoot.sh …
+langs=${LANGS:-en de es fr it pt-BR ja zh-CN}
 
-pids=()
-for lang in en fr; do python3 "$here/cut.py" $lang & pids+=($!); done
-for pid in "${pids[@]}"; do wait "$pid"; done
+# Two languages at a time, and the recordings on their own: a busy machine drops their frames.
+port=9400
+in_pairs() {
+  local pids=()
+  for lang in $langs; do
+    "$1" & pids+=($!)
+    port=$((port + 20))
+    if [ ${#pids[@]} -eq 2 ]; then for pid in "${pids[@]}"; do wait "$pid"; done; pids=(); fi
+  done
+  for pid in "${pids[@]}"; do wait "$pid"; done
+}
+still() { node "$here/shoot.mjs" "$lang" $port; }
+film() { node "$here/film.mjs" "$lang" $port; }
+cut() { python3 "$here/cut.py" "$lang"; }
+in_pairs still
+in_pairs film
+in_pairs cut
 
 webp() { ffmpeg -v error -y -i "out/$lang-$1.png" -vf "$2" -c:v libwebp -quality "${3:-82}" -compression_level 6 "$docs/shots/$lang/$1.webp"; }
-for lang in en fr; do
+for lang in $langs; do
   mkdir -p "$docs/shots/$lang"
   webp home scale=1800:-2 80
   webp watch crop=1800:1060:760:400

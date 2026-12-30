@@ -7,7 +7,10 @@
 // the page's CSS can't restyle it, and no HTML is parsed on YouTube.
 
 (() => {
-  const t = (key, ...substitutions) => chrome.i18n.getMessage(key, substitutions);
+  // The settings' language when they choose one (lib/i18n.js pageMessages); the browser's otherwise.
+  let messages = null;
+  const t = (key, ...substitutions) =>
+    messages?.[key]?.replace(/\$(\d)/g, (_, n) => substitutions[n - 1] ?? '') ?? chrome.i18n.getMessage(key, substitutions);
 
   const CSS = `
 :host { all: initial; }
@@ -291,5 +294,13 @@ svg { display: block; flex: none; width: 19px; height: 19px; }
     return [left, top];
   }
 
-  globalThis.MeTubeQuickButton = { create, corner, formatPercent };
+  globalThis.MeTubeQuickButton = {
+    create,
+    corner,
+    formatPercent,
+    t,
+    useMessages(next) {
+      messages = next ?? null;
+    },
+  };
 })();

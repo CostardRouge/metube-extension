@@ -426,7 +426,6 @@ function wireEvents() {
 }
 
 async function init() {
-  localizePage();
   wireEvents();
   // In a window of its own (sw/icon.js), the tab is named in the address.
   const tabId = Number(new URLSearchParams(location.search).get('tab'));
@@ -436,6 +435,7 @@ async function init() {
       ? chrome.tabs.get(tabId).catch(() => null)
       : chrome.tabs.query({ active: true, currentWindow: true }).then(([active]) => active),
   ]);
+  localizePage();
   state.settings = settings;
   state.tab = tab;
 

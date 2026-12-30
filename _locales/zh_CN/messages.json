@@ -1,0 +1,814 @@
+{
+  "extName": {
+    "message": "MeTube Sender"
+  },
+  "extDescription": {
+    "message": "把 YouTube 视频发送到你自托管的 MeTube，并在 YouTube 上用悬浮播放器观看 MeTube 下载的视频。"
+  },
+  "actionTitle": {
+    "message": "发送到 MeTube"
+  },
+  "commandToggleOverlay": {
+    "message": "用 MeTube 播放当前 YouTube 视频（悬浮播放器）"
+  },
+  "language": {
+    "message": "zh-CN",
+    "description": "Language of these messages (BCP 47): numbers, sizes and language names are formatted in it."
+  },
+  "video": {
+    "message": "视频"
+  },
+  "audio": {
+    "message": "音频"
+  },
+  "subtitles": {
+    "message": "字幕"
+  },
+  "retry": {
+    "message": "重试"
+  },
+  "tryAgain": {
+    "message": "重试"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "delete": {
+    "message": "删除"
+  },
+  "dismiss": {
+    "message": "关闭"
+  },
+  "openSettings": {
+    "message": "打开设置"
+  },
+  "withReason": {
+    "message": "$1：$2",
+    "description": "$1: what happened, $2: the error message."
+  },
+  "countFailed": {
+    "message": "$2 个中有 $1 个失败"
+  },
+  "youtubeVideo": {
+    "message": "YouTube 视频 $1",
+    "description": "$1: the video ID."
+  },
+  "playerName": {
+    "message": "MeTube 播放器"
+  },
+  "deleteFromMeTube": {
+    "message": "从 MeTube 删除"
+  },
+  "errNoAnswer": {
+    "message": "扩展程序后台没有响应。"
+  },
+  "formatAnyLong": {
+    "message": "任意格式"
+  },
+  "qualityBestLong": {
+    "message": "最高画质"
+  },
+  "quality4k": {
+    "message": "$1p (4K)"
+  },
+  "kbps": {
+    "message": "$1 kbps"
+  },
+  "audioBest": {
+    "message": "最高音质"
+  },
+  "audioLossless": {
+    "message": "无损"
+  },
+  "audioUncompressed": {
+    "message": "未压缩"
+  },
+  "errUrlMissing": {
+    "message": "请输入你的 MeTube 的 URL。"
+  },
+  "errUrlInvalid": {
+    "message": "“$1”不是有效的 URL。"
+  },
+  "errUrlScheme": {
+    "message": "MeTube 的 URL 必须以 http:// 或 https:// 开头。"
+  },
+  "errUrlCredentials": {
+    "message": "请把凭据填在用户名和密码栏中，不要写在 URL 里。"
+  },
+  "menuRoot": {
+    "message": "MeTube"
+  },
+  "menuSelectionHeader": {
+    "message": "对选中内容里的每个 YouTube 链接"
+  },
+  "menuSettings": {
+    "message": "MeTube 设置…"
+  },
+  "menuOpen": {
+    "message": "打开 MeTube"
+  },
+  "openRepo": {
+    "message": "GitHub 上的 MeTube Sender"
+  },
+  "optLanguage": {
+    "message": "语言"
+  },
+  "optLanguageAuto": {
+    "message": "自动（$1）",
+    "description": "$1: the browser’s language, in its own name."
+  },
+  "optionsTitle": {
+    "message": "MeTube Sender – 设置"
+  },
+  "optBaseUrl": {
+    "message": "MeTube 地址"
+  },
+  "optUsername": {
+    "message": "用户名"
+  },
+  "optPassword": {
+    "message": "密码"
+  },
+  "optAccessClientId": {
+    "message": "客户端 ID"
+  },
+  "optAccessClientSecret": {
+    "message": "客户端密钥"
+  },
+  "optAccessHint": {
+    "message": "你的 Access 账号中的<em>服务令牌</em> (service token)，需由 MeTube 应用的 <em>Service Auth</em> 策略放行。"
+  },
+  "optFolder": {
+    "message": "文件夹"
+  },
+  "optFolderHint": {
+    "message": "MeTube 下载目录中的子文件夹，用于所有下载。服务器需要启用 CUSTOM_DIRS（如果文件夹尚不存在，还需要 CREATE_CUSTOM_DIRS）。"
+  },
+  "optMenu": {
+    "message": "在右键菜单中显示 MeTube"
+  },
+  "optSubtitleLangsHint": {
+    "message": "语言代码，用逗号分隔：fr, en, pt-BR。播放器也会显示这些字幕。"
+  },
+  "optShortcut": {
+    "message": "用 MeTube 播放"
+  },
+  "optChangeShortcut": {
+    "message": "更改"
+  },
+  "optShortcutNotSet": {
+    "message": "未设置"
+  },
+  "optShortcutHint": {
+    "message": "此快捷键用于打开或关闭播放器"
+  },
+  "optEndScreen": {
+    "message": "播完后询问是否删除"
+  },
+  "optEndScreenHint": {
+    "message": "在视频看完后询问。只有当 MeTube 以 <code>DELETE_FILE_ON_TRASHCAN=ask</code> 运行时，文件才会从服务器上删除。"
+  },
+  "optVersion": {
+    "message": "版本 $1"
+  },
+  "optReleases": {
+    "message": "GitHub 上的所有版本"
+  },
+  "optBadLangs": {
+    "message": "不是有效的语言代码：$1。请使用 fr、en 或 pt-BR 这样的代码。"
+  },
+  "optDenied": {
+    "message": "访问 $1 的请求被拒绝，扩展程序无法连接 MeTube。请再次点击“连接”，然后选择“允许”。"
+  },
+  "optConnecting": {
+    "message": "正在连接 $1…"
+  },
+  "optSaved": {
+    "message": "已保存。"
+  },
+  "optSaveFailed": {
+    "message": "无法保存：$1"
+  },
+  "optNotGranted": {
+    "message": "扩展程序尚无权访问 $1：请点击“连接”进行授权。"
+  },
+  "popupSettings": {
+    "message": "设置"
+  },
+  "popupNotConfigured": {
+    "message": "尚未配置 MeTube。"
+  },
+  "popupPlay": {
+    "message": "播放"
+  },
+  "popupPlayTitle": {
+    "message": "用 MeTube 播放此视频，播放器会覆盖在页面上"
+  },
+  "popupScanning": {
+    "message": "正在扫描页面…"
+  },
+  "popupAll": {
+    "message": "全选"
+  },
+  "popupNone": {
+    "message": "全不选"
+  },
+  "popupAudioOnly": {
+    "message": "仅音频 ($1)"
+  },
+  "popupSendSelected": {
+    "message": "发送所选"
+  },
+  "popupSendCount_one": {
+    "message": "发送所选 $1 项"
+  },
+  "popupSendCount_other": {
+    "message": "发送所选 $1 项"
+  },
+  "popupLinkCount_one": {
+    "message": "$1 个 YouTube 链接"
+  },
+  "popupLinkCount_other": {
+    "message": "$1 个 YouTube 链接"
+  },
+  "popupSelectedCount_one": {
+    "message": "已选 $1 项"
+  },
+  "popupSelectedCount_other": {
+    "message": "已选 $1 项"
+  },
+  "popupUntitled": {
+    "message": "无标题"
+  },
+  "popupCantSend": {
+    "message": "此页面无法发送到 MeTube"
+  },
+  "tagPlaylist": {
+    "message": "播放列表"
+  },
+  "tagPlaylistTitle": {
+    "message": "整个播放列表"
+  },
+  "tagShort": {
+    "message": "Shorts"
+  },
+  "tagShortTitle": {
+    "message": "YouTube Shorts 短视频"
+  },
+  "tagInPlaylist": {
+    "message": "在播放列表中"
+  },
+  "tagInPlaylistTitle": {
+    "message": "同时带有播放列表 ID 的视频链接"
+  },
+  "popupCantScan": {
+    "message": "无法扫描此页面。"
+  },
+  "popupNoYouTubeLinks": {
+    "message": "此页面上没有其他 YouTube 视频"
+  },
+  "popupScanFailed": {
+    "message": "无法扫描此页面：$1"
+  },
+  "popupSending": {
+    "message": "正在发送…"
+  },
+  "popupSent": {
+    "message": "已发送"
+  },
+  "popupSentCount_one": {
+    "message": "已将 $1 个链接发送到 MeTube。"
+  },
+  "popupSentCount_other": {
+    "message": "已将 $1 个链接发送到 MeTube。"
+  },
+  "popupNotSent": {
+    "message": "发送失败"
+  },
+  "popupLastFailed": {
+    "message": "上次发送失败"
+  },
+  "popupLastCountFailed": {
+    "message": "上次发送：$2 个中有 $1 个失败"
+  },
+  "errNoLinksInSelection": {
+    "message": "选中内容里没有 YouTube 链接。"
+  },
+  "errNotDownloadable": {
+    "message": "这不是 MeTube 可以下载的 http(s) URL。"
+  },
+  "errNothingToSend": {
+    "message": "没有可发送的内容。"
+  },
+  "errNoAccess": {
+    "message": "扩展程序无权访问 $1。"
+  },
+  "errNoAccessSave": {
+    "message": "扩展程序无权访问 $1。请打开扩展程序的设置，点击“连接”进行授权。"
+  },
+  "errNotConfigured": {
+    "message": "尚未配置 MeTube：请在扩展程序的设置中填写它的地址。"
+  },
+  "notifySent": {
+    "message": "已发送到 MeTube"
+  },
+  "notifyQueued_one": {
+    "message": "$1 个下载已加入队列。"
+  },
+  "notifyQueued_other": {
+    "message": "$1 个下载已加入队列。"
+  },
+  "notifyFailed": {
+    "message": "MeTube：$2 个中有 $1 个失败"
+  },
+  "notifyNotSent": {
+    "message": "MeTube：发送失败"
+  },
+  "errOpenVideo": {
+    "message": "请先打开一个 YouTube 视频 (youtube.com/watch?v=…)，再用 MeTube 播放。"
+  },
+  "errInvalidVideoId": {
+    "message": "视频 ID 无效。"
+  },
+  "errOutsideMeTube": {
+    "message": "已拒绝获取 MeTube 以外的 URL。"
+  },
+  "errNotFinished": {
+    "message": "此视频已不在 MeTube 的已完成下载中。"
+  },
+  "errTimeout": {
+    "message": "$1 在 $2 秒内没有响应。"
+  },
+  "errNetwork": {
+    "message": "无法连接到 $1 ($2)。请检查 URL，并确认 MeTube 正在运行。"
+  },
+  "errAuth": {
+    "message": "身份验证失败 (401)：请检查用户名和密码。"
+  },
+  "errRedirected": {
+    "message": "$1 重定向了请求，通常是转到了扩展程序无法填写的登录页面（Cloudflare Access、Authelia 等）。如果 MeTube 受 Cloudflare Access 保护，请在设置中填写服务令牌；否则请检查 URL (https://)。"
+  },
+  "errForbidden": {
+    "message": "$1 拒绝访问 (403)。"
+  },
+  "errNotFound": {
+    "message": "未找到 (404)：$1。请检查基础 URL，包括路径前缀。"
+  },
+  "errBadRequest": {
+    "message": "MeTube 拒绝了请求 (400)：$1"
+  },
+  "errHttp": {
+    "message": "$1 返回了 HTTP $2。",
+    "description": "$1: host, $2: status code and text."
+  },
+  "errNotJson": {
+    "message": "$1 返回的不是 JSON。请检查基础 URL 是否正确，以及是否被登录页面拦住了。"
+  },
+  "errFileMissing": {
+    "message": "MeTube 显示此视频已下载，但文件已不在服务器上 (404)。"
+  },
+  "errMeTube": {
+    "message": "MeTube 报告了一个错误。"
+  },
+  "errUnexpectedAdd": {
+    "message": "MeTube 的 /add 返回了意外的响应。"
+  },
+  "errDeleteFailed": {
+    "message": "MeTube 无法删除这个下载。"
+  },
+  "sizeUnits": {
+    "message": "B KB MB GB TB",
+    "description": "Byte units, space-separated, in steps of 1000."
+  },
+  "speedUnits": {
+    "message": "B/s KB/s MB/s GB/s",
+    "description": "Speed units, space-separated."
+  },
+  "numberWithUnit": {
+    "message": "$1 $2",
+    "description": "$1: number, $2: unit."
+  },
+  "progressDownloading": {
+    "message": "正在下载"
+  },
+  "progressDownloadingPercent": {
+    "message": "正在下载 $1",
+    "description": "$1: a percentage, e.g. \"42%\"."
+  },
+  "progressLeft": {
+    "message": "剩余 $1",
+    "description": "$1: remaining time, e.g. \"1:20\"."
+  },
+  "progressProcessing": {
+    "message": "正在处理（合并、转换）…"
+  },
+  "progressPreparing": {
+    "message": "正在准备…"
+  },
+  "progressQueued": {
+    "message": "正在 MeTube 中排队"
+  },
+  "progressScheduled": {
+    "message": "已排期：等待首映或直播开始"
+  },
+  "progressPending": {
+    "message": "等待在 MeTube 中手动开始"
+  },
+  "progressStarting": {
+    "message": "正在开始…"
+  },
+  "overlayDeleteTitle": {
+    "message": "从 MeTube 删除 (Del)"
+  },
+  "overlayCloseTitle": {
+    "message": "关闭 (Esc)"
+  },
+  "overlayLookingUp": {
+    "message": "正在 MeTube 中查找此视频…"
+  },
+  "overlayEndTitle": {
+    "message": "视频已播完"
+  },
+  "overlayWatchAgain": {
+    "message": "重新观看"
+  },
+  "overlayKeep": {
+    "message": "保留并关闭"
+  },
+  "overlayEndHint": {
+    "message": "按 Del 删除 · 按 Esc 关闭"
+  },
+  "confirmTitle": {
+    "message": "要从 MeTube 删除此视频吗？"
+  },
+  "confirmText": {
+    "message": "文件会从服务器上删除，视频也会从 MeTube 的列表中移除。此操作无法撤消：想再看就得重新下载。"
+  },
+  "errNotResponding": {
+    "message": "扩展程序没有响应 ($1)。请重新加载页面。"
+  },
+  "errNoAnswerReload": {
+    "message": "扩展程序没有响应。请重新加载页面。"
+  },
+  "overlayPendingDetail": {
+    "message": "添加此视频时未启用自动开始：请在 MeTube 中点击“Start”。"
+  },
+  "overlayNoReason": {
+    "message": "未说明原因。"
+  },
+  "overlayDownloadFailed": {
+    "message": "MeTube 无法下载此视频。"
+  },
+  "overlayNotQueued": {
+    "message": "MeTube 接受了此视频，但队列中没有它。"
+  },
+  "overlayWaitingQueue": {
+    "message": "正在等待 MeTube 将视频加入队列…"
+  },
+  "overlaySending": {
+    "message": "MeTube 中还没有此视频，正在发送…"
+  },
+  "overlayMixedContent": {
+    "message": "在 YouTube 这样的 HTTPS 页面中，浏览器不会加载 http:// 视频。"
+  },
+  "overlayMixedContentDetail": {
+    "message": "要使用播放器，请通过 HTTPS 提供 MeTube（例如在 Traefik 上配置证书）。"
+  },
+  "overlayOpening": {
+    "message": "正在打开文件…"
+  },
+  "overlayDownloadAgain": {
+    "message": "重新下载"
+  },
+  "overlayUnsupported": {
+    "message": "浏览器无法播放此文件：不支持它的格式或编解码器。"
+  },
+  "overlayNetworkError": {
+    "message": "视频加载中断（网络错误）。"
+  },
+  "overlayChooseMp4": {
+    "message": "将默认视频格式设为 MP4 可以避免这个问题。"
+  },
+  "fileSubtitles": {
+    "message": "字幕 $1",
+    "description": "$1: language codes, e.g. \"fr, en\"."
+  },
+  "overlayDeleting": {
+    "message": "正在从 MeTube 删除…"
+  },
+  "overlayFileKept": {
+    "message": "已从 MeTube 的列表中移除，但服务器保留了文件。"
+  },
+  "overlayFileKeptDetail": {
+    "message": "只有以 DELETE_FILE_ON_TRASHCAN=ask（或 true）运行时，MeTube 才会删除文件：请参阅 README。"
+  },
+  "overlayDeleted": {
+    "message": "已从 MeTube 删除"
+  },
+  "overlayErased": {
+    "message": "文件已从服务器上删除。"
+  },
+  "overlayErasedFreed": {
+    "message": "文件已从服务器上删除 · 释放了 $1。"
+  },
+  "overlayRemoved": {
+    "message": "已从 MeTube 的列表中移除。"
+  },
+  "overlayEndSize": {
+    "message": "此视频在服务器上占用 $1。现在删除吗？"
+  },
+  "overlayEndAsk": {
+    "message": "现在从 MeTube 删除吗？"
+  },
+  "overlayNoVideoId": {
+    "message": "页面地址中没有 YouTube 视频 ID。"
+  },
+  "overlayNoYouTubePlayer": {
+    "message": "在此页面上找不到 YouTube 的播放器：将从头开始播放。"
+  },
+  "qualityMax": {
+    "message": "最高"
+  },
+  "titleVideo": {
+    "message": "视频 · $1"
+  },
+  "titleAudio": {
+    "message": "音频 · $1"
+  },
+  "titleSubtitles": {
+    "message": "字幕 · $1"
+  },
+  "menuMore": {
+    "message": "其他格式"
+  },
+  "playHere": {
+    "message": "在此播放"
+  },
+  "toolbarPopup": {
+    "message": "打开弹出窗口"
+  },
+  "errNoLanguages": {
+    "message": "尚未设置字幕语言：请在设置中添加。"
+  },
+  "quickDownload": {
+    "message": "下载到 MeTube · $1"
+  },
+  "quickPlay": {
+    "message": "已在 MeTube 中：在此播放"
+  },
+  "quickMore": {
+    "message": "其他下载选项"
+  },
+  "optFormats": {
+    "message": "常用格式，各处通用"
+  },
+  "optVideoQuality": {
+    "message": "视频画质"
+  },
+  "optVideoFormat": {
+    "message": "视频格式"
+  },
+  "optFolderNone": {
+    "message": "无"
+  },
+  "optPlaces": {
+    "message": "扩展程序生效的位置"
+  },
+  "tabThumbs": {
+    "message": "缩略图"
+  },
+  "tabPlayer": {
+    "message": "播放器"
+  },
+  "tabMenu": {
+    "message": "右键菜单"
+  },
+  "tabIcon": {
+    "message": "图标"
+  },
+  "tabTitle": {
+    "message": "标签页"
+  },
+  "tabServer": {
+    "message": "连接"
+  },
+  "optThumbs": {
+    "message": "缩略图上的按钮"
+  },
+  "optThumbsHint": {
+    "message": "首页、搜索、频道、推荐视频"
+  },
+  "optCorner": {
+    "message": "位置"
+  },
+  "optCornerHint": {
+    "message": "也可以在预览中点击一个角"
+  },
+  "cornerTl": {
+    "message": "左上角"
+  },
+  "cornerTr": {
+    "message": "右上角"
+  },
+  "cornerBl": {
+    "message": "左下角"
+  },
+  "cornerBr": {
+    "message": "右下角"
+  },
+  "optWhen": {
+    "message": "显示时机"
+  },
+  "optWhenHint": {
+    "message": "正在下载或已在 MeTube 中的视频始终显示按钮"
+  },
+  "whenHover": {
+    "message": "悬停时"
+  },
+  "whenAlways": {
+    "message": "始终"
+  },
+  "optPlayerButton": {
+    "message": "下载按钮"
+  },
+  "playerBar": {
+    "message": "在控制栏中"
+  },
+  "playerUnder": {
+    "message": "在视频下方"
+  },
+  "playerNone": {
+    "message": "不显示"
+  },
+  "optMenuHint": {
+    "message": "在页面、链接、选中的文字或视频上"
+  },
+  "optMenuEntries": {
+    "message": "菜单内容"
+  },
+  "optIconClick": {
+    "message": "点击图标时"
+  },
+  "iconPopup": {
+    "message": "打开弹出窗口"
+  },
+  "iconDownload": {
+    "message": "立即下载"
+  },
+  "iconPopupHint": {
+    "message": "弹出窗口会显示当前视频、MeTube 正在处理的任务，以及页面上的其他视频。"
+  },
+  "iconDownloadHint": {
+    "message": "当前标签页的视频会按常用格式直接下载，不弹出窗口。右键点击图标仍可打开弹出窗口。"
+  },
+  "optTabTitle": {
+    "message": "在标签页标题中显示进度"
+  },
+  "optTabTitleHint": {
+    "message": "在其他标签页中也能看到下载进度。下载结束后会恢复原标题。"
+  },
+  "optProtection": {
+    "message": "访问保护"
+  },
+  "protectionNone": {
+    "message": "无"
+  },
+  "optConnect": {
+    "message": "连接"
+  },
+  "optConnectHint": {
+    "message": "浏览器会询问是否允许访问此地址。凭据只保存在此浏览器中，也只会发送到你的服务器。"
+  },
+  "optHttp": {
+    "message": "使用 http:// 时，播放器无法在 YouTube 上加载视频：必须使用 https://。"
+  },
+  "optHttpCredentials": {
+    "message": "使用 http:// 时，凭据会以明文传输，播放器也无法在 YouTube 上加载视频：必须使用 https://。"
+  },
+  "chipOk": {
+    "message": "已连接 · $1"
+  },
+  "chipOff": {
+    "message": "无法连接 · $1"
+  },
+  "chipDenied": {
+    "message": "未获授权"
+  },
+  "chipNone": {
+    "message": "未连接"
+  },
+  "optAnswers": {
+    "message": "MeTube 响应正常。"
+  },
+  "optConnectedTo": {
+    "message": "已连接到 $1"
+  },
+  "optNoAnswer": {
+    "message": "连接失败。"
+  },
+  "optDeniedTitle": {
+    "message": "浏览器尚未授权。"
+  },
+  "optNotConnected": {
+    "message": "尚未连接。"
+  },
+  "optNotConnectedHint": {
+    "message": "请输入你的 MeTube 地址，然后点击“连接”。"
+  },
+  "demoWatched": {
+    "message": "12 天徒步穿越冰岛"
+  },
+  "demoWatchedBy": {
+    "message": "远离公路 · 48 万次观看"
+  },
+  "demoFirst": {
+    "message": "土星为什么正在失去光环"
+  },
+  "demoFirstBy": {
+    "message": "仰望夜空 · 120 万次观看"
+  },
+  "demoSecond": {
+    "message": "只用一台合成器做完一首曲子"
+  },
+  "demoSecondBy": {
+    "message": "旋钮与线材 · 9.6 万次观看"
+  },
+  "demoThird": {
+    "message": "九分钟搞定一盘炒饭"
+  },
+  "demoThirdBy": {
+    "message": "小小厨房 · 31 万次观看"
+  },
+  "demoFourth": {
+    "message": "从头到尾造一艘木船"
+  },
+  "demoFourthBy": {
+    "message": "老船坞 · 74 万次观看"
+  },
+  "captionThumbs": {
+    "message": "点点这些按钮试试：这里不会真的发送任何内容。"
+  },
+  "captionMenu": {
+    "message": "这就是浏览器中显示的菜单。用在链接或选中的文字上时，它会发送该链接，或文字中的所有 YouTube 链接。"
+  },
+  "previewEnding": {
+    "message": "视频已播完。要从 MeTube 删除吗？"
+  },
+  "previewKeep": {
+    "message": "保留"
+  },
+  "previewLike": {
+    "message": "我喜欢"
+  },
+  "previewShare": {
+    "message": "分享"
+  },
+  "previewBack": {
+    "message": "返回"
+  },
+  "previewReload": {
+    "message": "重新加载"
+  },
+  "previewInspect": {
+    "message": "检查"
+  },
+  "previewMail": {
+    "message": "收件箱"
+  },
+  "previewDuring": {
+    "message": "下载过程中"
+  },
+  "previewAfter": {
+    "message": "下载到 MeTube 之后"
+  },
+  "popupDownload": {
+    "message": "下载 · $1"
+  },
+  "popupQueue": {
+    "message": "进行中"
+  },
+  "popupQueueMore_one": {
+    "message": "还有 $1 个"
+  },
+  "popupQueueMore_other": {
+    "message": "还有 $1 个"
+  },
+  "popupInMeTube": {
+    "message": "✓ 已在 MeTube 中"
+  },
+  "popupChoose": {
+    "message": "选择"
+  },
+  "popupHide": {
+    "message": "收起"
+  },
+  "popupOtherCount_one": {
+    "message": "此页面上的另外 $1 个视频"
+  },
+  "popupOtherCount_other": {
+    "message": "此页面上的另外 $1 个视频"
+  }
+}

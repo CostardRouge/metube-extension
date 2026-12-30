@@ -113,6 +113,13 @@
   "openRepo": {
     "message": "MeTube Sender sur GitHub"
   },
+  "optLanguage": {
+    "message": "Langue"
+  },
+  "optLanguageAuto": {
+    "message": "Automatique ($1)",
+    "description": "$1: the browser’s language, in its own name."
+  },
   "optionsTitle": {
     "message": "MeTube Sender – Réglages"
   },

@@ -97,7 +97,7 @@ test('a YouTube page is told nothing about the server', () => {
   };
   const config = pageConfig(normalizeSettings(secrets));
   assert.doesNotMatch(JSON.stringify(config), /secret|example\.com/);
-  assert.deepEqual(Object.keys(config).sort(), ['choices', 'playerButton', 'short', 'tabTitle', 'thumbs']);
+  assert.deepEqual(Object.keys(config).sort(), ['choices', 'messages', 'playerButton', 'short', 'tabTitle', 'thumbs']);
   assert.deepEqual(
     config.choices.map((choice) => choice.kind),
     ['video', 'audio', 'subtitles'],

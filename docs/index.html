@@ -41,9 +41,10 @@
         <a href="#troubleshooting" data-i18n="navTroubleshooting">Help</a>
       </nav>
       <div class="top-actions">
-        <button class="lang" id="lang" type="button" aria-label="Switch language" data-i18n-aria-label="langSwitch">
-          <span data-lang="en">EN</span><i></i><span data-lang="fr">FR</span>
-        </button>
+        <label class="lang">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" /></svg>
+          <select id="lang" aria-label="Language" data-i18n-aria-label="langSwitch"></select>
+        </label>
         <a class="gh" href="https://github.com/CostardRouge/metube-extension" aria-label="GitHub repository">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
         </a>
@@ -385,7 +386,7 @@ lib/                     <span data-i18n="treeLib">settings, formats, i18n, menu
 content/                 <span data-i18n="treeContent">on YouTube: the download button, the tab's title, and the overlay iframe</span>
 overlay/                 <span data-i18n="treeOverlay">the player page shown in that iframe</span>
 popup/  options/  ui/    <span data-i18n="treeUi">toolbar popup, settings page, shared look</span>
-_locales/                <span data-i18n="treeLocales">English (default) and French messages</span>
+_locales/                <span data-i18n="treeLocales">the messages, one folder per language (English by default)</span>
 vendor/                  <span data-i18n="treeVendor">Media Chrome (MIT) and the Archivo font (OFL), unmodified</span>
 tests/                   <span data-i18n="treeTests">URL handling, history matching, menus, messages, the manifest, this site</span>
 docs/                    <span data-i18n="treeDocs">this website (GitHub Pages)</span></code></pre>

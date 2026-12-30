@@ -18,7 +18,7 @@
   // Left by a copy of the extension that was since updated or reloaded.
   for (const old of document.querySelectorAll('metube-quick, metube-quick-layer')) old.remove();
 
-  const { create, corner, formatPercent } = globalThis.MeTubeQuickButton;
+  const { create, corner, formatPercent, t, useMessages } = globalThis.MeTubeQuickButton;
   const { videoIdOf, watchedId, isThumbnail, phaseOf, titleProgress, withoutMark } = globalThis.MeTubePageModel;
 
   const LINKS = 'a[href*="/watch?v="], a[href*="/shorts/"]';
@@ -130,7 +130,7 @@
         done = Date.now();
       } else if (at && next?.state === 'error') {
         started.delete(id);
-        setLocal(id, { phase: 'error', error: next.error || chrome.i18n.getMessage('overlayDownloadFailed') }, 9000);
+        setLocal(id, { phase: 'error', error: next.error || t('overlayDownloadFailed') }, 9000);
       } else if (at && !next) {
         if (Date.now() - at < LOST_MS) continue;
         started.delete(id);
@@ -381,6 +381,7 @@
   function onMessage(message) {
     if (message?.type === 'metube:config') {
       config = message.config;
+      useMessages(config.messages);
       for (const thumb of thumbs.values()) thumb.button?.remove();
       thumbs.clear();
       player?.remove();
@@ -425,6 +426,7 @@
     const res = await ask('page:config');
     if (!res?.ok || stopped) return;
     config = res.config;
+    useMessages(config.messages);
     layer = document.createElement('metube-quick-layer');
     // Over the page's content, under YouTube's header (2020) and its menus.
     layer.style.cssText =

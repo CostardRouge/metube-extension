@@ -3,6 +3,7 @@
 // rule for its media requests. All MeTube requests go through here.
 
 import { syncAuthRule } from './sw/auth-rule.js';
+import { loadSettings } from './lib/config.js';
 import { onNotificationClicked } from './sw/feedback.js';
 import { onIconClicked, syncIcon } from './sw/icon.js';
 import { createMenus, onMenuClicked } from './sw/menus.js';
@@ -39,9 +40,15 @@ chrome.storage.onChanged.addListener((changes, area) => {
   pushConfig().catch(logError);
 });
 
-chrome.contextMenus.onClicked.addListener(onMenuClicked);
-chrome.action.onClicked.addListener((tab) => onIconClicked(tab).catch(logError));
-chrome.commands.onCommand.addListener(onCommand);
+/** Reading the settings also sets the language of whatever is said next. */
+const inLanguage = (handle) => (...args) => {
+  loadSettings()
+    .then(() => handle(...args))
+    .catch(logError);
+};
+chrome.contextMenus.onClicked.addListener(inLanguage(onMenuClicked));
+chrome.action.onClicked.addListener(inLanguage(onIconClicked));
+chrome.commands.onCommand.addListener(inLanguage(onCommand));
 chrome.notifications?.onClicked?.addListener(onNotificationClicked);
 
 const HANDLERS = { ...SEND_HANDLERS, ...OVERLAY_HANDLERS, ...POPUP_HANDLERS };
@@ -53,8 +60,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   const own = sender.url?.startsWith(chrome.runtime.getURL(''));
   const handlers = own ? HANDLERS : isYouTubePage(sender) ? PAGE_HANDLERS : {};
   if (!Object.hasOwn(handlers, message?.type)) return false;
-  handlers[message.type](message, sender).then(sendResponse, (err) =>
-    sendResponse({ ok: false, error: err?.message ?? String(err), code: err?.code }),
-  );
+  loadSettings()
+    .then(() => handlers[message.type](message, sender))
+    .then(sendResponse, (err) => sendResponse({ ok: false, error: err?.message ?? String(err), code: err?.code }));
   return true;
 });

@@ -175,6 +175,11 @@ button {
   height: 20px;
 }
 
+/* Until its texts are in the reader's language (lib/i18n.js localizePage). */
+.untranslated {
+  visibility: hidden;
+}
+
 /* For screen readers only */
 .sr-only {
   position: absolute;

@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { DEFAULTS } from '../lib/config.js';
 import { AUDIO_CHOICES, KINDS, VIDEO_CHOICES, VIDEO_FORMATS, kindTitle } from '../lib/formats.js';
 import { describeProgress, formatSize } from '../lib/history.js';
-import { formatNumber, languageName, t, tn, useMessages } from '../lib/i18n.js';
+import { LANGUAGES, PAGE_MESSAGES, formatNumber, languageName, localeFolder, t, tn, useLanguage, useMessages } from '../lib/i18n.js';
 import { buildMenuItems } from '../lib/menu.js';
 
 const root = new URL('../', import.meta.url);
@@ -31,9 +31,27 @@ const plain = (text) => text.replace(/[\u00a0\u202f]/g, ' ');
 const placeholders = (message) => [...message.matchAll(/\$(\d)/g)].map((m) => m[1]).sort();
 const tags = (message) => [...message.matchAll(/<\/?([a-z]+)/g)].map((m) => m[0]).sort();
 
-test('English is the default locale, and French is there', () => {
+test('English is the default locale, and every language of the settings has its messages', () => {
   assert.equal(JSON.parse(read('manifest.json')).default_locale, 'en');
-  assert.deepEqual(Object.keys(locales).sort(), ['en', 'fr']);
+  assert.deepEqual(Object.keys(locales).sort(), Object.keys(LANGUAGES).map(localeFolder).sort());
+  for (const code of Object.keys(LANGUAGES)) assert.equal(locales[localeFolder(code)].language.message, code);
+});
+
+test('the player has labels in every language', () => {
+  const loader = read('overlay/media-chrome.js');
+  for (const code of Object.keys(LANGUAGES).filter((lang) => lang !== 'en')) {
+    const [, file] = loader.match(new RegExp(`^  '?${code}'?: '(.+)',$`, 'm')) ?? [];
+    assert.ok(file, code);
+    const labels = (path) => [...read(path).matchAll(/^ {2}(?:"([^"]+)"|'([^']+)'|(\w+)):/gm)].map((m) => m[1] ?? m[2] ?? m[3]);
+    assert.deepEqual(labels(`overlay/${file}`), labels('vendor/media-chrome/lang/fr.js'), code);
+  }
+});
+
+test('scripts on YouTube are given every message they use', () => {
+  const used = ['quick-button', 'youtube', 'overlay-host'].flatMap((name) =>
+    [...source[`content/${name}.js`].matchAll(/\bt\('([A-Za-z0-9_]+)'/g)].map((m) => m[1]),
+  );
+  assert.deepEqual([...new Set(used)].sort(), [...PAGE_MESSAGES].sort());
 });
 
 test('every locale has the same keys, placeholders and markup as English', () => {
@@ -113,6 +131,29 @@ test('French: messages, plurals, numbers, sizes and language names', () => {
     assert.equal(title('video:1080'), 'Vidéo · 1080p · MP4');
     assert.equal(title('subtitles:*'), 'Sous-titres · Français + Anglais');
   } finally {
+    useMessages(en);
+  }
+});
+
+test('the language of the settings replaces the browser’s, and "auto" gives it back', async () => {
+  const chromeBefore = globalThis.chrome;
+  const fetchBefore = globalThis.fetch;
+  globalThis.chrome = {
+    i18n: { getMessage: (key) => en[key]?.message ?? '' },
+    runtime: { getURL: (path) => path },
+  };
+  globalThis.fetch = async (path) => ({ json: async () => JSON.parse(read(path)) });
+  useMessages(null);
+  try {
+    await useLanguage('pt-BR');
+    assert.equal(t('menuOpen'), locales.pt.menuOpen.message);
+    await useLanguage('auto');
+    assert.equal(t('menuOpen'), en.menuOpen.message);
+    await useLanguage('constructor');
+    assert.equal(t('menuOpen'), en.menuOpen.message, 'an unknown language is the browser’s');
+  } finally {
+    globalThis.chrome = chromeBefore;
+    globalThis.fetch = fetchBefore;
     useMessages(en);
   }
 });

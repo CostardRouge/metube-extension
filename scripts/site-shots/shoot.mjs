@@ -1,5 +1,5 @@
-// The still captures, one language: node shoot.mjs <en|fr> <port>. Run through shoot.sh.
-import { launch, quick } from './launch.mjs';
+// The still captures, one language: node shoot.mjs <language> <port>. Run through shoot.sh.
+import { launch, playText, quick } from './launch.mjs';
 import { start, state, FILMS, finished, item } from './servers.mjs';
 const lang = process.argv[2], port = +process.argv[3], stop = start(lang, port), S = 'https://www.youtube.com/';
 const { c, sw, id, close } = await launch(lang, port, `s-${lang}`);
@@ -29,7 +29,7 @@ await o.locator('.item label').nth(0).click(); await o.locator('.item label').nt
 await o.screenshot({ path: out('popup'), fullPage: true });
 // player
 await p.bringToFront(); state.done.unshift(finished(spring)); await p.goto(S); await wait(p, 2800); q = await quick(p);
-k = await q((t) => /^(Lire|Play)$/.test(t)); k.sort((a, z) => a.x - z.x);
+k = await q((t) => t === playText(lang)); k.sort((a, z) => a.x - z.x);
 await p.mouse.click(k[0].x, k[0].y); await wait(p, 1800);
 const f = p.frames().find((x) => x.url().includes('overlay.html'));
 await f.evaluate(() => { const v = document.getElementById('video'); v.muted = true; v.currentTime = 233; }); await wait(p, 1500);

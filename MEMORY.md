@@ -29,11 +29,11 @@ The memory was opened on 2026-10-17, three weeks into the project, and seeded fr
 - One set of formats, and one settings tab per place where the extension acts, each with its preview; few options (owner, 2026-12-28).
 - Credentials never reach a page: the service worker makes the calls, and the player's media gets its header from a rule scoped to the extension.
 - Touch YouTube as little as possible, so its redesigns do not break the extension.
-- English and French everywhere, the extension and its website alike.
+- The same eight languages everywhere, the extension and its website alike.
 
 ## Decisions at a glance (details in the topic files)
 
-- No build step; Media Chrome 4.19.3 vendored as its unmodified ES modules (71 files), not its single-file build, because only the modules take a translation — `architecture.md`.
+- No build step; Media Chrome 4.19.3 vendored as its unmodified ES modules, not its single-file build, because only the modules take a translation — `architecture.md`.
 - Every MeTube request from the service worker, `credentials: 'omit'`; one `declarativeNetRequest` rule for the player's media; `declarativeNetRequestWithHostAccess`, so no install warning — `architecture.md`.
 - The MeTube host is an optional permission requested on Save, from inside the click — `architecture.md`.
 - 2026-11-20 — Behind Cloudflare Access (the owner's MeTube since 2026-11-18/19), the extension sends a service token (`CF-Access-Client-Id`/`-Secret`, settings fields) with every request and the player's media; redirects are not followed and read as "a sign-in page is in the way" — `architecture.md`, `cloudflare-access.md`.
@@ -46,6 +46,7 @@ The memory was opened on 2026-10-17, three weeks into the project, and seeded fr
 - 2026-12-29 — **The player follows `metube-tv`**: picture over the whole window, title and timeline on it, large round buttons, few words (his ask) — `architecture.md`.
 - 2026-12-28 — **The website shows the real extension, not a concept** (owner: three art directions, a price tag, a contact sheet, a test card, all refused as « trop conceptuel », « too much »; « montrer à quoi ça ressemble véritablement […] des vrais écrans »): sober page in the extension's colours and Archivo, captures and a recording made by `scripts/site-shots/shoot.sh`, no drawn imitation of the interface but the right-click menu — `release.md`.
 - 2026-12-29 — **Chrome only: Arc is no longer mentioned nor tested** (owner: Arc has been discontinued). The website, the README and the extension's comments dropped it; older changelog sections keep it as history — `CLAUDE.md`.
+- 2026-12-30 — **Eight languages (en, de, es, fr, it, pt-BR, ja, zh-CN), and a language menu in the settings** (his list, his « à fond sur la traduction »): automatic by default, from Chrome; the globe menu overrides it, the same one as on the website — `architecture.md`, `release.md`.
 - The website is plain files in `docs/`, deployed by `pages.yml`, which turns Pages on itself — `release.md`.
 - Workflows on Node 24 actions and `ubuntu-24.04`, named rather than `ubuntu-latest` (Ubuntu 26 from 2026-10-19) — `release.md`.
 - MIT license (owner, 2026-10-17), like `tamalou`: the repository is public, and without a license nobody could reuse the code. `LICENSE` ships in the release zip (`FILES` in `scripts/build.sh`), since MIT asks for the notice in every copy — `release.md`.
@@ -56,6 +57,7 @@ The memory was opened on 2026-10-17, three weeks into the project, and seeded fr
 ## Open items
 
 - 2026-12-28 — The quick button was checked on a fake YouTube only (the real one answered the automated browser with a bot check): the owner's first look on the real site tells whether `.ytp-right-controls` and `#top-level-buttons-computed` still hold — `testing.md`.
+- 2026-12-30 — No native speaker has read the six languages added that day; Japanese and Chinese first — `architecture.md`.
 - 2026-11-20 — The owner's Access service token `metube-sender` expires 2027-11-20: refresh it before, and paste the new secret into the settings — `cloudflare-access.md`.
 - 2026-10-17 — The owner runs `bin/registry-setup.sh metube-extension` in `second-brain` (from his machine, `gh` logged in) so `registry.yml`'s `send` job can report; until then it says so and stays green. Then he re-runs the `Registry` workflow on the merge commit that brought this scaffold, so its block ticks the fiche's box.
 - 2026-10-17 — The backfilled releases v1.0.0–v4.0.0 wait on `second-brain`'s "Backfill releases" workflow, run once by the owner with his token; the next push to `main` (or a "Run workflow" of Release) then attaches their zips. Whether to delete the older `v1`–`v4` Releases afterwards is his call.
