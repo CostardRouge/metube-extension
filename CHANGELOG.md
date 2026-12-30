@@ -11,6 +11,8 @@ one-number versions: the same commits and the same numbers Chrome showed (`4` is
 
 ## [Unreleased]
 
+## [5.3.0] - 2026-12-30 — Kestrel
+
 ### Added
 
 - Six more languages: German, Spanish, Italian, Brazilian Portuguese, Japanese and Simplified Chinese, beside English and
