@@ -110,6 +110,9 @@
   "menuOpen": {
     "message": "Ouvrir MeTube"
   },
+  "openRepo": {
+    "message": "MeTube Sender sur GitHub"
+  },
   "optionsTitle": {
     "message": "MeTube Sender – Réglages"
   },
@@ -163,6 +166,9 @@
   },
   "optVersion": {
     "message": "Version $1"
+  },
+  "optReleases": {
+    "message": "Toutes les versions sur GitHub"
   },
   "optBadLangs": {
     "message": "Code de langue non valide : $1. Utilisez des codes comme fr, en ou pt-BR."

@@ -87,6 +87,18 @@ h1 {
   background: #ff6b61;
 }
 
+.repo {
+  width: 44px;
+  height: 44px;
+  /* The mark, not its hit area, lines up with the page's edge. */
+  margin-right: -10px;
+}
+
+.repo svg {
+  width: 24px;
+  height: 24px;
+}
+
 /* The preferred formats: always there, above the places that use them */
 
 .formats {
@@ -313,6 +325,10 @@ kbd {
 .foot {
   padding-block: 0 28px;
   font-size: 14px;
+}
+
+.foot a {
+  color: inherit;
 }
 
 /* Previews: the places themselves, always dark like YouTube */
@@ -827,8 +843,13 @@ kbd {
     display: none;
   }
 
-  .chip {
+  /* The mark stays beside the name, the connection goes under them. */
+  .repo {
     margin-left: auto;
+  }
+
+  .chip {
+    order: 1;
   }
 
   .formats label:first-of-type {
