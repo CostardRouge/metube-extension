@@ -11,6 +11,8 @@ one-number versions: the same commits and the same numbers Chrome showed (`4` is
 
 ## [Unreleased]
 
+## [5.4.0] - 2026-12-30 — Lark
+
 ### Added
 
 - The settings say when a new version is out, and an **Update** button installs it: choose the extension's folder the
