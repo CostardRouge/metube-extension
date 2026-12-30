@@ -92,6 +92,8 @@ export default {
   updateTitle: 'Aktualisieren',
   updateText:
     'Entpacke die neue Version in <b>denselben</b> Ordner und ersetze die Dateien (oder hol dir den neuen Code per Pull), dann klicke auf das Neu-laden-Symbol auf der Karte der Erweiterung. Lädst du sie aus einem anderen Ordner, wird eine zweite Erweiterung installiert, ohne deine Einstellungen.',
+  updateCommand:
+    'Unter macOS oder Linux erledigt das dieser Befehl. Gib am Ende den Pfad deines Ordners an, dann lade die Erweiterung neu.',
 
   // Configure
   confTitle: 'Eine Adresse, und du bist verbunden.',

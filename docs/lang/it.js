@@ -92,6 +92,8 @@ export default {
   updateTitle: 'Aggiornamento',
   updateText:
     'Estrai la nuova versione nella <b>stessa</b> cartella, sostituendo i file (o aggiorna il repository con un pull), poi fai clic sull’icona di ricarica nel riquadro dell’estensione. Se la carichi da un’altra cartella, Chrome installa una seconda estensione, senza le tue impostazioni.',
+  updateCommand:
+    'Su macOS o Linux ci pensa questo comando. Metti alla fine il percorso della tua cartella, poi ricarica l’estensione.',
 
   // Configure
   confTitle: 'Basta un indirizzo per connettersi.',

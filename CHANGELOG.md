@@ -11,6 +11,11 @@ one-number versions: the same commits and the same numbers Chrome showed (`4` is
 
 ## [Unreleased]
 
+### Added
+
+- One command updates the extension's folder to the latest release, on macOS and Linux: it downloads it, checks it and
+  replaces the files. The README and the website give it.
+
 ## [5.3.0] - 2026-12-30 — Kestrel
 
 ### Added

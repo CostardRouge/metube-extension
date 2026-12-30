@@ -87,6 +87,8 @@ export default {
   updateTitle: 'Mise à jour',
   updateText:
     'Décompressez la nouvelle version dans le <b>même</b> dossier, en remplaçant ses fichiers (ou tirez le nouveau code), puis cliquez sur l’icône de rechargement sur la carte de l’extension. La charger depuis un autre dossier installe une seconde extension, sans vos réglages.',
+  updateCommand:
+    'Sur macOS ou Linux, cette commande s’en charge. Mettez à la fin le chemin de votre dossier, puis rechargez l’extension.',
 
   // Configure
   confTitle: 'Une adresse, et vous êtes connecté.',

@@ -94,6 +94,8 @@ export default {
   updateTitle: 'Actualizar',
   updateText:
     'Descomprime la nueva versión en la <b>misma</b> carpeta, reemplazando sus archivos (o actualiza tu copia del repositorio), y haz clic en el icono de volver a cargar en la tarjeta de la extensión. Si la cargas desde otra carpeta, se instala una segunda extensión, sin tu configuración.',
+  updateCommand:
+    'En macOS o Linux, este comando lo hace por ti. Pon al final la ruta de tu carpeta y luego vuelve a cargar la extensión.',
 
   // Configure
   confTitle: 'Una dirección y ya tienes conexión.',
