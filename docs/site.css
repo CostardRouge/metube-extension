@@ -63,6 +63,8 @@ h3 {
   margin: 0;
   font-stretch: 108%;
   text-wrap: balance;
+  /* Japanese breaks between phrases, not inside a word. */
+  word-break: auto-phrase;
 }
 
 h1 {
@@ -224,9 +226,16 @@ figure {
 .lang {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-height: 44px;
-  padding: 0 8px;
+  padding-left: 8px;
+}
+
+.lang select {
+  /* As wide as the language shown, not as the longest of the list. */
+  field-sizing: content;
+  height: 44px;
+  padding: 0 4px 0 0;
   border: 0;
   background: none;
   color: inherit;
@@ -234,16 +243,62 @@ figure {
   cursor: pointer;
 }
 
-.lang i {
-  width: 1.5px;
-  height: 13px;
-  background: currentColor;
+/* The list opens in the page's own colours. */
+.lang option {
+  background: var(--bg);
+  color: var(--ink);
 }
 
-html[lang='en'] .lang [data-lang='fr'],
-html[lang='fr'] .lang [data-lang='en'] {
-  opacity: 0.6;
-  font-weight: 500;
+/* The open list, drawn like the page where the browser allows it (Chrome 135); its own list elsewhere. */
+@supports (appearance: base-select) {
+  .lang select,
+  .lang select::picker(select) {
+    appearance: base-select;
+  }
+
+  .lang select {
+    align-items: center;
+  }
+
+  .lang select::picker-icon {
+    width: 7px;
+    height: 7px;
+    margin: -3px 2px 0 4px;
+    border: solid currentColor;
+    border-width: 0 1.8px 1.8px 0;
+    rotate: 45deg;
+    content: '';
+  }
+
+  .lang select::picker(select) {
+    margin-top: 6px;
+    padding: 6px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 15px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  .lang option {
+    min-height: 40px;
+    padding: 0 16px 0 10px;
+    border-radius: 7px;
+    background: none;
+    color: inherit;
+  }
+
+  .lang option:checked {
+    font-weight: 750;
+  }
+
+  .lang option:hover,
+  .lang option:focus-visible {
+    outline: none;
+    background: var(--brand);
+    color: var(--ink);
+  }
 }
 
 .gh {
@@ -433,11 +488,7 @@ html[lang='fr'] .lang [data-lang='en'] {
   justify-content: flex-end;
   padding: 0 5% 0 0;
   border-radius: 10px;
-  background: #0f0f0f url('shots/en/home.webp') 0 0 / 165% auto no-repeat;
-}
-
-html[lang='fr'] .pop {
-  background-image: url('shots/fr/home.webp');
+  background: #0f0f0f var(--home, none) 0 0 / 165% auto no-repeat;
 }
 
 .pop .shot {
@@ -663,11 +714,7 @@ summary {
   min-height: 520px;
   padding: 150px 16px 32px 12%;
   border-radius: 10px;
-  background: #0f0f0f url('shots/en/home.webp') 0 0 / 1240px auto no-repeat;
-}
-
-html[lang='fr'] .menu-stage {
-  background-image: url('shots/fr/home.webp');
+  background: #0f0f0f var(--home, none) 0 0 / 1240px auto no-repeat;
 }
 
 .menu-root {
@@ -1012,6 +1059,25 @@ html[lang='fr'] .menu-stage {
 }
 
 @media (max-width: 760px) {
+  /* The globe alone; the menu opens from it. */
+  .lang {
+    position: relative;
+    width: 44px;
+    padding-left: 12px;
+  }
+
+  .lang select {
+    position: absolute;
+    inset: 0;
+    width: 44px;
+    padding: 0 0 0 44px;
+    overflow: hidden;
+  }
+
+  .lang select::picker-icon {
+    display: none;
+  }
+
   .hero-text > div,
   .row,
   .row.flip,

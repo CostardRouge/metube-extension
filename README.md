@@ -8,7 +8,7 @@ It's plain JavaScript, HTML and CSS with no build step: load the folder as-is. I
 [Media Chrome](https://github.com/muxinc/media-chrome) for the player, and its font, Archivo, are
 included in `vendor/` (Manifest V3 doesn't allow loading code from the internet).
 
-**Website (English and French):** <https://costardrouge.github.io/metube-extension/>
+**Website, in eight languages:** <https://costardrouge.github.io/metube-extension/>
 
 ## Features
 
@@ -38,7 +38,8 @@ included in `vendor/` (Manifest V3 doesn't allow loading code from the internet)
 - **Player on YouTube**: **Play** on a thumbnail, or **Alt+Shift+M** on a video page, plays MeTube's
   copy in an overlay; delete it from MeTube once watched. See
   [Player on YouTube](#player-on-youtube).
-- **English and French**: the extension follows the browser's language. See [Languages](#languages).
+- **Eight languages**: English, German, Spanish, French, Italian, Brazilian Portuguese, Japanese and Simplified
+  Chinese. The extension follows the browser, or the language chosen in its settings. See [Languages](#languages).
 
 ## Install
 
@@ -300,21 +301,20 @@ a permission.
 
 ## Languages
 
-The extension is in English and French, and follows the browser's language: menus, popup,
-settings, player (Media Chrome's own labels included), notifications and error messages. Numbers
-and sizes are written the local way (`1.2 GB`, `1,2 Go`), and subtitle languages get their names
-in that language (`French`, `Français`). A browser in any other language gets English.
+The extension speaks eight languages: English, German, Spanish, French, Italian, Brazilian Portuguese, Japanese and
+Simplified Chinese. By default it follows the browser; the globe at the top of the settings chooses another one, for the popup, the settings, the menus, the player (Media Chrome's own labels included),
+the buttons on YouTube, notifications and error messages. Numbers and sizes are written the local way (`1.2 GB`,
+`1,2 Go`), and subtitle languages get their names in that language (`French`, `Français`). A browser in any other
+language gets English.
 
-- **Chrome on Windows**: Settings › Languages, **Display Google Chrome in this language**, then
-  relaunch Chrome.
-- **Chrome on macOS**: it uses the system language. To change it for Chrome only:
-  System Settings › General › Language & Region › Applications.
-- **Chrome on Linux**: the system locale (`LANGUAGE`/`LANG`).
+What Chrome itself shows follows Chrome's language only: the extension's name and description on `chrome://extensions`, the
+icon's tooltip, and the shortcut's name.
 
-The texts live in `_locales/<language>/messages.json`. To add a language, copy `_locales/en/`
-to its code (`de`, `pt_BR`…) and translate the `message` values (the tests check that every
-language has the same messages, placeholders and markup). Media Chrome's labels come from
-`vendor/media-chrome/lang/`, loaded in `overlay/media-chrome.js`.
+The texts live in `_locales/<language>/messages.json`. To add a language, copy `_locales/en/` to its code
+(`nl`, `zh_TW`…), translate the `message` values, and add it to `LANGUAGES` in `lib/i18n.js` and to the player's labels in
+`overlay/media-chrome.js`: Media Chrome's own when it has them (`vendor/media-chrome/lang/`), ours in `overlay/lang/`
+otherwise. The website has the same languages (`docs/i18n.js`, `docs/lang/`). The tests check that every language has the
+same messages, placeholders and markup. Corrections from native speakers are welcome, as an issue or a pull request.
 
 ## Development
 
@@ -344,7 +344,7 @@ content/page-model.js    its pure logic: video IDs, states, titles
 content/overlay-host.js  injected into YouTube on demand: the overlay iframe, pause, navigation
 overlay/                 the player page shown in that iframe
 vendor/media-chrome/     Media Chrome 4.19.3 (MIT), unmodified ES modules, see its README
-_locales/                English (default) and French messages
+_locales/                the messages, one folder per language (English by default)
 vendor/archivo/          the Archivo font (SIL Open Font License), see its README
 popup/                   toolbar popup: current video, queue, the page's other videos
 options/                 settings page: tabs, live previews (preview.js, art.js)
@@ -376,7 +376,7 @@ builds is attached to the workflow run for 14 days, so you can try a change befo
 
 ## Website
 
-`docs/` holds the project's website: one page in English and French, with the install guide, the
+`docs/` holds the project's website: one page in the extension's eight languages, with the install guide, the
 documentation, real captures of the extension, a recording of it running, and a legal notice. Like the extension, it's plain HTML, CSS and
 JavaScript with no build step. To preview it, serve the folder with any static server (ES modules
 don't load from `file://`):
@@ -385,8 +385,8 @@ don't load from `file://`):
 python3 -m http.server -d docs 8000   # then open http://localhost:8000/?lang=fr
 ```
 
-English texts live in `docs/index.html` (`data-i18n` attributes), French ones in `docs/i18n.js`;
-`tests/site.test.mjs` checks that both sets match. `docs/llms.txt` is a hand-written, plain-text
+English texts live in `docs/index.html` (`data-i18n` attributes), the other languages in `docs/lang/<code>.js`;
+`tests/site.test.mjs` checks that they all match. `docs/llms.txt` is a hand-written, plain-text
 summary of the extension for AI assistants ([llmstxt.org](https://llmstxt.org)), linking the
 page's sections, the releases and the repository; the same test checks its shape and that every
 link it gives lands on a section, a file or a page that exists, so rename a section there too. The page's icons (`docs/*.png` and
@@ -396,10 +396,10 @@ after changing a source, run it and commit the PNGs — the tests check their si
 Archivo, the extension's own, is served from `docs/fonts/` (one variable woff2 file with its SIL Open Font
 License), so a visit loads nothing from a font service.
 
-The captures (`docs/shots/en`, `docs/shots/fr`, and `docs/og.png`) are taken by `scripts/site-shots/shoot.sh`: it
-runs the extension of this repository in Chromium, in both languages, against a stand-in YouTube page and a
+The captures (`docs/shots/<language>/`, and `docs/og.png`) are taken by `scripts/site-shots/shoot.sh`: it
+runs the extension of this repository in Chromium, in every language, against a stand-in YouTube page and a
 stand-in MeTube, both local. Run it after a change to what the extension shows, look at the result and commit it
-(it needs Playwright, ffmpeg, openssl and Python with Pillow; none is a dependency). The videos on the captures are
+(it needs Playwright, ffmpeg, openssl, Python with Pillow, and Chinese and Japanese fonts; none is a dependency). The videos on the captures are
 [Blender's open films](https://video.blender.org), under Creative Commons Attribution, credited in the page's legal
 notice.
 

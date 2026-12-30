@@ -2,7 +2,7 @@
 // install tabs, copy buttons and the latest-release lookup. Plain ES module.
 
 import { counting, optedOut, privacySignal, setOptedOut, siteStorage, startAudience } from './audience.js';
-import { en, fr } from './i18n.js';
+import { LANGUAGES, en, pickLanguage } from './i18n.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -10,10 +10,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ------------------------------------------------------------------ i18n */
 
-// English is what the HTML contains: capture it once, so both languages come
+// English is what the HTML contains: capture it once, so every language comes
 // from the same place and switching back never needs a reload.
 const ATTRS = ['title', 'aria-label', 'content', 'alt'];
-const strings = { en: { ...en }, fr };
+const strings = { en: { ...en } };
 
 for (const el of $$('[data-i18n]')) strings.en[el.dataset.i18n] ??= el.innerHTML;
 for (const attr of ATTRS) {
@@ -22,14 +22,28 @@ for (const attr of ATTRS) {
 }
 
 let lang = 'en';
+let asked = 'en';
 
 export function t(key) {
   return strings[lang][key] ?? strings.en[key] ?? key;
 }
 
-function applyLanguage(next) {
-  lang = strings[next] ? next : 'en';
+async function applyLanguage(next) {
+  asked = next;
+  try {
+    strings[next] ??= (await import(`./lang/${next}.js`)).default;
+  } catch {
+    // Offline, for example: the page stays in the language it has.
+    next = lang;
+  }
+  // Another language may have been asked for while this one loaded.
+  if (asked === next || !strings[asked]) render(next);
+}
+
+function render(next) {
+  lang = next;
   document.documentElement.lang = lang;
+  $('#lang').value = lang;
   for (const el of $$('[data-i18n]')) {
     const value = strings[lang][el.dataset.i18n];
     if (value != null) el.innerHTML = value;
@@ -41,29 +55,38 @@ function applyLanguage(next) {
       if (value != null) el.setAttribute(attr, value);
     }
   }
-  try {
-    localStorage.setItem('lang', lang);
-  } catch {}
-  const url = new URL(location.href);
-  url.searchParams.set('lang', lang);
-  history.replaceState(null, '', url);
   renderShots();
   renderMenu();
   renderRelease();
   renderAudience();
 }
 
-function initialLanguage() {
-  const fromUrl = new URLSearchParams(location.search).get('lang');
-  if (fromUrl) return fromUrl;
+// The reader's own choice: kept, and written in the address so that a copied link opens in it.
+function chooseLanguage(next) {
   try {
-    const saved = localStorage.getItem('lang');
-    if (saved) return saved;
+    localStorage.setItem('lang', next);
   } catch {}
-  return (navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  const url = new URL(location.href);
+  url.searchParams.set('lang', next);
+  history.replaceState(null, '', url);
+  applyLanguage(next);
 }
 
-$('#lang').addEventListener('click', () => applyLanguage(lang === 'fr' ? 'en' : 'fr'));
+function initialLanguage() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem('lang');
+  } catch {}
+  const fromUrl = new URLSearchParams(location.search).get('lang');
+  return pickLanguage([fromUrl, saved, ...(navigator.languages ?? [])].filter(Boolean));
+}
+
+for (const [code, name] of Object.entries(LANGUAGES)) {
+  const option = new Option(name, code);
+  option.lang = code;
+  $('#lang').append(option);
+}
+$('#lang').addEventListener('change', (event) => chooseLanguage(event.target.value));
 
 /* --------------------------------------------------------- latest release */
 
@@ -232,13 +255,14 @@ new ResizeObserver(fitSubmenus).observe($('.menu-stage'));
 
 /* ---------------------------------------------------- captures and demo */
 
-// Every capture exists in both languages, docs/shots/<lang>/<name>.webp.
+// Every capture exists in every language, docs/shots/<lang>/<name>.webp.
 const demo = $('#demo');
 const demoToggle = $('#demo-toggle');
 let demoWanted = !reduceMotion; // until the reader pauses it
 let demoSeen = false;
 
 function renderShots() {
+  document.documentElement.style.setProperty('--home', `url('shots/${lang}/home.webp')`);
   for (const img of $$('[data-shot]')) img.src = `shots/${lang}/${img.dataset.shot}.webp`;
   if (demo.getAttribute('src') !== `shots/${lang}/demo.mp4`) {
     demo.poster = `shots/${lang}/demo.webp`;

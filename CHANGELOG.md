@@ -4,12 +4,18 @@ What each release of MeTube Sender brings to the people who use it. The format f
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html); `.github/workflows/release.yml` turns each section into a
 tag and a GitHub Release once it reaches `main`, with the extension's zip attached (COMMON-PROJECT-SPEC C13). Written
-in English, like the code, though the extension also speaks French. Codenames are birds, in alphabetical order.
+in English, like the code, though the extension speaks other languages. Codenames are birds, in alphabetical order.
 
 1.0.0 to 4.0.0 were added after the fact. They are the four releases first published as `v1` to `v4`, with Chrome's
 one-number versions: the same commits and the same numbers Chrome showed (`4` is `4.0.0` to Chrome).
 
 ## [Unreleased]
+
+### Added
+
+- Six more languages: German, Spanish, Italian, Brazilian Portuguese, Japanese and Simplified Chinese, beside English and
+  French, in the whole extension and on its website.
+- The settings choose the extension's language, with the globe at the top of the page. By default it still follows Chrome.
 
 ## [5.2.0] - 2026-12-30 — Jay
 

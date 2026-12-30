@@ -98,7 +98,9 @@
     frame = document.createElement('iframe');
     frame.src = `${chrome.runtime.getURL('overlay/overlay.html')}?${params}`;
     frame.allow = 'autoplay; fullscreen; picture-in-picture';
-    frame.title = chrome.i18n.getMessage('playerName') || 'MeTube player';
+    // content/quick-button.js, already on the page, knows the language the settings chose.
+    const t = globalThis.MeTubeQuickButton?.t ?? chrome.i18n.getMessage;
+    frame.title = t('playerName') || 'MeTube player';
     for (const [property, value] of Object.entries(FRAME_STYLE)) {
       frame.style.setProperty(property, value, 'important');
     }

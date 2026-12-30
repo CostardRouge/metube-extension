@@ -1,6 +1,6 @@
 # MeTube Sender
 
-> A Chrome extension (Manifest V3) that sends YouTube videos, shorts and playlists to your self-hosted MeTube instance, and plays MeTube's downloads in an overlay on top of YouTube. It works in Chrome, in English and in French.
+> A Chrome extension (Manifest V3) that sends YouTube videos, shorts and playlists to your self-hosted MeTube instance, and plays MeTube's downloads in an overlay on top of YouTube. It works in Chrome, in English, German, Spanish, French, Italian, Brazilian Portuguese, Japanese and Simplified Chinese.
 
 MeTube Sender is plain JavaScript, HTML and CSS with no build step and no runtime dependency; its one library, Media Chrome for the player, is vendored in the repository because Manifest V3 forbids loading code from the network. It adds a download button on YouTube's thumbnails and player (one click sends the video to MeTube in the chosen format, then the button shows the progress and becomes "Play"), the progress in the YouTube tab's title, a right-click menu on any site (video qualities, audio formats and subtitle files), a toolbar popup with the current video, MeTube's queue and the page's other YouTube links, a badge and notifications for the result, and cleans YouTube links down to `v`, `list` and `t` before sending them. "Play" on a thumbnail, or Alt+Shift+M on a YouTube video page, opens the video from MeTube in an overlay, downloading it first if needed, and offers to delete it from MeTube once watched.
 
@@ -10,7 +10,7 @@ Permissions are kept narrow: every call to MeTube is made by the extension's ser
 
 ## Website
 
-- [MeTube Sender](https://costardrouge.github.io/metube-extension/): the project's website, in English and French, with real captures of the extension and a recording of it running
+- [MeTube Sender](https://costardrouge.github.io/metube-extension/): the project's website, in the same eight languages, with real captures of the extension and a recording of it running
 - [Features](https://costardrouge.github.io/metube-extension/#features): what the extension does
 - [Install](https://costardrouge.github.io/metube-extension/#install): loading the release zip unpacked in Chrome, the keyboard shortcut, updating
 - [Configure](https://costardrouge.github.io/metube-extension/#configure): the MeTube URL, your formats, then one settings tab per place where the extension acts; basic auth or a Cloudflare Access service token

@@ -4,7 +4,7 @@
 
 import { loadSettings, normalizeSettings, parseBaseUrl, protectionOf, saveSettings } from '../lib/config.js';
 import { AUDIO_CHOICES, VIDEO_CHOICES, VIDEO_FORMATS, parseSubtitleLangs } from '../lib/formats.js';
-import { localizePage, t } from '../lib/i18n.js';
+import { LANGUAGES, browserLanguage, localizePage, pageMessages, t } from '../lib/i18n.js';
 import { createPreviews } from './preview.js';
 
 const $ = (id) => document.getElementById(id);
@@ -63,6 +63,10 @@ function wireSettings() {
   fill('videoQuality', VIDEO_CHOICES, (choice) => choice.label);
   fill('videoFormat', VIDEO_FORMATS, (choice) => choice.label);
   fill('audioFormat', AUDIO_CHOICES, (choice) => choice.label);
+
+  const auto = new Option(t('optLanguageAuto', LANGUAGES[browserLanguage()]), 'auto');
+  const languages = Object.entries(LANGUAGES).map(([code, name]) => Object.assign(new Option(name, code), { lang: code }));
+  $('language').replaceChildren(auto, ...languages);
 
   for (const control of all('[data-bind]')) {
     control.addEventListener('change', () =>
@@ -268,10 +272,12 @@ async function renderShortcut() {
 }
 
 async function init() {
+  settings = await loadSettings();
   localizePage();
+  globalThis.MeTubeQuickButton.useMessages(pageMessages());
+  const { language } = settings;
   // The manifest's version: package.json's in a clone, the release's in its zip (scripts/build.sh writes it).
   $('version').textContent = t('optVersion', chrome.runtime.getManifest().version);
-  settings = await loadSettings();
   wireSettings();
   wireTabs();
   wireConnection();
@@ -284,10 +290,12 @@ async function init() {
   $('change-shortcut').addEventListener('click', () => chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }));
   // Pick up a shortcut changed in the other tab.
   window.addEventListener('focus', renderShortcut);
-  // Another settings page, open elsewhere, saved something.
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local' || !changes.settings) return;
     const next = normalizeSettings(changes.settings.newValue);
+    // Every text of the page changes, whichever page chose the language: start again.
+    if (next.language !== language) return location.reload();
+    // Another settings page, open elsewhere, saved something.
     if (JSON.stringify(next) === JSON.stringify(settings)) return;
     settings = next;
     render();

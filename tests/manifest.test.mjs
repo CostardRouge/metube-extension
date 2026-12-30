@@ -32,7 +32,6 @@ test('files referenced by the manifest exist', () => {
     // Injected with chrome.scripting, so not listed in the manifest itself.
     'content/overlay-host.js',
     'vendor/media-chrome/index.js',
-    'vendor/media-chrome/lang/fr.js',
     // Loaded by ui/base.css.
     'vendor/archivo/archivo-latin.woff2',
   ];

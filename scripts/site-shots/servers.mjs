@@ -19,6 +19,12 @@ export const FILMS = [
 const W = {
   en: { search: 'Search', home: 'Home', subs: 'Subscriptions', you: 'You', all: 'All', chips: ['Animation', 'Short films', 'Blender', 'Recently uploaded'], sub: 'Subscribe', like: 'Like', share: 'Share', save: 'Save' },
   fr: { search: 'Rechercher', home: 'Accueil', subs: 'Abonnements', you: 'Vous', all: 'Tous', chips: ['Animation', 'Courts métrages', 'Blender', 'Mis en ligne récemment'], sub: 'S’abonner', like: 'J’aime', share: 'Partager', save: 'Enregistrer' },
+  de: { search: 'Suchen', home: 'Startseite', subs: 'Abos', you: 'Mein YouTube', all: 'Alle', chips: ['Animation', 'Kurzfilme', 'Blender', 'Kürzlich hochgeladen'], sub: 'Abonnieren', like: 'Mag ich', share: 'Teilen', save: 'Speichern' },
+  es: { search: 'Buscar', home: 'Inicio', subs: 'Suscripciones', you: 'Tú', all: 'Todos', chips: ['Animación', 'Cortometrajes', 'Blender', 'Subidos recientemente'], sub: 'Suscribirme', like: 'Me gusta', share: 'Compartir', save: 'Guardar' },
+  it: { search: 'Cerca', home: 'Home', subs: 'Iscrizioni', you: 'Tu', all: 'Tutti', chips: ['Animazione', 'Cortometraggi', 'Blender', 'Caricati di recente'], sub: 'Iscriviti', like: 'Mi piace', share: 'Condividi', save: 'Salva' },
+  'pt-BR': { search: 'Pesquisar', home: 'Início', subs: 'Inscrições', you: 'Você', all: 'Tudo', chips: ['Animação', 'Curtas-metragens', 'Blender', 'Enviados recentemente'], sub: 'Inscrever-se', like: 'Gostei', share: 'Compartilhar', save: 'Salvar' },
+  ja: { search: '検索', home: 'ホーム', subs: '登録チャンネル', you: 'マイページ', all: 'すべて', chips: ['アニメーション', '短編映画', 'Blender', '最近アップロードされた動画'], sub: 'チャンネル登録', like: '高評価', share: '共有', save: '保存' },
+  'zh-CN': { search: '搜索', home: '首页', subs: '订阅', you: '我', all: '全部', chips: ['动画', '短片', 'Blender', '最近上传'], sub: '订阅', like: '赞', share: '分享', save: '保存' },
 };
 const ic = (d, s = 24, x = '') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ${x}>${d}</svg>`;
 const I = {

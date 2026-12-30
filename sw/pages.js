@@ -5,6 +5,7 @@
 
 import { loadSettings } from '../lib/config.js';
 import { KINDS, downloadFor, kindTitle } from '../lib/formats.js';
+import { pageMessages } from '../lib/i18n.js';
 import { videoStates } from '../lib/history.js';
 import { PAGES, broadcast } from './broadcast.js';
 import { playVideo } from './overlay.js';
@@ -22,6 +23,7 @@ export function pageConfig(settings) {
     thumbs,
     playerButton,
     tabTitle,
+    messages: pageMessages(),
     short: downloadFor(settings, 'video').short,
     choices: KINDS.map((kind) => ({ kind, title: kindTitle(settings, kind) })).filter(({ title }) => title),
   };

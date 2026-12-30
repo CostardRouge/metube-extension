@@ -1,14 +1,14 @@
 // Run with: node --test
 // The website's audience measurement (docs/audience.js) and the legal notice
 // that describes it, held together: the tracker's host, id and decline rules,
-// the switch's key, and the notice's words in both languages. A change to what
-// is measured or kept fails here until the notice says the same.
+// the switch's key, and the notice's words in every language. A change to
+// what is measured or kept fails here until the notice says the same.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { AUDIENCE, OPT_OUT_KEY, counting, setOptedOut, startAudience, trackerData } from '../docs/audience.js';
-import { fr } from '../docs/i18n.js';
+import { LANGUAGES } from '../docs/i18n.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -19,8 +19,14 @@ const siteJs = read('docs/site.js');
 const english = (key) => html.match(new RegExp(`data-i18n="${key}">([\\s\\S]*?)</span>`))?.[1] ?? '';
 const notice = {
   en: ['legalMeasure', 'legalDecline', 'legalDevice'].map(english).join(' '),
-  fr: [fr.legalMeasure, fr.legalDecline, fr.legalDevice].join(' '),
 };
+const translations = {};
+for (const code of Object.keys(LANGUAGES).filter((lang) => lang !== 'en')) {
+  const texts = (await import(`../docs/lang/${code}.js`)).default;
+  translations[code] = texts;
+  notice[code] = [texts.legalMeasure, texts.legalDecline, texts.legalDevice].join(' ');
+}
+const { fr } = translations;
 
 /** A minimal document: a head that collects what is appended, and querySelector over it. */
 function fakeDocument() {
@@ -110,7 +116,7 @@ test('the page loads the loader, and no script from anywhere else', () => {
   }
 });
 
-test('the legal notice says what the code does, in English and in French', () => {
+test('the legal notice says what the code does, in every language', () => {
   for (const [lang, text] of Object.entries(notice)) {
     assert.ok(text.includes(new URL(AUDIENCE.src).host), `${lang}: the host`);
     assert.ok(text.includes(AUDIENCE.domains), `${lang}: the counting host`);

@@ -87,6 +87,97 @@ h1 {
   background: #ff6b61;
 }
 
+/* The language, a quiet menu: the globe says what it is. */
+.language {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.language svg {
+  position: absolute;
+  left: 8px;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  pointer-events: none;
+}
+
+.language select {
+  /* As wide as the language shown, not as the longest of the list. */
+  field-sizing: content;
+  width: auto;
+  padding: 0 8px 0 38px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.language select:hover {
+  background: rgba(128, 128, 128, 0.28);
+}
+
+.language option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* The open list, drawn like the page where the browser allows it (Chrome 135); its own list elsewhere. */
+@supports (appearance: base-select) {
+  .language select,
+  .language select::picker(select) {
+    appearance: base-select;
+  }
+
+  .language select {
+    align-items: center;
+  }
+
+  .language select::picker-icon {
+    width: 7px;
+    height: 7px;
+    margin: -3px 2px 0 4px;
+    border: solid currentColor;
+    border-width: 0 1.8px 1.8px 0;
+    rotate: 45deg;
+    content: '';
+  }
+
+  .language select::picker(select) {
+    margin-top: 6px;
+    padding: 6px;
+    border: 0;
+    border-radius: 12px;
+    background: #282828;
+    color: #f4f4f4;
+    font-size: 15px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  .language option {
+    min-height: 40px;
+    padding: 0 16px 0 10px;
+    border-radius: 7px;
+    background: none;
+    color: inherit;
+  }
+
+  .language option:checked {
+    font-weight: 750;
+  }
+
+  .language option:hover,
+  .language option:focus-visible {
+    outline: none;
+    background: var(--brand);
+    color: var(--ink);
+  }
+}
+
 .repo {
   width: 44px;
   height: 44px;
@@ -112,9 +203,15 @@ h1 {
 .formats h2 {
   align-self: center;
   max-width: 11ch;
+  text-wrap: balance;
+  word-break: auto-phrase;
   font-size: 19px;
   font-weight: 800;
   line-height: 1.15;
+}
+
+.formats h2:lang(ja) {
+  max-width: 9em;
 }
 
 .formats .field > span:first-child {
@@ -123,11 +220,13 @@ h1 {
 
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 5px;
 }
 
 .duo {
   display: flex;
+  min-width: 0;
   gap: 6px;
 }
 
@@ -612,6 +711,7 @@ kbd {
 .strip div {
   display: flex;
   flex: 1;
+  min-width: 0;
   align-items: center;
   gap: 8px;
   height: 40px;
@@ -647,6 +747,7 @@ kbd {
 
 .big {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -823,6 +924,7 @@ kbd {
 
   .duo select {
     flex: 1;
+    min-width: 0;
   }
 }
 
@@ -843,13 +945,24 @@ kbd {
     display: none;
   }
 
-  /* The mark stays beside the name, the connection goes under them. */
-  .repo {
+  /* The language and the mark stay beside the name, the connection goes under them. */
+  .language {
     margin-left: auto;
+  }
+
+  /* The globe alone; the menu opens from it. */
+  .language select {
+    width: 40px;
+    padding: 0 0 0 40px;
+    overflow: hidden;
   }
 
   .chip {
     order: 1;
+  }
+
+  .language select::picker-icon {
+    display: none;
   }
 
   .formats label:first-of-type {

@@ -1,0 +1,814 @@
+{
+  "extName": {
+    "message": "MeTube Sender"
+  },
+  "extDescription": {
+    "message": "Invia i video di YouTube al tuo MeTube self-hosted e guarda i suoi download in un player sovrapposto a YouTube."
+  },
+  "actionTitle": {
+    "message": "Invia a MeTube"
+  },
+  "commandToggleOverlay": {
+    "message": "Guarda il video YouTube corrente da MeTube (player sovrapposto)"
+  },
+  "language": {
+    "message": "it",
+    "description": "Language of these messages (BCP 47): numbers, sizes and language names are formatted in it."
+  },
+  "video": {
+    "message": "Video"
+  },
+  "audio": {
+    "message": "Audio"
+  },
+  "subtitles": {
+    "message": "Sottotitoli"
+  },
+  "retry": {
+    "message": "Riprova"
+  },
+  "tryAgain": {
+    "message": "Riprova"
+  },
+  "close": {
+    "message": "Chiudi"
+  },
+  "cancel": {
+    "message": "Annulla"
+  },
+  "delete": {
+    "message": "Elimina"
+  },
+  "dismiss": {
+    "message": "Chiudi"
+  },
+  "openSettings": {
+    "message": "Apri le impostazioni"
+  },
+  "withReason": {
+    "message": "$1: $2",
+    "description": "$1: what happened, $2: the error message."
+  },
+  "countFailed": {
+    "message": "$1 su $2 con errore"
+  },
+  "youtubeVideo": {
+    "message": "Video YouTube $1",
+    "description": "$1: the video ID."
+  },
+  "playerName": {
+    "message": "Player MeTube"
+  },
+  "deleteFromMeTube": {
+    "message": "Elimina da MeTube"
+  },
+  "errNoAnswer": {
+    "message": "Il processo in background dell’estensione non ha risposto."
+  },
+  "formatAnyLong": {
+    "message": "Qualsiasi formato"
+  },
+  "qualityBestLong": {
+    "message": "Migliore qualità"
+  },
+  "quality4k": {
+    "message": "$1p (4K)"
+  },
+  "kbps": {
+    "message": "$1 kbps"
+  },
+  "audioBest": {
+    "message": "migliore qualità"
+  },
+  "audioLossless": {
+    "message": "lossless"
+  },
+  "audioUncompressed": {
+    "message": "non compresso"
+  },
+  "errUrlMissing": {
+    "message": "Inserisci l’URL della tua istanza di MeTube."
+  },
+  "errUrlInvalid": {
+    "message": "«$1» non è un URL valido."
+  },
+  "errUrlScheme": {
+    "message": "L’URL di MeTube deve iniziare con http:// o https://."
+  },
+  "errUrlCredentials": {
+    "message": "Inserisci le credenziali nei campi nome utente e password, non nell’URL."
+  },
+  "menuRoot": {
+    "message": "MeTube"
+  },
+  "menuSelectionHeader": {
+    "message": "PER OGNI LINK YOUTUBE NELLA SELEZIONE"
+  },
+  "menuSettings": {
+    "message": "Impostazioni di MeTube…"
+  },
+  "menuOpen": {
+    "message": "Apri MeTube"
+  },
+  "openRepo": {
+    "message": "MeTube Sender su GitHub"
+  },
+  "optLanguage": {
+    "message": "Lingua"
+  },
+  "optLanguageAuto": {
+    "message": "Automatica ($1)",
+    "description": "$1: the browser’s language, in its own name."
+  },
+  "optionsTitle": {
+    "message": "MeTube Sender – Impostazioni"
+  },
+  "optBaseUrl": {
+    "message": "Indirizzo di MeTube"
+  },
+  "optUsername": {
+    "message": "Nome utente"
+  },
+  "optPassword": {
+    "message": "Password"
+  },
+  "optAccessClientId": {
+    "message": "Client ID"
+  },
+  "optAccessClientSecret": {
+    "message": "Client secret"
+  },
+  "optAccessHint": {
+    "message": "Un <em>service token</em> del tuo account Access, autorizzato da una policy <em>Service Auth</em> sull’applicazione di MeTube."
+  },
+  "optFolder": {
+    "message": "Cartella"
+  },
+  "optFolderHint": {
+    "message": "Sottocartella della directory di download di MeTube, per tutti i download. Sul server serve CUSTOM_DIRS (e CREATE_CUSTOM_DIRS per le cartelle che non esistono ancora)."
+  },
+  "optMenu": {
+    "message": "MeTube nel menu del tasto destro"
+  },
+  "optSubtitleLangsHint": {
+    "message": "Codici lingua separati da virgole: it, en, pt-BR. Anche il player mostra questi sottotitoli."
+  },
+  "optShortcut": {
+    "message": "Guarda da MeTube"
+  },
+  "optChangeShortcut": {
+    "message": "Modifica"
+  },
+  "optShortcutNotSet": {
+    "message": "Non impostata"
+  },
+  "optShortcutHint": {
+    "message": "Questa scorciatoia apre o chiude il player"
+  },
+  "optEndScreen": {
+    "message": "Proponi di eliminare alla fine"
+  },
+  "optEndScreenHint": {
+    "message": "Dopo aver visto il video. Il file viene tolto dal server solo se MeTube è avviato con <code>DELETE_FILE_ON_TRASHCAN=ask</code>."
+  },
+  "optVersion": {
+    "message": "Versione $1"
+  },
+  "optReleases": {
+    "message": "Tutte le versioni su GitHub"
+  },
+  "optBadLangs": {
+    "message": "Codice lingua non valido: $1. Usa codici come it, en o pt-BR."
+  },
+  "optDenied": {
+    "message": "L’accesso a $1 è stato negato, quindi l’estensione non può raggiungere MeTube. Fai di nuovo clic su Connetti e consenti l’accesso."
+  },
+  "optConnecting": {
+    "message": "Connessione a $1…"
+  },
+  "optSaved": {
+    "message": "Salvato."
+  },
+  "optSaveFailed": {
+    "message": "Salvataggio non riuscito: $1"
+  },
+  "optNotGranted": {
+    "message": "L’estensione non può ancora accedere a $1: fai clic su Connetti per consentirlo."
+  },
+  "popupSettings": {
+    "message": "Impostazioni"
+  },
+  "popupNotConfigured": {
+    "message": "MeTube non è ancora configurato."
+  },
+  "popupPlay": {
+    "message": "Guarda"
+  },
+  "popupPlayTitle": {
+    "message": "Guarda questo video da MeTube, sopra la pagina"
+  },
+  "popupScanning": {
+    "message": "Analisi della pagina…"
+  },
+  "popupAll": {
+    "message": "Tutti"
+  },
+  "popupNone": {
+    "message": "Nessuno"
+  },
+  "popupAudioOnly": {
+    "message": "Solo audio ($1)"
+  },
+  "popupSendSelected": {
+    "message": "Invia selezionati"
+  },
+  "popupSendCount_one": {
+    "message": "Invia $1 link"
+  },
+  "popupSendCount_other": {
+    "message": "Invia $1 link"
+  },
+  "popupLinkCount_one": {
+    "message": "$1 link YouTube"
+  },
+  "popupLinkCount_other": {
+    "message": "$1 link YouTube"
+  },
+  "popupSelectedCount_one": {
+    "message": "$1 selezionato"
+  },
+  "popupSelectedCount_other": {
+    "message": "$1 selezionati"
+  },
+  "popupUntitled": {
+    "message": "Senza titolo"
+  },
+  "popupCantSend": {
+    "message": "Questa pagina non può essere inviata a MeTube"
+  },
+  "tagPlaylist": {
+    "message": "Playlist"
+  },
+  "tagPlaylistTitle": {
+    "message": "Intera playlist"
+  },
+  "tagShort": {
+    "message": "Short"
+  },
+  "tagShortTitle": {
+    "message": "Short di YouTube"
+  },
+  "tagInPlaylist": {
+    "message": "In una playlist"
+  },
+  "tagInPlaylistTitle": {
+    "message": "Link a un video che contiene anche l’ID di una playlist"
+  },
+  "popupCantScan": {
+    "message": "Questa pagina non può essere analizzata."
+  },
+  "popupNoYouTubeLinks": {
+    "message": "Nessun altro video YouTube in questa pagina"
+  },
+  "popupScanFailed": {
+    "message": "Impossibile analizzare questa pagina: $1"
+  },
+  "popupSending": {
+    "message": "Invio…"
+  },
+  "popupSent": {
+    "message": "Inviato"
+  },
+  "popupSentCount_one": {
+    "message": "$1 link inviato a MeTube."
+  },
+  "popupSentCount_other": {
+    "message": "$1 link inviati a MeTube."
+  },
+  "popupNotSent": {
+    "message": "Non inviato"
+  },
+  "popupLastFailed": {
+    "message": "Ultimo invio non riuscito"
+  },
+  "popupLastCountFailed": {
+    "message": "Ultimo invio: $1 su $2 con errore"
+  },
+  "errNoLinksInSelection": {
+    "message": "Nessun link YouTube nella selezione."
+  },
+  "errNotDownloadable": {
+    "message": "Questo non è un URL http(s) che MeTube può scaricare."
+  },
+  "errNothingToSend": {
+    "message": "Niente da inviare."
+  },
+  "errNoAccess": {
+    "message": "L’estensione non è autorizzata ad accedere a $1."
+  },
+  "errNoAccessSave": {
+    "message": "L’estensione non è autorizzata ad accedere a $1. Apri le sue impostazioni e fai clic su Connetti per consentirlo."
+  },
+  "errNotConfigured": {
+    "message": "MeTube non è ancora configurato: inserisci il suo indirizzo nelle impostazioni dell’estensione."
+  },
+  "notifySent": {
+    "message": "Inviato a MeTube"
+  },
+  "notifyQueued_one": {
+    "message": "$1 download in coda."
+  },
+  "notifyQueued_other": {
+    "message": "$1 download in coda."
+  },
+  "notifyFailed": {
+    "message": "MeTube: $1 su $2 con errore"
+  },
+  "notifyNotSent": {
+    "message": "MeTube: non inviato"
+  },
+  "errOpenVideo": {
+    "message": "Apri un video di YouTube (youtube.com/watch?v=…) per guardarlo da MeTube."
+  },
+  "errInvalidVideoId": {
+    "message": "ID del video non valido."
+  },
+  "errOutsideMeTube": {
+    "message": "Rifiutato: l’URL da caricare non appartiene a MeTube."
+  },
+  "errNotFinished": {
+    "message": "Questo video non è più tra i download completati di MeTube."
+  },
+  "errTimeout": {
+    "message": "$1 non ha risposto entro $2 s."
+  },
+  "errNetwork": {
+    "message": "Impossibile raggiungere $1 ($2). Controlla l’URL e che MeTube sia in esecuzione."
+  },
+  "errAuth": {
+    "message": "Autenticazione non riuscita (401): controlla nome utente e password."
+  },
+  "errRedirected": {
+    "message": "$1 ha reindirizzato la richiesta, di solito verso una pagina di accesso (Cloudflare Access, Authelia…) che l’estensione non può compilare. Se usi Cloudflare Access, inserisci un service token nelle impostazioni; altrimenti controlla l’URL (https://)."
+  },
+  "errForbidden": {
+    "message": "Accesso negato (403) da $1."
+  },
+  "errNotFound": {
+    "message": "Non trovato (404): $1. Controlla l’URL di base, compreso l’eventuale prefisso del percorso."
+  },
+  "errBadRequest": {
+    "message": "MeTube ha rifiutato la richiesta (400): $1"
+  },
+  "errHttp": {
+    "message": "$1 ha risposto HTTP $2.",
+    "description": "$1: host, $2: status code and text."
+  },
+  "errNotJson": {
+    "message": "$1 non ha risposto in JSON. L’URL di base è giusto? C’è di mezzo una pagina di accesso?"
+  },
+  "errFileMissing": {
+    "message": "Per MeTube questo video è scaricato, ma il file non è più sul server (404)."
+  },
+  "errMeTube": {
+    "message": "MeTube ha segnalato un errore."
+  },
+  "errUnexpectedAdd": {
+    "message": "Risposta inattesa di MeTube a /add."
+  },
+  "errDeleteFailed": {
+    "message": "MeTube non è riuscito a eliminare il download."
+  },
+  "sizeUnits": {
+    "message": "B kB MB GB TB",
+    "description": "Byte units, space-separated, in steps of 1000."
+  },
+  "speedUnits": {
+    "message": "B/s kB/s MB/s GB/s",
+    "description": "Speed units, space-separated."
+  },
+  "numberWithUnit": {
+    "message": "$1 $2",
+    "description": "$1: number, $2: unit."
+  },
+  "progressDownloading": {
+    "message": "Download in corso"
+  },
+  "progressDownloadingPercent": {
+    "message": "Download in corso: $1",
+    "description": "$1: a percentage, e.g. \"42%\"."
+  },
+  "progressLeft": {
+    "message": "mancano $1",
+    "description": "$1: remaining time, e.g. \"1:20\"."
+  },
+  "progressProcessing": {
+    "message": "Elaborazione (unione, conversione)…"
+  },
+  "progressPreparing": {
+    "message": "Preparazione…"
+  },
+  "progressQueued": {
+    "message": "In coda su MeTube"
+  },
+  "progressScheduled": {
+    "message": "Programmato: in attesa della première o della diretta"
+  },
+  "progressPending": {
+    "message": "In attesa di essere avviato su MeTube"
+  },
+  "progressStarting": {
+    "message": "Avvio…"
+  },
+  "overlayDeleteTitle": {
+    "message": "Elimina da MeTube (Canc)"
+  },
+  "overlayCloseTitle": {
+    "message": "Chiudi (Esc)"
+  },
+  "overlayLookingUp": {
+    "message": "Ricerca del video su MeTube…"
+  },
+  "overlayEndTitle": {
+    "message": "Video terminato"
+  },
+  "overlayWatchAgain": {
+    "message": "Riguarda"
+  },
+  "overlayKeep": {
+    "message": "Conserva e chiudi"
+  },
+  "overlayEndHint": {
+    "message": "Canc per eliminare · Esc per chiudere"
+  },
+  "confirmTitle": {
+    "message": "Eliminare questo video da MeTube?"
+  },
+  "confirmText": {
+    "message": "Il file viene cancellato dal server e il video sparisce dall’elenco di MeTube. È un’operazione irreversibile: per rivederlo dovrai scaricarlo di nuovo."
+  },
+  "errNotResponding": {
+    "message": "L’estensione non risponde ($1). Ricarica la pagina."
+  },
+  "errNoAnswerReload": {
+    "message": "L’estensione non ha risposto. Ricarica la pagina."
+  },
+  "overlayPendingDetail": {
+    "message": "È stato aggiunto senza avvio automatico: premi Start in MeTube."
+  },
+  "overlayNoReason": {
+    "message": "Nessun motivo indicato."
+  },
+  "overlayDownloadFailed": {
+    "message": "MeTube non è riuscito a scaricare questo video."
+  },
+  "overlayNotQueued": {
+    "message": "MeTube ha accettato il video, ma non compare nella sua coda."
+  },
+  "overlayWaitingQueue": {
+    "message": "In attesa che MeTube metta in coda il video…"
+  },
+  "overlaySending": {
+    "message": "Non è ancora su MeTube: invio…"
+  },
+  "overlayMixedContent": {
+    "message": "Il browser non carica video http:// in una pagina HTTPS come YouTube."
+  },
+  "overlayMixedContentDetail": {
+    "message": "Per usare il player, rendi MeTube accessibile in HTTPS (per esempio con un certificato su Traefik)."
+  },
+  "overlayOpening": {
+    "message": "Apertura del file…"
+  },
+  "overlayDownloadAgain": {
+    "message": "Scarica di nuovo"
+  },
+  "overlayUnsupported": {
+    "message": "Il browser non può riprodurre questo file: il formato o il codec non è supportato."
+  },
+  "overlayNetworkError": {
+    "message": "Il caricamento del video si è interrotto (errore di rete)."
+  },
+  "overlayChooseMp4": {
+    "message": "Per evitarlo, scegli MP4 come formato video predefinito."
+  },
+  "fileSubtitles": {
+    "message": "sottotitoli $1",
+    "description": "$1: language codes, e.g. \"fr, en\"."
+  },
+  "overlayDeleting": {
+    "message": "Eliminazione da MeTube…"
+  },
+  "overlayFileKept": {
+    "message": "Rimosso dall’elenco di MeTube, ma il server ha conservato il file."
+  },
+  "overlayFileKeptDetail": {
+    "message": "MeTube cancella i file solo se è avviato con DELETE_FILE_ON_TRASHCAN=ask (o true): vedi il README."
+  },
+  "overlayDeleted": {
+    "message": "Eliminato da MeTube"
+  },
+  "overlayErased": {
+    "message": "File cancellato dal server."
+  },
+  "overlayErasedFreed": {
+    "message": "File cancellato dal server · $1 liberati."
+  },
+  "overlayRemoved": {
+    "message": "Rimosso dall’elenco di MeTube."
+  },
+  "overlayEndSize": {
+    "message": "Occupa $1 sul server. Eliminarlo ora?"
+  },
+  "overlayEndAsk": {
+    "message": "Eliminarlo ora da MeTube?"
+  },
+  "overlayNoVideoId": {
+    "message": "Nessun ID di video YouTube nell’indirizzo della pagina."
+  },
+  "overlayNoYouTubePlayer": {
+    "message": "Il player di YouTube non è stato trovato in questa pagina: la riproduzione parte dall’inizio."
+  },
+  "qualityMax": {
+    "message": "Max"
+  },
+  "titleVideo": {
+    "message": "Video · $1"
+  },
+  "titleAudio": {
+    "message": "Audio · $1"
+  },
+  "titleSubtitles": {
+    "message": "Sottotitoli · $1"
+  },
+  "menuMore": {
+    "message": "Altre qualità"
+  },
+  "playHere": {
+    "message": "Guarda qui"
+  },
+  "toolbarPopup": {
+    "message": "Apri il popup"
+  },
+  "errNoLanguages": {
+    "message": "Nessuna lingua impostata per i sottotitoli: aggiungine una nelle impostazioni."
+  },
+  "quickDownload": {
+    "message": "Scarica su MeTube · $1"
+  },
+  "quickPlay": {
+    "message": "Su MeTube: guarda qui"
+  },
+  "quickMore": {
+    "message": "Altri download"
+  },
+  "optFormats": {
+    "message": "I tuoi formati, ovunque"
+  },
+  "optVideoQuality": {
+    "message": "Qualità video"
+  },
+  "optVideoFormat": {
+    "message": "Formato video"
+  },
+  "optFolderNone": {
+    "message": "nessuna"
+  },
+  "optPlaces": {
+    "message": "Dove agisce l’estensione"
+  },
+  "tabThumbs": {
+    "message": "Miniature"
+  },
+  "tabPlayer": {
+    "message": "Player"
+  },
+  "tabMenu": {
+    "message": "Tasto destro"
+  },
+  "tabIcon": {
+    "message": "Icona"
+  },
+  "tabTitle": {
+    "message": "Scheda"
+  },
+  "tabServer": {
+    "message": "Connessione"
+  },
+  "optThumbs": {
+    "message": "Pulsante sulle miniature"
+  },
+  "optThumbsHint": {
+    "message": "Home, ricerca, canali, video suggeriti"
+  },
+  "optCorner": {
+    "message": "Dove"
+  },
+  "optCornerHint": {
+    "message": "Oppure fai clic su un angolo dell’anteprima"
+  },
+  "cornerTl": {
+    "message": "In alto a sinistra"
+  },
+  "cornerTr": {
+    "message": "In alto a destra"
+  },
+  "cornerBl": {
+    "message": "In basso a sinistra"
+  },
+  "cornerBr": {
+    "message": "In basso a destra"
+  },
+  "optWhen": {
+    "message": "Quando"
+  },
+  "optWhenHint": {
+    "message": "Sempre visibile sui video in download o già su MeTube"
+  },
+  "whenHover": {
+    "message": "Al passaggio del mouse"
+  },
+  "whenAlways": {
+    "message": "Sempre"
+  },
+  "optPlayerButton": {
+    "message": "Pulsante di download"
+  },
+  "playerBar": {
+    "message": "Nella barra"
+  },
+  "playerUnder": {
+    "message": "Sotto il video"
+  },
+  "playerNone": {
+    "message": "Nessuno"
+  },
+  "optMenuHint": {
+    "message": "Su una pagina, un link, un testo selezionato o un video"
+  },
+  "optMenuEntries": {
+    "message": "Che cosa propone"
+  },
+  "optIconClick": {
+    "message": "Un clic sull’icona"
+  },
+  "iconPopup": {
+    "message": "Apre il popup"
+  },
+  "iconDownload": {
+    "message": "Scarica subito"
+  },
+  "iconPopupHint": {
+    "message": "Il popup mostra il video corrente, i download in corso su MeTube e gli altri video della pagina."
+  },
+  "iconDownloadHint": {
+    "message": "Il video della scheda corrente parte nel tuo formato, senza popup. Per aprirlo, fai clic con il tasto destro sull’icona."
+  },
+  "optTabTitle": {
+    "message": "Avanzamento nel titolo della scheda"
+  },
+  "optTabTitleHint": {
+    "message": "Per seguire un download da un’altra scheda. Alla fine torna il titolo originale."
+  },
+  "optProtection": {
+    "message": "Protezione"
+  },
+  "protectionNone": {
+    "message": "Nessuna"
+  },
+  "optConnect": {
+    "message": "Connetti"
+  },
+  "optConnectHint": {
+    "message": "Il browser chiede l’autorizzazione per raggiungere questo indirizzo. Le credenziali restano in questo browser e vanno solo al tuo server."
+  },
+  "optHttp": {
+    "message": "In http:// il player non può caricare video su YouTube: serve https://."
+  },
+  "optHttpCredentials": {
+    "message": "In http:// le credenziali viaggiano in chiaro e il player non può caricare video su YouTube: serve https://."
+  },
+  "chipOk": {
+    "message": "Connesso · $1"
+  },
+  "chipOff": {
+    "message": "Nessuna connessione · $1"
+  },
+  "chipDenied": {
+    "message": "Accesso non consentito"
+  },
+  "chipNone": {
+    "message": "Non connesso"
+  },
+  "optAnswers": {
+    "message": "MeTube risponde."
+  },
+  "optConnectedTo": {
+    "message": "Connesso a $1"
+  },
+  "optNoAnswer": {
+    "message": "La connessione non funziona."
+  },
+  "optDeniedTitle": {
+    "message": "Il browser non ha dato l’autorizzazione."
+  },
+  "optNotConnected": {
+    "message": "Non ancora connesso."
+  },
+  "optNotConnectedHint": {
+    "message": "Inserisci l’indirizzo del tuo MeTube, poi fai clic su Connetti."
+  },
+  "demoWatched": {
+    "message": "Attraversare l’Islanda a piedi in 12 giorni"
+  },
+  "demoWatchedBy": {
+    "message": "Fuori rotta · 480.000 visualizzazioni"
+  },
+  "demoFirst": {
+    "message": "Perché Saturno sta perdendo gli anelli"
+  },
+  "demoFirstBy": {
+    "message": "Cielo notturno · 1,2 Mln di visualizzazioni"
+  },
+  "demoSecond": {
+    "message": "Un brano intero con un solo sintetizzatore"
+  },
+  "demoSecondBy": {
+    "message": "Cavi e manopole · 96.000 visualizzazioni"
+  },
+  "demoThird": {
+    "message": "Riso saltato in nove minuti"
+  },
+  "demoThirdBy": {
+    "message": "Cucina piccola · 310.000 visualizzazioni"
+  },
+  "demoFourth": {
+    "message": "Costruire una barca di legno, dall’inizio alla fine"
+  },
+  "demoFourthBy": {
+    "message": "Il cantiere · 740.000 visualizzazioni"
+  },
+  "captionThumbs": {
+    "message": "Prova i pulsanti: da qui non viene inviato niente davvero."
+  },
+  "captionMenu": {
+    "message": "Il menu come lo mostra il browser. Su un link o un testo selezionato, invia il link o tutti i link YouTube del testo."
+  },
+  "previewEnding": {
+    "message": "Video terminato. Eliminarlo da MeTube?"
+  },
+  "previewKeep": {
+    "message": "Conserva"
+  },
+  "previewLike": {
+    "message": "Mi piace"
+  },
+  "previewShare": {
+    "message": "Condividi"
+  },
+  "previewBack": {
+    "message": "Indietro"
+  },
+  "previewReload": {
+    "message": "Ricarica"
+  },
+  "previewInspect": {
+    "message": "Ispeziona"
+  },
+  "previewMail": {
+    "message": "Posta in arrivo"
+  },
+  "previewDuring": {
+    "message": "Durante il download"
+  },
+  "previewAfter": {
+    "message": "Quando è su MeTube"
+  },
+  "popupDownload": {
+    "message": "Scarica · $1"
+  },
+  "popupQueue": {
+    "message": "In corso"
+  },
+  "popupQueueMore_one": {
+    "message": "e $1 altro"
+  },
+  "popupQueueMore_other": {
+    "message": "e altri $1"
+  },
+  "popupInMeTube": {
+    "message": "✓ Già su MeTube"
+  },
+  "popupChoose": {
+    "message": "Scegli"
+  },
+  "popupHide": {
+    "message": "Nascondi"
+  },
+  "popupOtherCount_one": {
+    "message": "$1 altro video in questa pagina"
+  },
+  "popupOtherCount_other": {
+    "message": "Altri $1 video in questa pagina"
+  }
+}
