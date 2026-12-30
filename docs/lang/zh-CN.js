@@ -82,6 +82,8 @@ export default {
   updateTitle: '更新',
   updateText:
     '把新版本解压到<b>同一个</b>文件夹，覆盖原有文件（或拉取新代码），然后点击扩展程序卡片上的重新加载图标。如果从其他文件夹加载，会安装成另一个扩展程序，而且没有你的设置。',
+  updateCommand:
+    '在 macOS 或 Linux 上，可以用这条命令完成更新。把末尾换成你的文件夹路径，运行后重新加载扩展程序。',
 
   // Configure
   confTitle: '填一个地址，就能连接。',

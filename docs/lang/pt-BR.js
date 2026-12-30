@@ -92,6 +92,8 @@ export default {
   updateTitle: 'Atualização',
   updateText:
     'Descompacte a nova versão na <b>mesma</b> pasta, substituindo os arquivos (ou faça um pull do novo código), e clique no ícone de recarregar no cartão da extensão. Carregá-la de outra pasta instala uma segunda extensão, sem as suas configurações.',
+  updateCommand:
+    'No macOS ou no Linux, este comando faz isso. Coloque no final o caminho da sua pasta e depois recarregue a extensão.',
 
   // Configure
   confTitle: 'Um endereço e pronto: você está conectado.',

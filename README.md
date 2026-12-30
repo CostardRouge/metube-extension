@@ -70,6 +70,16 @@ Unzip the new release into the same folder, replacing its files (or pull the new
 click the reload icon on the extension's card in `chrome://extensions`. Don't load it from a
 different folder: the browser would install it as a second extension, without your settings.
 
+On macOS or Linux, one command downloads the latest release, checks it and replaces the files. Put
+your folder's path at the end, then click the reload icon:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/CostardRouge/metube-extension/main/scripts/update.sh | bash -s -- ~/metube-sender
+```
+
+It leaves the folder untouched when it is already up to date, holds another extension, or is a clone of this repository.
+Chrome updates by itself only what comes from its store or from a company's policy, so nothing can do it entirely alone.
+
 ## Configure
 
 The settings page has your formats at the top, then one tab per place where the extension acts, each
@@ -353,6 +363,7 @@ icons/                   icon.svg source and PNG sizes
 tests/                   unit tests: URL handling, history matching, settings, menus, YouTube page logic, messages, the manifest, the website
 docs/                    the website (GitHub Pages): index.html, site.css, site.js, i18n.js, llms.txt, shots/
 scripts/build.sh       packages the extension into dist/metube-sender-<version>.zip
+scripts/update.sh      updates a folder loaded in Chrome to the latest release
 scripts/icons.mjs      draws the PNG icons (icons/ and docs/) from their SVG sources (sharp, installed on the spot)
 scripts/site-shots/    takes the website's captures and demo video from the running extension
 CHANGELOG.md           what each release brings; package.json holds the version (no dependencies)
