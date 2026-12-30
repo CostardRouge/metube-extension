@@ -177,6 +177,36 @@
   "optReleases": {
     "message": "GitHub 上的所有版本"
   },
+  "updAvailable": {
+    "message": "版本 $1 已发布。"
+  },
+  "updButton": {
+    "message": "更新"
+  },
+  "updNotes": {
+    "message": "更新内容"
+  },
+  "updCurrent": {
+    "message": "已是最新版本"
+  },
+  "updPick": {
+    "message": "首次更新时，请选择扩展程序的文件夹，即你在 Chrome 中加载的那个。"
+  },
+  "updWorking": {
+    "message": "正在更新到版本 $1… $2"
+  },
+  "updDone": {
+    "message": "MeTube Sender 已更新到版本 $1。"
+  },
+  "updWrongFolder": {
+    "message": "Chrome 并不是从此文件夹加载扩展程序的。路径可在 chrome://extensions 的扩展程序详情中查看。"
+  },
+  "updClone": {
+    "message": "此文件夹是 Git 克隆，请使用 git pull 更新。"
+  },
+  "updFailed": {
+    "message": "更新失败（$1）。请重试。"
+  },
   "optBadLangs": {
     "message": "不是有效的语言代码：$1。请使用 fr、en 或 pt-BR 这样的代码。"
   },

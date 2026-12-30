@@ -80,8 +80,10 @@ export default {
   shortcutText:
     '播放器的快捷键是 <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>（Mac 上是 <kbd>Option</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>）。如果想更改，或者它已被其他扩展程序占用，请打开 <code>chrome://extensions/shortcuts</code>，修改<b>用 MeTube 播放当前 YouTube 视频</b>。当前快捷键显示在设置的<b>播放器</b>选项卡中，旁边有<b>更改</b>按钮。',
   updateTitle: '更新',
+  updateButton:
+    '有新版本时，设置页面会提示：点击<b>更新</b>，首次更新时选择扩展程序的文件夹即可。扩展程序会自动重新启动，你的设置保持不变。',
   updateText:
-    '把新版本解压到<b>同一个</b>文件夹，覆盖原有文件（或拉取新代码），然后点击扩展程序卡片上的重新加载图标。如果从其他文件夹加载，会安装成另一个扩展程序，而且没有你的设置。',
+    '手动更新：把新版本解压到<b>同一个</b>文件夹，覆盖原有文件（或拉取新代码），然后点击扩展程序卡片上的重新加载图标。如果从其他文件夹加载，会安装成另一个扩展程序，而且没有你的设置。',
   updateCommand:
     '在 macOS 或 Linux 上，可以用这条命令完成更新。把末尾换成你的文件夹路径，运行后重新加载扩展程序。',
 
@@ -242,7 +244,7 @@ export default {
     '快捷键可能已被其他扩展程序占用：请换一个（请参阅<a href="#install">键盘快捷键</a>）。快捷键只在 <code>youtube.com/watch?v=…</code> 页面上有效。',
 
   // Privacy
-  privTitle: '除了发往你的 MeTube，没有任何数据离开浏览器。',
+  privTitle: '除了发往你的 MeTube，你的数据不会离开浏览器。',
   privLead:
     '所有对 MeTube 的调用都由后台的 Service Worker 发出，绝不会由你访问的页面发出。YouTube 页面能从扩展程序加载的文件只有播放器页面。',
   permMenus: '右键菜单，包括扩展程序图标的右键菜单。',
@@ -255,6 +257,8 @@ export default {
     'YouTube 视频上的下载按钮和标签页标题中的进度，在每个 YouTube 页面上显示；读取页面中的链接，并在其中打开播放器。YouTube 的页面绝不会获得你的 MeTube 地址或凭据。',
   permHostName: '你的 MeTube 主机',
   permHost: '可选，在点击“连接”时请求。用于向 MeTube 发送请求。',
+  permGithub:
+    '打开设置页面时会向它查询最新版本，点击<b>更新</b>后下载相应文件。不会发送你的任何设置，也不需要任何权限。',
 
   // Development
   devTitle: '纯 JavaScript。克隆、加载、随意改。',

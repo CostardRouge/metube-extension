@@ -177,6 +177,36 @@
   "optReleases": {
     "message": "GitHub ですべてのバージョンを見る"
   },
+  "updAvailable": {
+    "message": "バージョン $1 を利用できます。"
+  },
+  "updButton": {
+    "message": "更新"
+  },
+  "updNotes": {
+    "message": "変更点"
+  },
+  "updCurrent": {
+    "message": "最新です"
+  },
+  "updPick": {
+    "message": "初回のみ、拡張機能のフォルダ（Chrome に読み込んだもの）を選択してください。"
+  },
+  "updWorking": {
+    "message": "バージョン $1 に更新中… $2"
+  },
+  "updDone": {
+    "message": "MeTube Sender をバージョン $1 に更新しました。"
+  },
+  "updWrongFolder": {
+    "message": "Chrome が拡張機能を読み込んでいるフォルダではありません。パスは chrome://extensions の拡張機能の詳細で確認できます。"
+  },
+  "updClone": {
+    "message": "このフォルダは Git のクローンです。git pull で更新してください。"
+  },
+  "updFailed": {
+    "message": "更新できませんでした（$1）。もう一度お試しください。"
+  },
   "optBadLangs": {
     "message": "言語コードではありません：$1。fr、en、pt-BR のようなコードを使ってください。"
   },

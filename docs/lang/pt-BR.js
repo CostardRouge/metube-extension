@@ -90,8 +90,10 @@ export default {
   shortcutText:
     'O atalho do player é <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> (<kbd>Option</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> no Mac). Para mudá-lo, ou se outra extensão já o usa, abra <code>chrome://extensions/shortcuts</code> e edite <b>Assistir ao vídeo atual do YouTube pelo MeTube</b>. As configurações mostram o atalho atual na aba <b>Player</b>, com um botão <b>Alterar</b>.',
   updateTitle: 'Atualização',
+  updateButton:
+    'As configurações avisam quando há uma nova versão: clique em <b>Atualizar</b> e, na primeira vez, escolha a pasta da extensão. Ela reinicia sozinha, com as suas configurações.',
   updateText:
-    'Descompacte a nova versão na <b>mesma</b> pasta, substituindo os arquivos (ou faça um pull do novo código), e clique no ícone de recarregar no cartão da extensão. Carregá-la de outra pasta instala uma segunda extensão, sem as suas configurações.',
+    'Manualmente: descompacte a nova versão na <b>mesma</b> pasta, substituindo os arquivos (ou faça um pull do novo código), e clique no ícone de recarregar no cartão da extensão. Carregá-la de outra pasta instala uma segunda extensão, sem as suas configurações.',
   updateCommand:
     'No macOS ou no Linux, este comando faz isso. Coloque no final o caminho da sua pasta e depois recarregue a extensão.',
 
@@ -260,7 +262,7 @@ export default {
     'Outra extensão talvez o esteja usando: defina um diferente (consulte <a href="#install">Atalho de teclado</a>). Ele só funciona em páginas <code>youtube.com/watch?v=…</code>.',
 
   // Privacy
-  privTitle: 'Nada sai do seu navegador, exceto para o seu MeTube.',
+  privTitle: 'Seus dados não saem do navegador, exceto para o seu MeTube.',
   privLead:
     'Todas as chamadas ao MeTube são feitas pelo service worker em segundo plano, nunca pelas páginas que você visita. A página do player é o único arquivo da extensão que as páginas do YouTube podem carregar.',
   permMenus: 'Os menus do botão direito, incluindo o do ícone da extensão.',
@@ -274,6 +276,8 @@ export default {
     'O botão de download nos vídeos do YouTube e o progresso no título da guia, presentes em todas as páginas do YouTube; ler os links delas e abrir o player ali. As páginas do YouTube nunca recebem o endereço do seu MeTube nem as suas credenciais.',
   permHostName: 'O host do seu MeTube',
   permHost: 'Opcional, solicitada ao conectar. Enviar solicitações ao MeTube.',
+  permGithub:
+    'A página de configurações pergunta qual é a versão mais recente quando você a abre e baixa os arquivos quando você clica em <b>Atualizar</b>. Nada das suas configurações é enviado, e nenhuma permissão é necessária.',
 
   // Development
   devTitle: 'JavaScript puro. Clone, carregue, modifique.',

@@ -90,8 +90,10 @@ export default {
   shortcutText:
     'Der Player öffnet sich mit <kbd>Alt</kbd>+<kbd>Umschalt</kbd>+<kbd>M</kbd> (<kbd>Option</kbd>+<kbd>Umschalt</kbd>+<kbd>M</kbd> auf dem Mac). Um das zu ändern, oder wenn eine andere Erweiterung die Kombination schon belegt, öffne <code>chrome://extensions/shortcuts</code> und bearbeite <b>Aktuelles YouTube-Video aus MeTube abspielen</b>. Die Einstellungen zeigen die aktuelle Tastenkombination im Tab <b>Player</b>, mit einem Button <b>Ändern</b>.',
   updateTitle: 'Aktualisieren',
+  updateButton:
+    'Die Einstellungen zeigen an, wenn es eine neue Version gibt: Klicke auf <b>Aktualisieren</b> und wähle beim ersten Mal den Ordner der Erweiterung aus. Sie startet dann von selbst neu, mit deinen Einstellungen.',
   updateText:
-    'Entpacke die neue Version in <b>denselben</b> Ordner und ersetze die Dateien (oder hol dir den neuen Code per Pull), dann klicke auf das Neu-laden-Symbol auf der Karte der Erweiterung. Lädst du sie aus einem anderen Ordner, wird eine zweite Erweiterung installiert, ohne deine Einstellungen.',
+    'Von Hand: Entpacke die neue Version in <b>denselben</b> Ordner und ersetze die Dateien (oder hol dir den neuen Code per Pull), dann klicke auf das Neu-laden-Symbol auf der Karte der Erweiterung. Lädst du sie aus einem anderen Ordner, wird eine zweite Erweiterung installiert, ohne deine Einstellungen.',
   updateCommand:
     'Unter macOS oder Linux erledigt das dieser Befehl. Gib am Ende den Pfad deines Ordners an, dann lade die Erweiterung neu.',
 
@@ -260,7 +262,7 @@ export default {
     'Vielleicht belegt eine andere Erweiterung sie: Lege eine andere fest (siehe <a href="#install">Tastenkombination</a>). Sie funktioniert nur auf Seiten der Form <code>youtube.com/watch?v=…</code>.',
 
   // Privacy
-  privTitle: 'Nichts verlässt deinen Browser, außer in Richtung deines MeTube.',
+  privTitle: 'Deine Daten verlassen den Browser nur in Richtung deines MeTube.',
   privLead:
     'Jeden Aufruf an MeTube macht der Service Worker im Hintergrund, nie die Seiten, die du besuchst. Die Player-Seite ist die einzige Datei, die YouTube-Seiten aus der Erweiterung laden können.',
   permMenus: 'Die Kontextmenüs, auch das des Erweiterungssymbols.',
@@ -274,6 +276,8 @@ export default {
     'Der Download-Button auf den YouTube-Videos und der Fortschritt im Tab-Titel, auf jeder YouTube-Seite; die Links der Seite lesen und den Player dort öffnen. Die Seiten von YouTube erhalten nie deine MeTube-Adresse oder deine Zugangsdaten.',
   permHostName: 'Dein MeTube-Host',
   permHost: 'Optional, wird beim Verbinden angefragt. Anfragen an MeTube senden.',
+  permGithub:
+    'Die Einstellungsseite fragt dort beim Öffnen nach der neuesten Version und lädt deren Dateien herunter, wenn du auf <b>Aktualisieren</b> klickst. Nichts aus deinen Einstellungen wird gesendet, und es braucht keine Berechtigung.',
 
   // Development
   devTitle: 'Reines JavaScript. Klonen, laden, basteln.',

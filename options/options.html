@@ -29,6 +29,12 @@
     </header>
 
     <main class="in">
+      <section id="update" class="update" hidden>
+        <p role="status"><b id="update-text"></b> <span id="update-hint"></span></p>
+        <a id="update-notes" href="https://github.com/CostardRouge/metube-extension/releases" target="_blank" rel="noreferrer" data-i18n="updNotes">What's new</a>
+        <button type="button" id="update-button" class="btn primary" data-i18n="updButton">Update</button>
+      </section>
+
       <section class="formats" aria-labelledby="formats-title">
         <h2 id="formats-title" data-i18n="optFormats">Your formats, everywhere</h2>
         <div class="field video">
@@ -195,7 +201,7 @@
     </main>
 
     <footer class="in foot muted">
-      <span id="version"></span> · <a href="https://github.com/CostardRouge/metube-extension/releases" target="_blank" rel="noreferrer" data-i18n="optReleases">All versions on GitHub</a>
+      <span id="version"></span><span id="up-to-date" hidden> · <span data-i18n="updCurrent">Up to date</span></span> · <a href="https://github.com/CostardRouge/metube-extension/releases" target="_blank" rel="noreferrer" data-i18n="optReleases">All versions on GitHub</a>
     </footer>
   </body>
 </html>

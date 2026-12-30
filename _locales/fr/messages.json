@@ -177,6 +177,36 @@
   "optReleases": {
     "message": "Toutes les versions sur GitHub"
   },
+  "updAvailable": {
+    "message": "La version $1 est disponible."
+  },
+  "updButton": {
+    "message": "Mettre à jour"
+  },
+  "updNotes": {
+    "message": "Nouveautés"
+  },
+  "updCurrent": {
+    "message": "À jour"
+  },
+  "updPick": {
+    "message": "La première fois, choisissez le dossier de l’extension : celui que vous avez chargé dans Chrome."
+  },
+  "updWorking": {
+    "message": "Mise à jour vers la version $1… $2"
+  },
+  "updDone": {
+    "message": "MeTube Sender est maintenant en version $1."
+  },
+  "updWrongFolder": {
+    "message": "Ce n’est pas le dossier d’où Chrome charge l’extension. Son chemin est dans les détails de l’extension, sur chrome://extensions."
+  },
+  "updClone": {
+    "message": "Ce dossier est un clone Git : mettez-le à jour avec git pull."
+  },
+  "updFailed": {
+    "message": "La mise à jour a échoué ($1). Réessayez."
+  },
   "optBadLangs": {
     "message": "Code de langue non valide : $1. Utilisez des codes comme fr, en ou pt-BR."
   },

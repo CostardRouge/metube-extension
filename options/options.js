@@ -6,6 +6,7 @@ import { loadSettings, normalizeSettings, parseBaseUrl, protectionOf, saveSettin
 import { AUDIO_CHOICES, VIDEO_CHOICES, VIDEO_FORMATS, parseSubtitleLangs } from '../lib/formats.js';
 import { LANGUAGES, browserLanguage, localizePage, pageMessages, t } from '../lib/i18n.js';
 import { createPreviews } from './preview.js';
+import { wireUpdate } from './update.js';
 
 const $ = (id) => document.getElementById(id);
 const all = (selector) => [...document.querySelectorAll(selector)];
@@ -300,7 +301,7 @@ async function init() {
     settings = next;
     render();
   });
-  await Promise.all([renderShortcut(), renderConnection()]);
+  await Promise.all([renderShortcut(), renderConnection(), wireUpdate()]);
 }
 
 init();

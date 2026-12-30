@@ -90,8 +90,10 @@ export default {
   shortcutText:
     'La scorciatoia del player è <kbd>Alt</kbd>+<kbd>Maiusc</kbd>+<kbd>M</kbd> (<kbd>Opzione</kbd>+<kbd>Maiusc</kbd>+<kbd>M</kbd> su Mac). Per cambiarla, o se un’altra estensione la usa già, apri <code>chrome://extensions/shortcuts</code> e modifica <b>Guarda il video YouTube corrente da MeTube</b>. Le impostazioni mostrano la scorciatoia attuale nella scheda <b>Player</b>, con un pulsante <b>Modifica</b>.',
   updateTitle: 'Aggiornamento',
+  updateButton:
+    'Le impostazioni ti avvisano quando esce una nuova versione: fai clic su <b>Aggiorna</b> e, la prima volta, scegli la cartella dell’estensione. Si riavvia da sola, con le tue impostazioni.',
   updateText:
-    'Estrai la nuova versione nella <b>stessa</b> cartella, sostituendo i file (o aggiorna il repository con un pull), poi fai clic sull’icona di ricarica nel riquadro dell’estensione. Se la carichi da un’altra cartella, Chrome installa una seconda estensione, senza le tue impostazioni.',
+    'A mano: estrai la nuova versione nella <b>stessa</b> cartella, sostituendo i file (o aggiorna il repository con un pull), poi fai clic sull’icona di ricarica nel riquadro dell’estensione. Se la carichi da un’altra cartella, Chrome installa una seconda estensione, senza le tue impostazioni.',
   updateCommand:
     'Su macOS o Linux ci pensa questo comando. Metti alla fine il percorso della tua cartella, poi ricarica l’estensione.',
 
@@ -262,7 +264,7 @@ export default {
     'Forse la usa un’altra estensione: impostane una diversa (vedi <a href="#install">Scorciatoia da tastiera</a>). Funziona solo nelle pagine <code>youtube.com/watch?v=…</code>.',
 
   // Privacy
-  privTitle: 'Dal tuo browser non esce niente, se non verso il tuo MeTube.',
+  privTitle: 'I tuoi dati non escono dal browser, se non verso il tuo MeTube.',
   privLead:
     'Ogni chiamata a MeTube è fatta dal service worker in background, mai dalle pagine che visiti. La pagina del player è l’unico file che le pagine di YouTube possono caricare dall’estensione.',
   permMenus: 'I menu del tasto destro, compreso quello dell’icona dell’estensione.',
@@ -276,6 +278,8 @@ export default {
     'Il pulsante di download sui video di YouTube e l’avanzamento nel titolo della scheda, presenti in ogni pagina di YouTube; leggerne i link e aprirvi il player. Le pagine di YouTube non ricevono mai l’indirizzo del tuo MeTube né le tue credenziali.',
   permHostName: 'L’host del tuo MeTube',
   permHost: 'Facoltativo, richiesto quando fai clic su Connetti. Inviare le richieste a MeTube.',
+  permGithub:
+    'La pagina delle impostazioni gli chiede qual è l’ultima versione quando la apri, e ne scarica i file quando fai clic su <b>Aggiorna</b>. Delle tue impostazioni non viene inviato nulla e non serve alcuna autorizzazione.',
 
   // Development
   devTitle: 'JavaScript puro. Clona, carica, smanetta.',

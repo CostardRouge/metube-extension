@@ -92,8 +92,10 @@ export default {
   shortcutText:
     'El atajo del reproductor es <kbd>Alt</kbd>+<kbd>Mayús</kbd>+<kbd>M</kbd> (<kbd>Opción</kbd>+<kbd>Mayús</kbd>+<kbd>M</kbd> en Mac). Para cambiarlo, o si otra extensión ya lo usa, abre <code>chrome://extensions/shortcuts</code> y edita <b>Ver desde MeTube el video de YouTube actual</b>. La configuración muestra el atajo actual en la pestaña <b>Reproductor</b>, con un botón <b>Cambiar</b>.',
   updateTitle: 'Actualizar',
+  updateButton:
+    'La configuración te avisa cuando hay una versión nueva: haz clic en <b>Actualizar</b> y, la primera vez, elige la carpeta de la extensión. Se reinicia sola, con tu configuración.',
   updateText:
-    'Descomprime la nueva versión en la <b>misma</b> carpeta, reemplazando sus archivos (o actualiza tu copia del repositorio), y haz clic en el icono de volver a cargar en la tarjeta de la extensión. Si la cargas desde otra carpeta, se instala una segunda extensión, sin tu configuración.',
+    'A mano: descomprime la nueva versión en la <b>misma</b> carpeta, reemplazando sus archivos (o actualiza tu copia del repositorio), y haz clic en el icono de volver a cargar en la tarjeta de la extensión. Si la cargas desde otra carpeta, se instala una segunda extensión, sin tu configuración.',
   updateCommand:
     'En macOS o Linux, este comando lo hace por ti. Pon al final la ruta de tu carpeta y luego vuelve a cargar la extensión.',
 
@@ -259,7 +261,7 @@ export default {
     'Puede que lo use otra extensión: elige otro (consulta <a href="#install">Atajo de teclado</a>). Solo funciona en las páginas <code>youtube.com/watch?v=…</code>.',
 
   // Privacy
-  privTitle: 'Nada sale de tu navegador, salvo hacia tu MeTube.',
+  privTitle: 'Tus datos no salen de tu navegador, salvo hacia tu MeTube.',
   privLead:
     'Todas las llamadas a MeTube las hace el service worker en segundo plano, nunca las páginas que visitas. La página del reproductor es el único archivo de la extensión que las páginas de YouTube pueden cargar.',
   permMenus: 'Los menús contextuales, incluido el del icono de la extensión.',
@@ -273,6 +275,8 @@ export default {
     'El botón de descarga en los videos de YouTube y el progreso en el título de la pestaña, presentes en todas las páginas de YouTube; leer sus enlaces y abrir en ellas el reproductor. Las páginas de YouTube nunca reciben la dirección de tu MeTube ni tus credenciales.',
   permHostName: 'El host de tu MeTube',
   permHost: 'Opcional, se pide al conectar. Enviar las solicitudes a MeTube.',
+  permGithub:
+    'La página de configuración le pregunta cuál es la última versión al abrirse, y descarga sus archivos cuando haces clic en <b>Actualizar</b>. No se envía nada de tu configuración, y no hace falta ningún permiso.',
 
   // Development
   devTitle: 'JavaScript puro. Clona, carga, modifica.',
