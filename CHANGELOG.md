@@ -13,6 +13,8 @@ one-number versions: the same commits and the same numbers Chrome showed (`4` is
 
 ### Added
 
+- The settings say when a new version is out, and an **Update** button installs it: choose the extension's folder the
+  first time, and the extension replaces its files and restarts, settings kept. No new permission.
 - One command updates the extension's folder to the latest release, on macOS and Linux: it downloads it, checks it and
   replaces the files. The README and the website give it.
 

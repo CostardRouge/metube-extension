@@ -48,6 +48,7 @@ The memory was opened on 2026-10-17, three weeks into the project, and seeded fr
 - 2026-12-29 — **Chrome only: Arc is no longer mentioned nor tested** (owner: Arc has been discontinued). The website, the README and the extension's comments dropped it; older changelog sections keep it as history — `CLAUDE.md`.
 - 2026-12-30 — **Eight languages (en, de, es, fr, it, pt-BR, ja, zh-CN), and a language menu in the settings** (his list, his « à fond sur la traduction »): automatic by default, from Chrome; the globe menu overrides it, the same one as on the website — `architecture.md`, `release.md`.
 - The website is plain files in `docs/`, deployed by `pages.yml`, which turns Pages on itself — `release.md`.
+- 2026-12-30 — **Updating: an "Update" button in the settings**, no new permission, beside the one-line command `scripts/update.sh` — `release.md`.
 - Workflows on Node 24 actions and `ubuntu-24.04`, named rather than `ubuntu-latest` (Ubuntu 26 from 2026-10-19) — `release.md`.
 - MIT license (owner, 2026-10-17), like `tamalou`: the repository is public, and without a license nobody could reuse the code. `LICENSE` ships in the release zip (`FILES` in `scripts/build.sh`), since MIT asks for the notice in every copy — `release.md`.
 - 2026-10-25 — The website (never the extension) counts visits with the owner's self-hosted Umami, declinable (DNT, GPC, a switch in the legal notice); the website id's one home is `docs/audience.js` — `release.md`.

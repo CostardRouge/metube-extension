@@ -85,8 +85,10 @@ export default {
   shortcutText:
     'Le raccourci du lecteur est <kbd>Alt</kbd>+<kbd>Maj</kbd>+<kbd>M</kbd> (<kbd>Option</kbd>+<kbd>Maj</kbd>+<kbd>M</kbd> sur Mac). Pour le changer, ou si une autre extension l’utilise déjà, ouvrez <code>chrome://extensions/shortcuts</code> et modifiez <b>Lire la vidéo YouTube en cours depuis MeTube</b>. Les réglages affichent le raccourci actuel dans l’onglet <b>Lecteur</b>, avec un bouton <b>Modifier</b>.',
   updateTitle: 'Mise à jour',
+  updateButton:
+    'Les réglages préviennent quand une nouvelle version existe : cliquez sur <b>Mettre à jour</b> et, la première fois, choisissez le dossier de l’extension. Elle redémarre d’elle-même, avec vos réglages.',
   updateText:
-    'Décompressez la nouvelle version dans le <b>même</b> dossier, en remplaçant ses fichiers (ou tirez le nouveau code), puis cliquez sur l’icône de rechargement sur la carte de l’extension. La charger depuis un autre dossier installe une seconde extension, sans vos réglages.',
+    'À la main : décompressez la nouvelle version dans le <b>même</b> dossier, en remplaçant ses fichiers (ou tirez le nouveau code), puis cliquez sur l’icône de rechargement sur la carte de l’extension. La charger depuis un autre dossier installe une seconde extension, sans vos réglages.',
   updateCommand:
     'Sur macOS ou Linux, cette commande s’en charge. Mettez à la fin le chemin de votre dossier, puis rechargez l’extension.',
 
@@ -252,7 +254,7 @@ export default {
     'Une autre extension l’utilise peut-être : réglez-en un autre (voir <a href="#install">Raccourci clavier</a>). Il ne marche que sur les pages <code>youtube.com/watch?v=…</code>.',
 
   // Privacy
-  privTitle: 'Rien ne sort de votre navigateur, sauf vers votre MeTube.',
+  privTitle: 'Vos données ne sortent pas de votre navigateur, sauf vers votre MeTube.',
   privLead:
     'Chaque appel à MeTube est fait par le service worker en arrière-plan, jamais par les pages que vous visitez. La page du lecteur est le seul fichier que les pages YouTube peuvent charger depuis l’extension.',
   permMenus: 'Les menus du clic droit, y compris celui de l’icône de l’extension.',
@@ -266,6 +268,8 @@ export default {
     'Le bouton de téléchargement sur les vidéos YouTube et l’avancement dans le titre de l’onglet, présents sur chaque page YouTube ; lire ses liens, et y ouvrir le lecteur. Les pages de YouTube ne reçoivent jamais l’adresse de votre MeTube ni vos identifiants.',
   permHostName: 'Votre hôte MeTube',
   permHost: 'Facultatif, demandé au moment de connecter. Envoyer les requêtes à MeTube.',
+  permGithub:
+    'La page des réglages lui demande la dernière version quand vous l’ouvrez, et télécharge ses fichiers quand vous cliquez sur <b>Mettre à jour</b>. Rien de vos réglages n’est envoyé, et aucune autorisation n’est nécessaire.',
 
   // Development
   devTitle: 'Du JavaScript brut. Clonez, chargez, bidouillez.',

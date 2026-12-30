@@ -242,7 +242,8 @@
             </article>
             <article class="card small">
               <h3 data-i18n="updateTitle">Updating</h3>
-              <p data-i18n="updateText">Unzip the new release into the <b>same</b> folder, replacing its files (or pull the new code), then click the reload icon on the extension's card. Loading it from a different folder installs a second extension, without your settings.</p>
+              <p data-i18n="updateButton">The settings say when a new version is out: click <b>Update</b> and, the first time, choose the extension's folder. It restarts by itself, with your settings.</p>
+              <p data-i18n="updateText">By hand: unzip the new release into the <b>same</b> folder, replacing its files (or pull the new code), then click the reload icon on the extension's card. Loading it from a different folder installs a second extension, without your settings.</p>
               <p data-i18n="updateCommand">On macOS or Linux, this command does it. Put your folder's path at the end, then reload the extension.</p>
               <pre class="code"><button class="copy" type="button" data-i18n-aria-label="copy" aria-label="Copy"></button><code>curl -fsSL https://raw.githubusercontent.com/CostardRouge/metube-extension/main/scripts/update.sh | bash -s -- ~/metube-sender</code></pre>
             </article>
@@ -343,7 +344,7 @@
       <!-- PRIVACY -->
       <section class="section" id="privacy">
         <header class="section-head">
-          <h2 data-i18n="privTitle">Nothing leaves your browser, except toward your MeTube.</h2>
+          <h2 data-i18n="privTitle">Your data never leaves your browser, except toward your MeTube.</h2>
           <p class="section-lead" data-i18n="privLead">Every call to MeTube is made by the background service worker, never by the pages you visit. The player page is the only file YouTube pages can load from the extension.</p>
         </header>
         <ul class="perms">
@@ -354,6 +355,7 @@
           <li><code>declarativeNetRequestWithHostAccess</code><span data-i18n="permDnr">The rule that adds your credentials to the player's video requests. Unlike <code>declarativeNetRequest</code>, it only acts on hosts you granted, and adds no install warning.</span></li>
           <li><code>https://*.youtube.com/*</code><span data-i18n="permYoutube">The download button on YouTube's videos and the progress in the tab's title, shown on every YouTube page; reading its links, and opening the player there. YouTube's pages never receive your MeTube address nor your credentials.</span></li>
           <li><span class="perm-host" data-i18n="permHostName">Your MeTube host</span><span data-i18n="permHost">Optional, requested on Connect. Sending requests to MeTube.</span></li>
+          <li><span class="perm-host">GitHub</span><span data-i18n="permGithub">The settings page asks it for the latest version when you open it, and downloads its files when you click <b>Update</b>. Nothing of your settings is sent, and no permission is needed.</span></li>
         </ul>
       </section>
 

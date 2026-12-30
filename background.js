@@ -27,10 +27,17 @@ function applySettings() {
   syncIcon().catch(logError);
 }
 
+/** The settings' Update button restarted the extension, which closed the page: it says how it went. */
+async function reopenAfterUpdate() {
+  const { updated } = await chrome.storage.local.get('updated');
+  if (updated) await chrome.runtime.openOptionsPage();
+}
+
 chrome.runtime.onInstalled.addListener(({ reason }) => {
   applySettings();
   adoptOpenPages().catch(logError);
   if (reason === chrome.runtime.OnInstalledReason.INSTALL) chrome.runtime.openOptionsPage();
+  else reopenAfterUpdate().catch(logError);
 });
 chrome.runtime.onStartup.addListener(applySettings);
 

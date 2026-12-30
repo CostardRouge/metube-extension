@@ -177,6 +177,36 @@
   "optReleases": {
     "message": "Alle Versionen auf GitHub"
   },
+  "updAvailable": {
+    "message": "Version $1 ist verfügbar."
+  },
+  "updButton": {
+    "message": "Aktualisieren"
+  },
+  "updNotes": {
+    "message": "Neuerungen"
+  },
+  "updCurrent": {
+    "message": "Aktuell"
+  },
+  "updPick": {
+    "message": "Beim ersten Mal wählst du den Ordner der Erweiterung aus: den, den du in Chrome geladen hast."
+  },
+  "updWorking": {
+    "message": "Aktualisierung auf Version $1 … $2"
+  },
+  "updDone": {
+    "message": "MeTube Sender hat jetzt die Version $1."
+  },
+  "updWrongFolder": {
+    "message": "Aus diesem Ordner lädt Chrome die Erweiterung nicht. Den Pfad findest du in ihren Details unter chrome://extensions."
+  },
+  "updClone": {
+    "message": "Dieser Ordner ist ein Git-Klon: Aktualisiere ihn mit git pull."
+  },
+  "updFailed": {
+    "message": "Die Aktualisierung ist fehlgeschlagen ($1). Versuche es noch einmal."
+  },
   "optBadLangs": {
     "message": "Kein gültiger Sprachcode: $1. Verwende Codes wie fr, en oder pt-BR."
   },

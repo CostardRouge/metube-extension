@@ -64,21 +64,26 @@ The **Player** tab of the settings shows the current shortcut, and its **Change*
 
 ### Updating
 
-The GitHub icon, at the top of the popup and of the settings, opens this repository, and the foot of
-the settings shows your version and links to all the [releases](https://github.com/CostardRouge/metube-extension/releases).
-Unzip the new release into the same folder, replacing its files (or pull the new code), then
+The settings page says when a new version is out. Click **Update**: the first time, Chrome asks for the
+extension's folder (the one you loaded) and for the right to edit it. The extension downloads the files
+that changed, checks each one, replaces them and restarts, with your settings. The next times,
+the folder is remembered and only Chrome's question remains (**Allow on every visit** ends it).
+
+By hand, unzip the new release into the same folder, replacing its files (or pull the new code), then
 click the reload icon on the extension's card in `chrome://extensions`. Don't load it from a
 different folder: the browser would install it as a second extension, without your settings.
 
-On macOS or Linux, one command downloads the latest release, checks it and replaces the files. Put
-your folder's path at the end, then click the reload icon:
+On macOS or Linux, one command does it too. Put your folder's path at the end, then click the reload icon:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/CostardRouge/metube-extension/main/scripts/update.sh | bash -s -- ~/metube-sender
 ```
 
-It leaves the folder untouched when it is already up to date, holds another extension, or is a clone of this repository.
-Chrome updates by itself only what comes from its store or from a company's policy, so nothing can do it entirely alone.
+The button and the command both leave the folder untouched when it holds another extension or is a clone of this repository.
+Chrome updates by itself only what comes from its store or from a company's policy, so a click is always needed.
+
+The GitHub icon, at the top of the popup and of the settings, opens this repository, and the foot of
+the settings shows your version and links to all the [releases](https://github.com/CostardRouge/metube-extension/releases).
 
 ## Configure
 
@@ -306,7 +311,8 @@ use them to add or delete downloads in your MeTube. Every other request, includi
 The player page (`overlay/overlay.html`) is the only file YouTube pages can load from the extension
 (`web_accessible_resources`). YouTube's pages never receive your MeTube address or credentials: the
 button asks the service worker, and gets back labels and percentages. The popup shows the current
-video's thumbnail, loaded from YouTube's image server. The shortcut is declared under `commands` in the manifest, which isn't
+video's thumbnail, loaded from YouTube's image server. The settings page asks GitHub's API for the latest
+release when it opens, and downloads its files when you click **Update**: GitHub sees your IP address, nothing of your settings. The shortcut is declared under `commands` in the manifest, which isn't
 a permission.
 
 ## Languages
@@ -357,7 +363,7 @@ vendor/media-chrome/     Media Chrome 4.19.3 (MIT), unmodified ES modules, see i
 _locales/                the messages, one folder per language (English by default)
 vendor/archivo/          the Archivo font (SIL Open Font License), see its README
 popup/                   toolbar popup: current video, queue, the page's other videos
-options/                 settings page: tabs, live previews (preview.js, art.js)
+options/                 settings page: tabs, live previews (preview.js, art.js), the Update button (update.js)
 ui/base.css              shared look, light (popup, settings) and dark (player)
 icons/                   icon.svg source and PNG sizes
 tests/                   unit tests: URL handling, history matching, settings, menus, YouTube page logic, messages, the manifest, the website
