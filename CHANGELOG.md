@@ -11,6 +11,8 @@ one-number versions: the same commits and the same numbers Chrome showed (`4` is
 
 ## [Unreleased]
 
+## [5.2.0] - 2026-12-30 — Jay
+
 ### Added
 
 - A GitHub icon at the top of the popup and of the settings opens the project's page, and the foot of the settings links
