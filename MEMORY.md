@@ -59,7 +59,7 @@ The memory was opened on 2026-10-17, three weeks into the project, and seeded fr
 - 2026-11-20 — The owner's Access service token `metube-sender` expires 2027-11-20: refresh it before, and paste the new secret into the settings — `cloudflare-access.md`.
 - 2026-10-17 — The owner runs `bin/registry-setup.sh metube-extension` in `second-brain` (from his machine, `gh` logged in) so `registry.yml`'s `send` job can report; until then it says so and stays green. Then he re-runs the `Registry` workflow on the merge commit that brought this scaffold, so its block ticks the fiche's box.
 - 2026-10-17 — The backfilled releases v1.0.0–v4.0.0 wait on `second-brain`'s "Backfill releases" workflow, run once by the owner with his token; the next push to `main` (or a "Run workflow" of Release) then attaches their zips. Whether to delete the older `v1`–`v4` Releases afterwards is his call.
-- 2026-10-17 — Not in the Chrome Web Store: installation is a release zip loaded unpacked. Publishing there (fees, listing, review) is the owner's call; `scripts/build.sh` already produces an uploadable zip.
+- 2026-12-30 — **Not in the Chrome Web Store, and advised against** — `release.md`; publishing stays the owner's call. The GitHub icon in the popup and the settings is there because of it: a new version is found on the repository.
 
 ## Topic files
 

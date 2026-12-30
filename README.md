@@ -63,6 +63,8 @@ The **Player** tab of the settings shows the current shortcut, and its **Change*
 
 ### Updating
 
+The GitHub icon, at the top of the popup and of the settings, opens this repository, and the foot of
+the settings shows your version and links to all the [releases](https://github.com/CostardRouge/metube-extension/releases).
 Unzip the new release into the same folder, replacing its files (or pull the new code), then
 click the reload icon on the extension's card in `chrome://extensions`. Don't load it from a
 different folder: the browser would install it as a second extension, without your settings.

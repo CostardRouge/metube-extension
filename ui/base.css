@@ -163,6 +163,7 @@ button {
   border: 0;
   border-radius: var(--radius);
   background: none;
+  color: inherit;
 }
 
 .icon-btn:hover {
@@ -172,6 +173,16 @@ button {
 .icon-btn svg {
   width: 20px;
   height: 20px;
+}
+
+/* For screen readers only */
+.sr-only {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 input[type='text'],
