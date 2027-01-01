@@ -1,6 +1,6 @@
 # Architecture
 
-How the extension is put together, and why. The file map is the README's "Development" section; this file is the reasons behind it. Read before touching the service worker, a permission, the auth rule, the menus or the vendored player.
+How the extension is put together, and why. The file map is `CONTRIBUTING.md`'s "Development" section; this file is the reasons behind it. Read before touching the service worker, a permission, the auth rule, the menus or the vendored player.
 
 ## Shape (2026-10-17)
 

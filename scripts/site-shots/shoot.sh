@@ -4,8 +4,8 @@
 #   scripts/site-shots/shoot.sh [work folder]
 #
 # Run by hand after a change to what the extension shows, look at the result, commit the files. Needs Node with
-# Playwright and its Chromium (NODE_PATH may point to a global install), ffmpeg, openssl, Python with Pillow, and
-# a Chinese and a Japanese font (fonts-noto-cjk).
+# Playwright and its Chromium (NODE_PATH may point to a global install), ffmpeg, openssl, Python with Pillow,
+# cwebp and img2webp (for the README's pictures, readme.sh), and a Chinese and a Japanese font (fonts-noto-cjk).
 # The browser runs the real extension; the YouTube page and the MeTube it talks to are stand-ins (servers.mjs).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
@@ -60,4 +60,5 @@ for lang in $langs; do
   ffmpeg -v error -y -ss 2.1 -i "out/$lang-demo.mp4" -frames:v 1 -c:v libwebp -quality 82 "$docs/shots/$lang/demo.webp"
 done
 node "$here/og.mjs"
+"$here/readme.sh"
 echo "captures written to docs/shots, work files kept in $WORK"

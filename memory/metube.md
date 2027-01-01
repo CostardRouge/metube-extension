@@ -1,6 +1,6 @@
 # MeTube's behaviour
 
-What MeTube (and yt-dlp behind it) does that the extension has to live with. Read before touching a request, the overlay's lookup, deleting, subtitles or how links are cleaned. The user-facing side of most of these is in the README ("MeTube server setup", "How MeTube treats some links", "Troubleshooting").
+What MeTube (and yt-dlp behind it) does that the extension has to live with. Read before touching a request, the overlay's lookup, deleting, subtitles or how links are cleaned. The user-facing side of most of these is in `GUIDE.md` ("MeTube server setup", "How MeTube treats some links", "Troubleshooting").
 
 ## Requests (2026-09-29)
 

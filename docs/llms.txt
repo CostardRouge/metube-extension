@@ -29,5 +29,7 @@ Permissions are kept narrow: every call to MeTube is made by the extension's ser
 ## Source
 
 - [Repository](https://github.com/CostardRouge/metube-extension): the source code, under the MIT license
-- [README](https://github.com/CostardRouge/metube-extension/blob/main/README.md): the full documentation, the file map and the development and release procedures
+- [README](https://github.com/CostardRouge/metube-extension/blob/main/README.md): the presentation, in pictures
+- [Guide](https://github.com/CostardRouge/metube-extension/blob/main/GUIDE.md): the full user documentation
+- [Contributing](https://github.com/CostardRouge/metube-extension/blob/main/CONTRIBUTING.md): the file map and the development and release procedures
 - [Issues](https://github.com/CostardRouge/metube-extension/issues): questions and bug reports
